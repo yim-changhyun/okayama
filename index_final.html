@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="2027년 1월 16일~19일 오카야마 3박 4일 여행 일정" name="description"/>
+<title>오카야마 3박 4일 여행 일정 | 2027.01.16–19</title>
+<style>
+    :root { --ink:#202938; --muted:#657184; --line:#e5e9ef; --paper:#fff; --bg:#f4f6f9; --accent:#246b63; --soft:#eaf4f1; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif; line-height:1.65; }
+    header { background:linear-gradient(135deg,#173f3a,#367c70); color:white; padding:54px 22px 42px; }
+    .wrap { max-width:920px; margin:auto; padding:0 20px; }
+    header .eyebrow { opacity:.82; letter-spacing:.08em; font-size:.82rem; }
+    h1 { margin:.35rem 0 .5rem; font-size:clamp(2rem,5vw,3rem); line-height:1.2; }
+    header p { margin:.35rem 0; opacity:.92; }
+    main { padding:26px 0 60px; }
+    .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:-4px; }
+    .tile,.day,.note { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:0 4px 16px rgba(25,40,60,.04); }
+    .tile strong { display:block; font-size:.82rem; color:var(--muted); font-weight:600; }
+    .tile span { display:block; font-size:1.05rem; font-weight:700; margin-top:3px; }
+    h2 { margin:30px 0 12px; font-size:1.45rem; }
+    h3 { margin:0 0 8px; font-size:1.12rem; }
+    .day { margin:14px 0; }
+    .dayhead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:12px; }
+    .date { color:var(--accent); font-weight:800; }
+    .tag { font-size:.8rem; background:var(--soft); color:var(--accent); border-radius:999px; padding:4px 10px; font-weight:700; }
+    .item { display:grid; grid-template-columns:105px minmax(0,1fr); gap:12px; padding:10px 0; border-bottom:1px dashed var(--line); }
+    .item:last-child { border-bottom:0; }
+    .time { color:var(--muted); font-variant-numeric:tabular-nums; font-weight:700; }
+    .item p { margin:2px 0 0; color:var(--muted); font-size:.94rem; }
+    a { color:#176b85; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .links { display:flex; flex-wrap:wrap; gap:9px 16px; margin-top:8px; font-size:.92rem; }
+    .note { margin:14px 0; }
+    .note ul { margin:8px 0 0; padding-left:20px; }
+    .routebar { background:#eaf4f1; border:1px solid #cfe3dd; border-radius:12px; padding:13px 15px; margin:12px 0 16px; }
+    .routebar b { display:block; margin-bottom:5px; color:#205c54; }
+    .routebar .links { margin-top:5px; }
+    .extra-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+    .extra-card { border:1px solid var(--line); border-radius:12px; padding:14px; background:#fff; }
+    .extra-card p { margin:5px 0; color:var(--muted); font-size:.92rem; }
+    .pill { display:inline-block; font-size:.76rem; border-radius:999px; padding:2px 8px; background:#f0f2f5; color:#586477; margin:2px 4px 2px 0; }
+    .warning { border-left:4px solid #d39b35; padding:10px 13px; background:#fff8e9; border-radius:7px; margin:12px 0; }
+    .routebar a { font-weight:700; }
+    .routebar .route-primary { display:inline-flex; align-items:center; padding:9px 13px; border-radius:9px; background:#176b85; color:#fff; font-weight:800; text-decoration:none; margin:4px 8px 4px 0; }
+    .routebar .route-primary:hover { background:#12566b; text-decoration:underline; }
+    .small { color:var(--muted); font-size:.9rem; }
+    .route-order { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:6px 18px; margin:10px 0 2px; padding:10px 12px 10px 32px; background:rgba(255,255,255,.72); border-radius:9px; font-size:.92rem; }
+    .route-order li { padding:2px 0; }
+    footer { color:var(--muted); text-align:center; padding:24px 15px 38px; font-size:.85rem; }
+    @media(max-width:560px) { .item { grid-template-columns:1fr; gap:0; } .time { margin-bottom:2px; } header { padding-top:40px; } }
+    @media print { body { background:white; } header { padding:24px; } .tile,.day,.note { box-shadow:none; break-inside:avoid; } a { color:inherit; } }
+  
+    .transport-guide { background:#f7fafc; border:1px solid #dce6ed; border-radius:12px; padding:15px 17px; margin:0 0 16px; }
+    .transport-guide h4 { margin:0 0 8px; color:#244b61; font-size:1rem; }
+    .transport-guide p { margin:6px 0; }
+    .transport-guide ol,.transport-guide ul { margin:7px 0 8px; padding-left:22px; }
+    .transport-guide li { margin:4px 0; }
+    .transport-guide .links { display:flex; flex-wrap:wrap; gap:7px 12px; margin-top:9px; }
+    .transport-guide .links a { font-weight:700; }
+    .transport-guide .tip { color:#5d6978; font-size:.9rem; }
+
+
+    html { scroll-behavior:smooth; scroll-padding-top:92px; }
+    .top-nav { position:sticky; top:0; z-index:100; display:flex; flex-wrap:wrap; gap:8px; padding:12px 14px; margin:14px 0 18px; background:rgba(255,255,255,.96); border:1px solid var(--line); border-radius:14px; box-shadow:0 5px 18px rgba(25,40,60,.09); backdrop-filter:blur(8px); }
+    .top-nav a { display:inline-flex; align-items:center; justify-content:center; padding:9px 14px; border-radius:9px; background:#176b85; color:#fff; font-size:.9rem; font-weight:800; white-space:nowrap; text-decoration:none; }
+    .top-nav a:hover { background:#12566b; text-decoration:none; }
+    .top-nav a.secondary { background:#eaf4f1; color:#205c54; }
+    .top-nav a.secondary:hover { background:#d7ebe5; }
+    [id] { scroll-margin-top:90px; }
+    @media(max-width:560px) { .top-nav { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; } .top-nav a { flex:0 0 auto; } }
+
+
+
+    .daily-map-panel { margin:14px 0; padding:17px; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:0 3px 12px rgba(25,40,60,.05); }
+    .daily-map-panel h2 { margin:0 0 6px; font-size:1.12rem; color:#174d63; }
+    .daily-map-panel p { margin:6px 0 10px; }
+    .daily-map-actions { display:flex; flex-wrap:wrap; gap:9px; margin:10px 0 4px; }
+    .daily-map-actions a,.daily-map-actions button { display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:9px; padding:10px 13px; background:#176b85; color:#fff; font:inherit; font-size:.9rem; font-weight:800; text-decoration:none; cursor:pointer; }
+    .daily-map-actions button { background:#eaf4f1; color:#205c54; }
+    .daily-map-actions a:hover,.daily-map-actions button:hover { filter:brightness(.96); }
+    .daily-map-note { color:#5d6978; font-size:.86rem; }
+
+    .sample-panel{margin:22px 0;padding:20px;border:1px solid #cbd9d5;border-radius:14px;background:#f8fbfa}
+    .sample-panel h3{margin-top:0;color:#174f48}
+    .sample-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .sample-field{padding:11px 13px;background:#fff;border:1px solid #dce6e2;border-radius:9px;min-width:0}
+    .sample-field b{display:block;font-size:.82rem;color:#56716a;margin-bottom:5px}
+    .sample-field span{font-weight:650;overflow-wrap:anywhere}
+    .blank{display:inline-block;min-width:155px;border-bottom:1px solid #34443f;height:1.2em;vertical-align:bottom}
+    .sample-sub{margin:18px 0 8px;font-weight:750;color:#244f48}
+    .sample-panel .small{color:#5e6d68}
+    @media(max-width:600px){.sample-grid{grid-template-columns:1fr}.sample-panel{padding:14px}}
+    @media print{.sample-panel{break-inside:avoid;background:#fff}.top-nav{display:none}}
+
+  
+.entry-fold { margin-top: 28px; }
+.entry-fold > summary { cursor: pointer; font-weight: 800; font-size: 1.08rem; padding: 12px 4px; }
+.entry-fold[open] > summary { margin-bottom: 12px; }
+.entry-fold > summary::marker { color: var(--accent, #287a69); }
+
+
+.major-fold { margin: 22px 0; border: 1px solid var(--line, #dce4e8); border-radius: 14px; background: #fff; box-shadow: 0 3px 12px rgba(25,40,60,.05); overflow: hidden; }
+.major-fold > summary { cursor: pointer; list-style: none; position: relative; padding: 16px 48px 16px 18px; background: #f1f7f7; color: #174f5b; font-size: 1.08rem; font-weight: 850; }
+.major-fold > summary::-webkit-details-marker { display: none; }
+.major-fold > summary::after { content: '＋'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.25rem; font-weight: 700; }
+.major-fold[open] > summary::after { content: '−'; }
+.major-fold[open] > summary { border-bottom: 1px solid var(--line, #dce4e8); }
+.major-fold-content { padding: 14px 16px 18px; }
+.major-fold-content > :first-child { margin-top: 0; }
+.major-fold-content > :last-child { margin-bottom: 0; }
+.day-fold { margin: 14px 0; }
+.day-fold > summary { background: #edf4fb; color: #244e72; }
+@media(max-width:560px){ .major-fold > summary { padding:14px 42px 14px 14px; font-size:1rem; } .major-fold-content { padding:12px; } }
+
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="eyebrow">OKAYAMA TRIP · 3 NIGHTS 4 DAYS</div>
+<h1>오카야마 여행 일정</h1>
+<p>2027년 1월 16일(토) – 1월 19일(화) · 성인 3명</p>
+<p>관광과 맛집을 반반으로 즐기는 가성비 중심 여행</p>
+</div>
+</header>
+<main class="wrap">
+<section aria-label="여행 기본 정보" class="summary">
+<div class="tile"><strong>숙소</strong><span>Dormy Inn Okayama</span></div>
+<div class="tile"><strong>가는 편</strong><span>대한항공 · 1/16 09:05 출발</span></div>
+<div class="tile"><strong>오카야마 도착</strong><span>1/16 10:45</span></div>
+<div class="tile"><strong>귀국 편</strong><span>대한항공 · 1/19 11:55</span></div>
+</section>
+<nav aria-label="주요 항목 바로가기" class="top-nav">
+<a href="#itinerary">날짜별 일정</a>
+<a href="#day1-map">DAY 1 지도</a>
+<a href="#day2-map">DAY 2 지도</a>
+<a href="#day3-map">DAY 3 지도</a>
+<a href="#day4-map">DAY 4 지도</a>
+<a href="#day1">DAY 1</a>
+<a href="#day2">DAY 2</a>
+<a href="#day3">DAY 3</a>
+<a href="#day4">DAY 4</a>
+<a href="#korean-food">한국 음식 · 식사 대안</a>
+<a href="#hotel-guide">호텔 이용 가이드</a>
+<a class="secondary" href="#all-recommendations">추천 명소</a>
+<a class="secondary" href="#entry-customs">입국·세관신고서</a>
+<a class="secondary" href="#transport-budget">교통 · 예산</a>
+</nav>
+<section aria-label="날짜별 Google 지도" id="daily-maps">
+  <div class="daily-map-panel" id="day1-map">
+    <h2>🗺️ DAY 1 · 1월 16일 오카야마 시내 이동 지도</h2>
+    <p>호텔에서 출발해 점심 식당, 고라쿠엔, 오카야마성, 시내 산책 장소를 잇는 도보 중심 동선입니다.</p>
+    <div class="daily-map-actions">
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Dormy+Inn+Okayama%2C+Okayama%2C+Japan&amp;destination=Dormy+Inn+Okayama%2C+Okayama%2C+Japan&amp;waypoints=Katsudon+Nomura%2C+Okayama%2C+Japan%7COkayama+Korakuen%2C+Okayama%2C+Japan%7COkayama+Castle%2C+Okayama%2C+Japan%7CHayashibara+Museum+of+Art%2C+Okayama%2C+Japan%7COkayama+Gokoku+Shrine%2C+Okayama%2C+Japan%7COmotecho+Shopping+Street%2C+Okayama%2C+Japan%7CNishigawa+Canal+Park%2C+Okayama%2C+Japan&amp;travelmode=walking" target="_blank" rel="noopener">Google 지도에서 DAY 1 전체 동선 보기</a>
+      <button type="button" data-current-route data-destination="Dormy Inn Okayama, Okayama, Japan" data-waypoints="Katsudon Nomura, Okayama, Japan|Okayama Korakuen, Okayama, Japan|Okayama Castle, Okayama, Japan|Hayashibara Museum of Art, Okayama, Japan|Okayama Gokoku Shrine, Okayama, Japan|Omotecho Shopping Street, Okayama, Japan|Nishigawa Canal Park, Okayama, Japan" data-mode="walking">호텔에서 DAY 1 출발</button>
+    </div>
+    <p class="daily-map-note">선택 확장 장소는 실제 방문 여부에 따라 Google 지도에서 경유지를 조정하세요.</p>
+  </div>
+  <div class="daily-map-panel" id="day2-map">
+    <h2>🗺️ DAY 2 · 1월 17일 구라시키 이동 지도</h2>
+    <p>오카야마에서 JR로 구라시키까지 이동한 뒤, 미관지구와 아치 신사·오하라 미술관을 도보로 둘러보는 기본 코스입니다. 고지마·와슈산은 별도 선택 코스입니다.</p>
+    <div class="daily-map-actions">
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Dormy+Inn+Okayama%2C+Okayama%2C+Japan&amp;destination=Dormy+Inn+Okayama%2C+Okayama%2C+Japan&amp;waypoints=Okayama+Station%2C+Okayama%2C+Japan%7CKurashiki+Station%2C+Kurashiki%2C+Japan%7CKurashiki+Bikan+Historical+Quarter%2C+Kurashiki%2C+Japan%7CAchi+Shrine%2C+Kurashiki%2C+Japan%7COhara+Museum+of+Art%2C+Kurashiki%2C+Japan&amp;travelmode=transit" target="_blank" rel="noopener">Google 지도에서 DAY 2 전체 동선 보기</a>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station%2C+Okayama%2C+Japan&amp;destination=Kurashiki+Station%2C+Kurashiki%2C+Japan&amp;travelmode=transit" target="_blank" rel="noopener">JR 오카야마역 → 구라시키역</a>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Station%2C+Kurashiki%2C+Japan&amp;destination=Ohara+Museum+of+Art%2C+Kurashiki%2C+Japan&amp;waypoints=Kurashiki+Bikan+Historical+Quarter%2C+Kurashiki%2C+Japan%7CAchi+Shrine%2C+Kurashiki%2C+Japan&amp;travelmode=walking" target="_blank" rel="noopener">미관지구 → 아치 신사 → 오하라 미술관</a>
+      <button type="button" data-current-route data-destination="Kurashiki Station, Kurashiki, Okayama, Japan" data-waypoints="Kurashiki Bikan Historical Quarter, Kurashiki, Japan|Achi Shrine, Kurashiki, Japan|Ohara Museum of Art, Kurashiki, Japan" data-mode="walking">호텔에서 DAY 2 출발</button>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kojima+Station%2C+Kurashiki%2C+Japan&amp;destination=Washuzan+Second+Observatory%2C+Kurashiki%2C+Japan&amp;waypoints=Kojima+Jeans+Street%2C+Kurashiki%2C+Japan&amp;travelmode=transit" target="_blank" rel="noopener">선택: 고지마·와슈산</a>
+    </div>
+  </div>
+  <div class="daily-map-panel" id="day3-map">
+    <h2>🗺️ DAY 3 · 1월 18일 기비지·신사 이동 지도</h2>
+    <p>JR 이동, 신사 도보, 기비지 자전거 구간을 구분했습니다. 자전거 대여·반납 장소에 따라 실제 경로를 조정하세요.</p>
+    <div class="daily-map-actions">
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Dormy+Inn+Okayama%2C+Okayama%2C+Japan&amp;destination=Dormy+Inn+Okayama%2C+Okayama%2C+Japan&amp;waypoints=Okayama+Station%2C+Okayama%2C+Japan%7CKibitsu+Station%2C+Okayama%2C+Japan%7CKibitsu+Shrine%2C+Okayama%2C+Japan%7CBizen-Ichinomiya+Station%2C+Okayama%2C+Japan%7CBitchu+Kokubunji+Five-story+Pagoda%2C+Soja%2C+Japan%7CSoja+Station%2C+Soja%2C+Japan&amp;travelmode=transit" target="_blank" rel="noopener">Google 지도에서 DAY 3 전체 동선 보기</a>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station%2C+Okayama%2C+Japan&amp;destination=Kibitsu+Station%2C+Okayama%2C+Japan&amp;travelmode=transit" target="_blank" rel="noopener">JR 오카야마역 → 기비쓰역</a>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kibitsu+Station%2C+Okayama%2C+Japan&amp;destination=Kibitsu+Shrine%2C+Okayama%2C+Japan&amp;travelmode=walking" target="_blank" rel="noopener">기비쓰역 → 기비쓰 신사</a>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Bizen-Ichinomiya+Station%2C+Okayama%2C+Japan&amp;destination=Soja+Station%2C+Soja%2C+Japan&amp;waypoints=Bitchu+Kokubunji+Five-story+Pagoda%2C+Soja%2C+Japan&amp;travelmode=bicycling" target="_blank" rel="noopener">기비지 자전거길 → 비추 고쿠분지 → 소자역</a>
+      <button type="button" data-current-route data-destination="Kibitsu Shrine, Okayama, Japan" data-waypoints="Kibitsu Station, Okayama, Japan" data-mode="walking">호텔에서 DAY 3 출발</button>
+    </div>
+  </div>
+  <div class="daily-map-panel" id="day4-map">
+    <h2>🗺️ DAY 4 · 1월 19일 귀국 이동 지도</h2>
+    <p>호텔에서 오카야마역 서쪽 출구 공항버스 승강장으로 이동한 뒤, 공항 리무진버스로 오카야마 공항에 갑니다.</p>
+    <div class="daily-map-actions">
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Dormy+Inn+Okayama%2C+Okayama%2C+Japan&amp;destination=Okayama+Momotaro+Airport%2C+Okayama%2C+Japan&amp;waypoints=Okayama+Station+West+Exit+Bus+Stop+21%2C+Okayama%2C+Japan&amp;travelmode=transit" target="_blank" rel="noopener">Google 지도에서 DAY 4 전체 동선 보기</a>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Dormy+Inn+Okayama%2C+Okayama%2C+Japan&amp;destination=Okayama+Station+West+Exit+Bus+Stop+21%2C+Okayama%2C+Japan&amp;travelmode=walking" target="_blank" rel="noopener">호텔 → 공항버스 21번 승강장</a>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station+West+Exit%2C+Okayama%2C+Japan&amp;destination=Okayama+Momotaro+Airport%2C+Okayama%2C+Japan&amp;travelmode=transit" target="_blank" rel="noopener">오카야마역 → 오카야마 공항</a>
+      <button type="button" data-current-route data-destination="Okayama Station West Exit Bus Stop 21, Okayama, Japan" data-mode="walking">호텔에서 공항버스 승강장 출발</button>
+    </div>
+  </div>
+  <p class="daily-map-note">모든 날짜별 지도와 길찾기의 출발 기준은 Dormy Inn Okayama 호텔로 고정했습니다. GPS·브라우저 위치 권한은 사용하지 않습니다.</p>
+</section>
+<details class="major-fold" id="itinerary"><summary>🗓️ 날짜별 일정</summary><div class="major-fold-content">
+<details class="major-fold day-fold" id="day1"><summary>🗓️ DAY 1 · 1월 16일 토요일 · 오카야마 도착 · 고라쿠엔 · 오카야마성 · 시내 명소</summary><div class="major-fold-content"><section class="day">
+<div class="dayhead"><div><div class="date">DAY 1 · 1월 16일 토요일</div><h3>오카야마 도착 · 고라쿠엔 · 오카야마성 · 시내 명소</h3></div><span class="tag">시내 산책 + 선택 확장</span></div>
+<div class="routebar"><b>🚶 DAY 1 전체 동선 · 도보 순환</b><div class="links"><a class="route-primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=8-1+Nishikimachi%2C+Kita+Ward%2C+Okayama%2C+700-0902%2C+Japan&amp;destination=8-1+Nishikimachi%2C+Kita+Ward%2C+Okayama%2C+700-0902%2C+Japan&amp;waypoints=Katsudon+Nomura%2C+Okayama%2C+Japan%7COkayama+Korakuen%2C+Okayama%2C+Japan%7COkayama+Castle%2C+Okayama%2C+Japan%7CHayashibara+Museum+of+Art%2C+Okayama%2C+Japan%7COkayama+Gokoku+Shrine%2C+Okayama%2C+Japan%7COmotecho+Shopping+Street%2C+Okayama%2C+Japan%7CNishigawa+Canal+Park%2C+Okayama%2C+Japan&amp;travelmode=walking">📍 DAY 1 시내 핵심 순환 지도 열기</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Dormy+Inn+Okayama&amp;waypoints=AEON+Mall+Okayama%7COkayama+Ichibangai&amp;travelmode=walking">역 주변 쇼핑 후 호텔 복귀</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Omotecho+Shopping+Street&amp;destination=Dormy+Inn+Okayama&amp;travelmode=walking">오모테초 → 호텔</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Castle&amp;destination=AEON+MALL+Okayama&amp;travelmode=walking">오카야마성 → 이온몰</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Castle&amp;destination=Dormy+Inn+Okayama&amp;travelmode=walking">오카야마성 → 호텔</a></div><div class="small">지도 경유지는 아래 번호 순서대로 입력되어 있습니다. Google 지도에서 경로와 정류장 목록을 함께 확인하세요.</div><ol class="route-order"><li><b>출발</b> · Dormy Inn Okayama</li><li>카츠동 노무라</li><li>오카야마 고라쿠엔</li><li>오카야마성</li><li>하야시바라 미술관</li><li>오카야마 고코쿠 신사</li><li>오모테초 상점가</li><li>니시가와 녹도공원</li><li><b>도착</b> · Dormy Inn Okayama</li></ol></div>
+<div class="transport-guide">
+<h4>🚍 공항에서 호텔·시내로 이동하는 방법</h4>
+<ol>
+<li><b>공항 리무진버스:</b> 입국장을 나와 버스 승강장 2번으로 이동합니다. 오카야마역 서쪽 출구행 표지판을 확인하고 줄을 섭니다. 오카야마역까지 약 30분, 성인 편도 1,000엔 기준입니다.</li>
+<li><b>표 구입:</b> 현금·승차권 이용 시 공항 버스 승강장 매표기에서 ‘Okayama Station West Exit’를 선택해 표를 구입합니다. ICOCA·Suica 등 교통 IC카드는 승차·하차 때 리더기에 각각 터치할 수 있습니다. 버스는 예약제가 아니므로 정류장에서 바로 탑승합니다.</li>
+<li><b>호텔:</b> 오카야마역 서쪽 출구에서 하차 후 Dormy Inn Okayama까지 도보 또는 택시로 이동합니다. 호텔에 짐을 맡긴 뒤 시내 일정은 도보 이동을 기본으로 합니다.</li>
+<li><b>노면전차 대안:</b> 오카야마역 앞 정류장에서 히가시야마행을 타고 ‘城下(시로시타)’에서 내리면 오카야마성·고라쿠엔 방면으로 걸어갈 수 있습니다. 뒤쪽 승차·앞쪽 하차이며, 현금은 하차 시 160엔을 운임함에 넣고 IC카드는 승차·하차 때 터치합니다.</li>
+</ol>
+<div class="tip">공항버스는 2027년 1월 31일까지 게시된 시즌 시간표를 확인하고, 출발 직전 최신 운행표를 다시 확인하세요. 노면전차는 일정상 걷기 힘들 때만 이용하면 됩니다.</div>
+<div class="links"><a href="https://www.okayama-airport.org/en/access/bus">공항 공식 버스 시간표·승강장</a><a href="https://okayama-kido.co.jp/bus/kuukou.html">공항버스 표·IC카드 이용법</a><a href="https://okayama-kido.co.jp/tram/how-to-use/">노면전차 승하차·요금 안내</a></div>
+</div>
+<div class="item"><div class="time">10:45–11:30</div><div><b>오카야마 공항 도착</b><p>입국 수속 및 수하물 찾기. 실제 소요 시간에 따라 뒤 일정은 조정.</p></div></div>
+<div class="item"><div class="time">11:30–12:10</div><div><b>공항 리무진버스 탑승</b><p>공항 2번 승강장 → 오카야마역 서쪽 출구. 약 30분, 성인 편도 약 1,000엔 기준.</p></div></div>
+<div class="item"><div class="time">12:40–13:00</div><div><b>호텔에 짐 맡기기</b><p>Dormy Inn Okayama 체크인 전 짐 보관 요청.</p></div></div>
+<div class="item"><div class="time">13:00–14:00</div><div><b>점심: 데미카츠동</b><p>오카야마 명물 돈가스 덮밥. 후보: Katsudon Nomura.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%A0%90%EC%8B%AC%3A+%EB%8D%B0%EB%AF%B8%EC%B9%B4%EC%B8%A0%EB%8F%99+Okayama+Japan">점심: 데미카츠동 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Dormy+Inn+Okayama%2C+Okayama%2C+Japan&amp;destination=Katsudon+Nomura%2C+Okayama%2C+Japan&amp;travelmode=transit">가는 방법</a></div></div></div>
+<div class="item"><div class="time">14:15–15:30</div><div><b>오카야마 고라쿠엔</b><p>일본 3대 정원 중 하나로 꼽히는 정원 산책.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+%EA%B3%A0%EB%9D%BC%EC%BF%A0%EC%97%94+Okayama+Japan">오카야마 고라쿠엔 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Katsudon+Nomura%2C+Okayama%2C+Japan&amp;destination=Okayama+Korakuen%2C+Okayama%2C+Japan&amp;travelmode=walking">가는 방법 · 점심 식당에서 출발</a></div></div></div>
+<div class="item"><div class="time">15:30–16:30</div><div><b>오카야마성</b><p>고라쿠엔에서 도보 이동 후 성 주변과 전시 관람.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88%EC%84%B1+Okayama+Japan">오카야마성 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Korakuen%2C+Okayama%2C+Japan&amp;destination=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88%EC%84%B1+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div></div>
+<section class="transport-guide" id="castle-direct-routes">
+<h4>🚶 오카야마성에서 바로 이동하는 방법 · 선택 경로 2가지</h4>
+<p><b>고라쿠엔·오카야마성 관람을 마친 뒤에는 아래 두 경로 중 하나를 선택하세요.</b> 일본어를 몰라도 길을 찾기 쉽도록 도보를 기본으로 안내합니다. Google 지도 버튼을 누르면 반드시 직전 방문 장소인 오카야마성을 출발지로 지정한 길찾기가 열립니다.</p>
+<div class="extra-grid">
+<div class="extra-card">
+<b>① 오카야마성 → 이온몰 오카야마</b>
+<p><span class="pill">추천 · 도보</span><span class="pill">약 20~25분</span><span class="pill">요금 무료</span></p>
+<ol>
+<li>성의 정문 쪽으로 나와 <b>県庁通り(켄초도리)</b> 방향으로 이동합니다.</li>
+<li>큰길을 따라 오카야마역 방향(서쪽)으로 계속 걷습니다.</li>
+<li><b>イオンモール岡山(이온모루 오카야마)</b> 건물 표지와 입구를 확인합니다.</li>
+<li>도착하면 지하 1층 또는 1층 출입구로 들어가면 됩니다.</li>
+</ol>
+<p class="tip">거리 약 2km 기준의 도보 안내입니다. 신호 대기와 보행 속도에 따라 달라질 수 있습니다. 버스를 이용하고 싶으면 지도에서 대중교통 탭을 확인하세요. 정류장·운행편은 당일 시간대에 따라 달라집니다.</p>
+<div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Castle%2C+Okayama%2C+Japan&amp;destination=AEON+MALL+Okayama%2C+1-2-1+Shimoishii%2C+Okayama%2C+Japan&amp;travelmode=walking">📍 오카야마성 → 이온몰 도보 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Castle%2C+Okayama%2C+Japan&amp;destination=AEON+MALL+Okayama%2C+1-2-1+Shimoishii%2C+Okayama%2C+Japan&amp;travelmode=transit">🚌 대중교통 경로 보기</a></div>
+</div>
+<div class="extra-card">
+<b>② 오카야마성 → Dormy Inn Okayama 호텔</b>
+<p><span class="pill">추천 · 도보</span><span class="pill">약 15~20분</span><span class="pill">요금 무료</span></p>
+<ol>
+<li>오카야마성 정문에서 나와 <b>県庁通り(켄초도리)</b> 또는 시내 중심가 방향으로 이동합니다.</li>
+<li>호텔 주소가 있는 <b>錦町(니시키마치)</b> 방향으로 걷습니다.</li>
+<li>목적지 주소 <b>8-1 Nishikimachi</b>를 지도와 대조합니다.</li>
+<li>호텔 간판 <b>天然温泉 吉備の湯 ドーミーイン岡山</b> 또는 <b>Dormy Inn Okayama</b>를 확인하고 입장합니다.</li>
+</ol>
+<p class="tip">짐이 많거나 비가 오면 택시가 편합니다. 택시 기사에게 아래 일본어 문장을 보여주세요. 도보 시간은 대략적인 예상이며 실제 경로에 따라 달라집니다.</p>
+<div class="sample-field"><b>택시 기사에게 보여주기</b><span>ドーミーイン岡山までお願いします。<br/>도미인 오카야마까지 부탁합니다.</span></div>
+<div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Castle%2C+Okayama%2C+Japan&amp;destination=Dormy+Inn+Okayama%2C+8-1+Nishikimachi%2C+Okayama%2C+Japan&amp;travelmode=walking">📍 오카야마성 → 호텔 도보 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Castle%2C+Okayama%2C+Japan&amp;destination=Dormy+Inn+Okayama%2C+8-1+Nishikimachi%2C+Okayama%2C+Japan&amp;travelmode=transit">🚌 대중교통 경로 보기</a></div>
+</div>
+</div>
+<div class="warning"><b>일본어를 몰라도 괜찮아요.</b> 길을 물어볼 때 휴대전화 화면에 목적지 일본어를 보여주면 됩니다. 이온몰은 <b>イオンモール岡山</b>, 호텔은 <b>ドーミーイン岡山</b>입니다. Google 지도 경로는 현장 공사·교통 상황에 따라 바뀔 수 있으니 출발 직전에 다시 확인하세요.</div>
+</section>
+<div class="item"><div class="time">선택 확장</div><div><b>하야시바라 미술관 · 오카야마 고코쿠 신사</b><p>오카야마성 주변의 추가 문화 코스. 관람 시간과 월요일 휴관 여부 등은 시설별 확인.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%95%98%EC%95%BC%EC%8B%9C%EB%B0%94%EB%9D%BC+%EB%AF%B8%EC%88%A0%EA%B4%80+Okayama+Japan">하야시바라 미술관 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%ED%95%98%EC%95%BC%EC%8B%9C%EB%B0%94%EB%9D%BC+%EB%AF%B8%EC%88%A0%EA%B4%80+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88%EC%84%B1+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+%EA%B3%A0%EC%BD%94%EC%BF%A0+%EC%8B%A0%EC%82%AC+Okayama+Japan">오카야마 고코쿠 신사 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+%EA%B3%A0%EC%BD%94%EC%BF%A0+%EC%8B%A0%EC%82%AC+Okayama+Japan&amp;travelmode=transit&amp;origin=%ED%95%98%EC%95%BC%EC%8B%9C%EB%B0%94%EB%9D%BC+%EB%AF%B8%EC%88%A0%EA%B4%80+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">저녁 전후</div><div><b>오모테초 상점가 · 니시가와 녹도공원</b><p>아케이드 쇼핑과 강변 산책. 체력이 남으면 호텔 근처까지 이어서 걷기.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%EB%AA%A8%ED%85%8C%EC%B4%88+%EC%83%81%EC%A0%90%EA%B0%80+Okayama+Japan">오모테초 상점가 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%98%A4%EB%AA%A8%ED%85%8C%EC%B4%88+%EC%83%81%EC%A0%90%EA%B0%80+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+%EA%B3%A0%EC%BD%94%EC%BF%A0+%EC%8B%A0%EC%82%AC+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8B%88%EC%8B%9C%EA%B0%80%EC%99%80+%EB%85%B9%EB%8F%84%EA%B3%B5%EC%9B%90+Okayama+Japan">니시가와 녹도공원 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%8B%88%EC%8B%9C%EA%B0%80%EC%99%80+%EB%85%B9%EB%8F%84%EA%B3%B5%EC%9B%90+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%98%A4%EB%AA%A8%ED%85%8C%EC%B4%88+%EC%83%81%EC%A0%90%EA%B0%80+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">추가 쇼핑</div><div><b>이온몰 오카야마 · 오카야마 이치방가이 · 산스테</b><p>역 주변 쇼핑과 간식, 기념품 구매 후보. 비나 추위가 심할 때 실내 대안.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9D%B4%EC%98%A8%EB%AA%B0+%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+Okayama+Japan">이온몰 오카야마 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%9D%B4%EC%98%A8%EB%AA%B0+%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+Okayama+Japan&amp;travelmode=transit&amp;origin=%EB%8B%88%EC%8B%9C%EA%B0%80%EC%99%80+%EB%85%B9%EB%8F%84%EA%B3%B5%EC%9B%90+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+%EC%9D%B4%EC%B9%98%EB%B0%A9%EA%B0%80%EC%9D%B4+Okayama+Japan">오카야마 이치방가이 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+%EC%9D%B4%EC%B9%98%EB%B0%A9%EA%B0%80%EC%9D%B4+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%9D%B4%EC%98%A8%EB%AA%B0+%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%82%B0%EC%8A%A4%ED%85%8C+Okayama+Japan">산스테 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%82%B0%EC%8A%A4%ED%85%8C+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+%EC%9D%B4%EC%B9%98%EB%B0%A9%EA%B0%80%EC%9D%B4+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">저녁</div><div><b>오카야마 라멘·현지 음식 저녁 식사 · 호텔 대욕장</b><p>특정 식당을 확정하지 않고, 당일 동선과 영업 여부에 따라 선택합니다. 오카야마 라멘(봇케 라멘), 굴 오코노미야키·호르몬 우동(오코노미야키 모리), 바라즈시·마마카리 스시(아즈마 스시)가 현지 음식 후보입니다. 일본 음식이 입에 맞지 않으면 역 주변 한국 식당(한 다이닝 야오미, 현창불고기, 한국주점 혼마치 NOWA)으로 바꿔도 됩니다. 식사 후 호텔로 돌아와 대욕장에서 휴식하세요.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bokkee+Ramen+Okayama">봇케 라멘 지도</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Okonomiyaki+Mori+1-6-9+Hokancho+Okayama">오코노미야키 모리 지도</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Azuma+Sushi+Sun+Station+Terrace+Okayama">아즈마 스시 지도</a></div></div></div>
+<div class="links">
+<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Momotaro+Airport&amp;destination=Dormy+Inn+Okayama&amp;travelmode=transit">공항 → 호텔 지도</a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Dormy+Inn+Okayama&amp;destination=Okayama+Korakuen&amp;travelmode=walking">호텔 → 고라쿠엔 도보</a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Korakuen&amp;destination=Okayama+Castle&amp;travelmode=walking">고라쿠엔 → 오카야마성 도보</a>
+</div>
+<section class="note">
+<h3>🍱 DAY 1 식당·카페 추천 · 오카야마</h3>
+<div class="item"><div class="time">점심 후보</div><div><b>카츠동 노무라 (味司 野村)</b><p>오카야마 명물 데미카츠동 원조로 알려진 가게. 첫날 점심 후보로 추천합니다. 1월 16일은 토요일이라 주말 점심 영업 시간 확인 후 방문하세요.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Katsudon+Nomura+1-10+Heiwacho+Okayama">Google 지도에서 식당 핀 열기</a></div></div></div>
+<div class="item"><div class="time">점심/저녁</div><div><b>식당 야마토 (食堂やまと)</b><p>데미카츠동과 추카소바(일본식 중화면)를 함께 맛볼 수 있는 노포. 화요일 휴무로 안내되는 경우가 많아 방문 전 확인하세요.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Shokudo+Yamato+1-9-7+Omotecho+Okayama">Google 지도에서 식당 핀 열기</a></div></div></div>
+<div class="item"><div class="time">저녁</div><div><b>오코노미야키 모리 (お好み焼き もり)</b><p>굴 오코노미야키(카키오코), 호르몬 우동, 오카야마 특산 재료를 넣은 철판 요리가 유명합니다. 좌석이 많지 않아 예약을 고려하세요.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Okonomiyaki+Mori+1-6-9+Hokancho+Okayama">Google 지도에서 식당 핀 열기</a></div></div></div>
+<div class="item"><div class="time">역 주변</div><div><b>아즈마 스시 산스테 오카야마점 (吾妻寿司)</b><p>오카야마역 연결 상업시설 안에 있어 이동 전후 들르기 편합니다. 바라즈시와 마마카리 스시 등 지역 초밥을 맛보기 좋아요.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Azuma+Sushi+Sun+Station+Terrace+Okayama">Google 지도에서 식당 핀 열기</a></div></div></div>
+<div class="item"><div class="time">라멘</div><div><b>봇케 라멘 (ぼっけゑラーメン)</b><p>진한 국물의 오카야마 라멘을 먹고 싶을 때 후보. 역 동쪽 시내 쪽에 있습니다.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bokkee+Ramen+Okayama">Google 지도에서 식당 핀 열기</a></div></div></div>
+<div class="item"><div class="time">추가 후보</div><div><b>묘진마루 오카야마 혼마치 · 오카야마 고라쿠스시</b><p>가다랑어 짚불구이 등 해산물 요리, 회전초밥/초밥류를 먹고 싶을 때 추가 후보. 지점·영업시간 확인.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Myojinmaru+Okayama+Honmachi">묘진마루 지도</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Okayama+Kouraku+Sushi">고라쿠스시 지도</a></div></div></div>
+<div class="item"><div class="time">간식</div><div><b>기비당고 · 무라스즈메 · 과일 파르페</b><p>오카야마역 기념품 매장과 구라시키 모모코 등에서 지역 간식과 제철 과일 디저트 탐색.</p></div></div>
+<div class="links">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=restaurants%20near%20Okayama%20Station%2C%20Okayama%2C%20Japan">오카야마역 주변 식당 지도 더 보기</a>
+</div>
+</section>
+
+</div></details>
+<details class="major-fold day-fold" id="day2"><summary>🗓️ DAY 2 · 1월 17일 일요일 · 구라시키 미관지구 · 고지마 진즈 스트리트 · 와슈산</summary><div class="major-fold-content"><section class="day">
+<div class="dayhead"><div><div class="date">DAY 2 · 1월 17일 일요일</div><h3>구라시키 미관지구 · 고지마 진즈 스트리트 · 와슈산</h3></div><span class="tag">전통 거리 · 예술 · 쇼핑 · 전망</span></div>
+<div class="routebar"><b>🚆 DAY 2 전체 동선 · 구간별 지도</b><div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Kurashiki+Station&amp;travelmode=transit">① JR 오카야마역 → 구라시키역</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Station&amp;destination=Kurashiki+Station&amp;waypoints=Kurashiki+Bikan+Historical+Quarter%7CAchi+Shrine%7COhara+Museum+of+Art%7CShinkeien+Garden%7CKurashiki+Museum+of+Folk+Craft%7CKurashiki+Ivy+Square%7CKurashiki+Denim+Street&amp;travelmode=walking">② 미관지구 도보 순환</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Station&amp;destination=Mitsui+Outlet+Park+Kurashiki&amp;waypoints=Ario+Kurashiki&amp;travelmode=walking">③ 아울렛·아리오 쇼핑</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kojima+Station&amp;destination=Washuzan+Second+Observation+Deck&amp;waypoints=Kojima+Jeans+Street%7CShimotsui+Old+Town&amp;travelmode=transit">④ 고지마·시모쓰이·와슈산 선택 코스</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Station&amp;destination=Okayama+Station&amp;travelmode=transit">⑤ 구라시키역 → 오카야마역 복귀</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Dormy+Inn+Okayama&amp;travelmode=walking">⑥ 오카야마역 → 호텔</a></div><div class="small">개별 장소의 ‘가는 방법’은 바로 앞 일정 장소를 출발지로 설정했습니다.</div></div>
+<div class="transport-guide">
+<h4>🚆 DAY 2 교통 안내: 오카야마 → 구라시키 → (선택) 고지마·와슈산</h4>
+<ol>
+<li><b>오카야마역에서 JR 산요 본선:</b> 역 중앙 개찰구 안 전광판에서 ‘倉敷 (Kurashiki)’ 정차 여부를 확인하고 산요 본선 보통열차를 탑니다. 약 17분. 특급권이 필요 없는 일반열차입니다.</li>
+<li><b>승차권 구입:</b> 개찰구 앞 자동발매기에서 언어를 English로 바꾸고 목적지 ‘Kurashiki’를 검색해 어른 표를 1인 1장씩 구입합니다. ICOCA 등 IC카드가 있으면 각자 개찰구에서 입장·하차 터치하면 됩니다. 종이표는 들어갈 때 넣고 도착역에서 회수합니다.</li>
+<li><b>구라시키역 → 미관지구:</b> 남쪽 출구로 나와 상점가 방향으로 약 10~15분 걷습니다. 짐이 많거나 비가 오면 역 앞 버스 정류장에서 ‘오하라미술관 앞’ 방면 버스를 이용할 수 있습니다.</li>
+<li><b>고지마로 이동하는 선택 코스:</b> 구라시키역으로 돌아와 JR로 오카야마역을 거쳐 세토오하시선 고지마행 열차를 이용하거나, 오카야마역에서 고지마행 열차를 확인합니다. 고지마역에서 진즈 스트리트까지 도보 약 15분입니다.</li>
+<li><b>고지마 진즈 버스:</b> 운행일에 맞으면 고지마역 5번 승강장 등 지정 승강장에서 탑승해 ‘고지마 시민교류센터/다이쇼바시/노자키가 옛집’ 정류장을 이용합니다. 진즈 버스 1일권은 성인 620엔으로 안내되지만, 2027년 1월 17일 운행 여부와 노선·판매처를 출발 전 확인하세요.</li>
+<li><b>와슈산 전망대:</b> 고지마역에서 시모쓰이 순환버스를 타고 ‘와슈산 제2전망대’ 정류장에서 내려 도보 약 5분입니다. 이 구간은 배차가 많지 않을 수 있으니 왕복 시간표를 먼저 확인하고, 막차를 놓치지 않도록 하세요.</li>
+<li><b>복귀:</b> 고지마역 또는 구라시키역에서 JR을 타고 오카야마역으로 돌아온 뒤 호텔까지 도보 이동합니다.</li>
+</ol>
+<div class="tip">구라시키 미관지구는 역에서 걸어갈 수 있습니다. 아울렛·아리오(역 북쪽)와 미관지구(역 남쪽), 고지마·와슈산은 서로 방향이 달라 하루에 전부 넣으면 매우 빠듯합니다. 버스는 IC카드 지원 여부를 차량의 IC 표시로 확인하고, 미지원이면 현금으로 준비하세요.</div>
+<div class="links"><a href="https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/basics/">JR 표 사기·개찰구·열차 타는 법</a><a href="https://www.westjr.co.jp/global/en/howto/guide/movie04.html">ICOCA 이용법</a><a href="https://www.okayama-japan.jp/en/spot/10827">고지마 진즈 스트리트 접근 안내</a><a href="https://www.okayama-japan.jp/en/spot/17044">진즈 버스 노선·운행일</a><a href="https://www.okayama-japan.jp/en/spot/10762">와슈산 버스 접근</a></div>
+</div>
+<div class="item"><div class="time">오전</div><div><b>JR로 구라시키 이동</b><p>오카야마역 → 구라시키역. 산요 본선 일반열차 기준 약 17분, 편도 약 330엔 예상.</p></div></div>
+<div class="item"><div class="time">오전–오후</div><div><b>구라시키 미관지구 산책</b><p>흰 벽 창고와 운하 주변을 걷고 상점과 카페 구경.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+%EB%AF%B8%EA%B4%80%EC%A7%80%EA%B5%AC+%EC%82%B0%EC%B1%85+Okayama+Japan">구라시키 미관지구 산책 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Station%2C+Okayama%2C+Japan&amp;destination=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+%EB%AF%B8%EA%B4%80%EC%A7%80%EA%B5%AC+%EC%82%B0%EC%B1%85+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div></div>
+<div class="item"><div class="time">오전–오후</div><div><b>구라시키 미관지구 세부 산책</b><p>구라시키강 운하 보트, 구라시키관, 혼마치·히가시마치 거리, 구라시키 민예관, 구라시키 고고관, 오하시가 주택, 모모타로 가라쿠리 박물관을 모두 후보에 추가.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+%EB%AF%B8%EA%B4%80%EC%A7%80%EA%B5%AC+%EC%84%B8%EB%B6%80+%EC%82%B0%EC%B1%85+Okayama+Japan">구라시키 미관지구 세부 산책 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+%EB%AF%B8%EA%B4%80%EC%A7%80%EA%B5%AC+%EC%84%B8%EB%B6%80+%EC%82%B0%EC%B1%85+Okayama+Japan&amp;travelmode=transit&amp;origin=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+%EB%AF%B8%EA%B4%80%EC%A7%80%EA%B5%AC+%EC%82%B0%EC%B1%85+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">오후</div><div><b>아치 신사 · 오하라 미술관 · 신케이엔</b><p>언덕 전망, 서양미술 컬렉션, 일본식 정원을 묶는 코스. 오하라 미술관은 월요일 휴관이 일반적이므로 일요일 방문을 우선.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EC%B9%98+%EC%8B%A0%EC%82%AC+Okayama+Japan">아치 신사 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%95%84%EC%B9%98+%EC%8B%A0%EC%82%AC+Okayama+Japan&amp;travelmode=transit&amp;origin=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+%EB%AF%B8%EA%B4%80%EC%A7%80%EA%B5%AC+%EC%84%B8%EB%B6%80+%EC%82%B0%EC%B1%85+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%ED%95%98%EB%9D%BC+%EB%AF%B8%EC%88%A0%EA%B4%80+Okayama+Japan">오하라 미술관 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%98%A4%ED%95%98%EB%9D%BC+%EB%AF%B8%EC%88%A0%EA%B4%80+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%95%84%EC%B9%98+%EC%8B%A0%EC%82%AC+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%8B%A0%EC%BC%80%EC%9D%B4%EC%97%94+Okayama+Japan">신케이엔 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%8B%A0%EC%BC%80%EC%9D%B4%EC%97%94+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%98%A4%ED%95%98%EB%9D%BC+%EB%AF%B8%EC%88%A0%EA%B4%80+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">오후 간식</div><div><b>구라시키 모모코 · 아이비스퀘어 · 데님 스트리트</b><p>제철 과일 파르페, 붉은 벽돌 복합시설과 공예 체험, 데님·돗자리·마스킹테이프 등 지역 쇼핑.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+%EB%AA%A8%EB%AA%A8%EC%BD%94+Okayama+Japan">구라시키 모모코 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+%EB%AA%A8%EB%AA%A8%EC%BD%94+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%8B%A0%EC%BC%80%EC%9D%B4%EC%97%94+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EC%9D%B4%EB%B9%84%EC%8A%A4%ED%80%98%EC%96%B4+Okayama+Japan">아이비스퀘어 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%95%84%EC%9D%B4%EB%B9%84%EC%8A%A4%ED%80%98%EC%96%B4+Okayama+Japan&amp;travelmode=transit&amp;origin=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+%EB%AA%A8%EB%AA%A8%EC%BD%94+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8D%B0%EB%8B%98+%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8+Okayama+Japan">데님 스트리트 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%8D%B0%EB%8B%98+%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%95%84%EC%9D%B4%EB%B9%84%EC%8A%A4%ED%80%98%EC%96%B4+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">선택 확장</div><div><b>고지마 진즈 스트리트 · 와슈산 전망대 · 시모쓰이 항구</b><p>구라시키 남쪽 고지마 지역까지 이동하는 장거리 확장 코스. 세토대교와 세토내해 전망, 옛 항구마을을 더할 수 있지만 대중교통 배차와 막차를 반드시 확인.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B3%A0%EC%A7%80%EB%A7%88+%EC%A7%84%EC%A6%88+%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8+Okayama+Japan">고지마 진즈 스트리트 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B3%A0%EC%A7%80%EB%A7%88+%EC%A7%84%EC%A6%88+%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8+Okayama+Japan&amp;travelmode=transit&amp;origin=%EB%8D%B0%EB%8B%98+%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%99%80%EC%8A%88%EC%82%B0+%EC%A0%84%EB%A7%9D%EB%8C%80+Okayama+Japan">와슈산 전망대 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%99%80%EC%8A%88%EC%82%B0+%EC%A0%84%EB%A7%9D%EB%8C%80+Okayama+Japan&amp;travelmode=transit&amp;origin=%EA%B3%A0%EC%A7%80%EB%A7%88+%EC%A7%84%EC%A6%88+%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%8B%9C%EB%AA%A8%EC%93%B0%EC%9D%B4+%ED%95%AD%EA%B5%AC+Okayama+Japan">시모쓰이 항구 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%8B%9C%EB%AA%A8%EC%93%B0%EC%9D%B4+%ED%95%AD%EA%B5%AC+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%99%80%EC%8A%88%EC%82%B0+%EC%A0%84%EB%A7%9D%EB%8C%80+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">쇼핑 확장</div><div><b>미쓰이 아울렛 파크 구라시키 · 아리오 구라시키</b><p>구라시키역 북쪽 쇼핑 구역. 미관지구와 반대 방향이므로 고지마 코스와 모두 넣기보다는 남는 시간에 선택.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%AF%B8%EC%93%B0%EC%9D%B4+%EC%95%84%EC%9A%B8%EB%A0%9B+%ED%8C%8C%ED%81%AC+%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+Okayama+Japan">미쓰이 아울렛 파크 구라시키 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%AF%B8%EC%93%B0%EC%9D%B4+%EC%95%84%EC%9A%B8%EB%A0%9B+%ED%8C%8C%ED%81%AC+%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%8B%9C%EB%AA%A8%EC%93%B0%EC%9D%B4+%ED%95%AD%EA%B5%AC+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EB%A6%AC%EC%98%A4+%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+Okayama+Japan">아리오 구라시키 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%95%84%EB%A6%AC%EC%98%A4+%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+Okayama+Japan&amp;travelmode=transit&amp;origin=%EB%AF%B8%EC%93%B0%EC%9D%B4+%EC%95%84%EC%9A%B8%EB%A0%9B+%ED%8C%8C%ED%81%AC+%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">저녁</div><div><b>오카야마 귀환</b><p>역 주변에서 저녁 식사 후 호텔 휴식.</p></div></div>
+<div class="links">
+<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Kurashiki+Station&amp;travelmode=transit">오카야마역 → 구라시키역</a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Station&amp;destination=Kurashiki+Bikan+Historical+Quarter&amp;travelmode=walking">구라시키역 → 미관지구 도보</a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Bikan+Historical+Quarter&amp;destination=Achi+Shrine+Kurashiki&amp;travelmode=walking">미관지구 → 아치 신사 도보</a>
+</div>
+<section class="note">
+<h3>🍜 DAY 2 식당·카페 추천 · 구라시키</h3>
+<div class="item"><div class="time">점심</div><div><b>카파 (名代とんかつ かっぱ)</b><p>데미카츠 스타일 돈가스로 유명한 구라시키 식당. 미관지구 산책과 묶기 좋지만 대기가 생길 수 있어요.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kappa+Tonkatsu+2-17-2+Achi+Kurashiki">Google 지도에서 식당 핀 열기</a></div></div></div>
+<div class="item"><div class="time">점심</div><div><b>구라시키 라멘 마스야 (倉敷らーめん 升家)</b><p>미관지구 근처에서 라멘을 먹고 싶을 때 좋은 대안입니다.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kurashiki+Ramen+Masuya+2-22-3+Achi+Kurashiki">Google 지도에서 식당 핀 열기</a></div></div></div>
+<div class="item"><div class="time">우동</div><div><b>후루이치 붓카케안 (ふるいち ぶっかけ庵)</b><p>구라시키 명물 붓카케 우동 후보. 미관지구 가까이 있어 산책 중 들르기 좋습니다.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Furuichi+Bukkake-an+Kurashiki">지도에서 위치 보기</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Bikan+Historical+Quarter&amp;destination=Furuichi+Bukkake-an+Kurashiki&amp;travelmode=walking">미관지구에서 가는 길</a></div></div></div>
+<div class="item"><div class="time">간식·카페</div><div><b>미야케 쇼텐 (三宅商店)</b><p>옛 민가 분위기의 카페. 계절 과일 파르페와 카레 등이 후보입니다.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Miyake+Shoten+Kurashiki">지도에서 위치 보기</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Ohara+Museum+of+Art&amp;destination=Miyake+Shoten+Kurashiki&amp;travelmode=walking">오하라 미술관에서 가는 길</a></div></div></div>
+<div class="item"><div class="time">저녁 후보</div><div><b>미소카츠 우메노키 (味噌カツ 梅の木)</b><p>구라시키식 미소카츠 전문점. 저녁 영업 여부와 대기 시간을 확인하세요.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Miso-katsu+Umenoki+Kurashiki">지도에서 위치 보기</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Bikan+Historical+Quarter&amp;destination=Miso-katsu+Umenoki+Kurashiki&amp;travelmode=walking">미관지구에서 가는 길</a></div></div></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=restaurants+Kurashiki+Bikan+Historical+Quarter">구라시키 미관지구 주변 식당 지도 더 보기</a></div>
+</section></section>
+</div></details>
+<details class="major-fold day-fold" id="day3"><summary>🗓️ DAY 3 · 1월 18일 월요일 · 기비지 자전거길 · 신사 · 오카야마 시내 · 비젠 선택 코스</summary><div class="major-fold-content"><section class="day">
+<div class="dayhead"><div><div class="date">DAY 3 · 1월 18일 월요일</div><h3>기비지 자전거길 · 신사 · 오카야마 시내 · 비젠 선택 코스</h3></div><span class="tag">전원 풍경 · 문화 · 쇼핑</span></div>
+<div class="routebar"><b>🚲 DAY 3 전체 동선 · 기비지와 시내 구간 분리</b><div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Kibitsu+Station&amp;travelmode=transit">① JR 오카야마역 → 기비쓰역</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kibitsu+Station&amp;destination=Kibitsu+Shrine&amp;travelmode=walking">② 기비쓰역 → 기비쓰 신사</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kibitsuhiko+Shrine&amp;destination=Bitchu+Kokubunji+Temple&amp;travelmode=bicycling">③ 기비쓰히코 신사 → 기비지·고쿠분지 자전거</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Soja+Station&amp;destination=Okayama+Station&amp;travelmode=transit">④ 소자역 → 오카야마역 복귀</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Dormy+Inn+Okayama&amp;waypoints=Omotecho+Shopping+Street%7CTenmaya+Okayama%7CAEON+Mall+Okayama%7CNishigawa+Canal+Park&amp;travelmode=walking">⑤ 오카야마 시내 쇼핑·산책 → 호텔</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Saijo+Inari&amp;travelmode=transit">대안 A · 사이조이나리</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Soja+Station&amp;destination=Kinojo+Castle&amp;travelmode=transit">대안 B · 기노조</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Imbe+Station&amp;travelmode=transit">대안 C · 비젠 이마베</a></div><div class="small">개별 장소의 ‘가는 방법’은 바로 앞 일정 장소를 출발지로 설정했습니다.</div></div>
+<div class="transport-guide">
+<h4>🚆🚲 DAY 3 교통 안내: 기비쓰 신사·기비쓰히코 신사·기비지 자전거길</h4>
+<ol>
+<li><b>오카야마역 → 기비쓰역:</b> JR 모모타로선(기비선) 승강장 전광판에서 ‘備中高松·総社 방면’ 열차를 확인합니다. 기비쓰역까지 약 15분 전후, 역에서 신사까지 도보 약 10분입니다.</li>
+<li><b>표 구입:</b> 오카야마역 자동발매기에서 ‘吉備津(Kibitsu)’를 검색해 종이 승차권을 구입하거나 IC카드를 개찰구에서 터치합니다. 기비쓰역은 ICOCA 대응역이지만 무인역 형태일 수 있으니 종이표·IC카드 모두 하차 처리를 확인하세요.</li>
+<li><b>기비쓰히코 신사:</b> 기비쓰 신사 관람 후 기비쓰역으로 돌아와 열차로 ‘備前一宮(Bizen-Ichinomiya)’역에 이동합니다. 역에서 신사까지 도보 약 3분입니다.</li>
+<li><b>기비지 자전거길:</b> 25km 초급 평탄 코스이며 공식 안내 기준 주행 약 2시간입니다. 자전거는 소자역 또는 비젠이치노미야역 주변 대여소를 이용할 수 있습니다. 편도 대여·반납 가능 여부와 겨울철 영업시간은 당일 전에 확인하세요.</li>
+<li><b>추천 이동 순서:</b> 비젠이치노미야역에서 자전거를 빌려 비추 고쿠분지 오층탑·고분 등으로 이동한 뒤 소자역 쪽에서 반납하는 편도 코스를 고려합니다. 자전거 반납 지점이 다르면 사전 예약 또는 확인이 필요합니다.</li>
+<li><b>소자역 → 오카야마역:</b> 반납 후 JR 하쿠비선 또는 모모타로선의 오카야마행 열차를 전광판에서 확인합니다. 노선·열차에 따라 소요시간이 다르므로 출발 직전 검색하세요.</li>
+</ol>
+<div class="tip">자전거길 전체는 약 25km라 신사 두 곳과 시내 쇼핑까지 모두 하면 일정이 길어집니다. 겨울철에는 일몰이 빠르고 자전거 대여점 운영시간이 제한될 수 있으므로 늦은 출발은 피하세요. 기노조·사이조이나리는 자전거 코스와 별도 대안으로 취급합니다.</div>
+<div class="links"><a href="https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/basics/">JR 열차 승차·표 구입 안내</a><a href="https://eki.jr-odekake.net/top?id=0651504">기비쓰역 IC카드 대응 정보</a><a href="https://www.okayama-kanko.jp/hareiro-cycling/en/route/route07.html">기비지 공식 자전거 코스·지도·거리</a><a href="https://www.japan.travel/en/spot/129/">JNTO 기비지 자전거 대여·이동 안내</a></div>
+</div>
+<div class="item"><div class="time">오전</div><div><b>JR 모모타로선으로 기비쓰 이동</b><p>오카야마역 → 기비쓰역. 열차 약 15~30분, 편도 약 220엔 예상.</p></div></div>
+<div class="item"><div class="time">오전</div><div><b>기비쓰 신사(吉備津神社) · 기비쓰히코 신사(吉備津彦神社)</b><p>긴 회랑과 신사 경내, 모모타로 전승 관련 장소를 함께 방문하는 후보. 두 신사는 서로 다른 역/위치이므로 이동시간을 확인.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B8%B0%EB%B9%84%EC%93%B0+%EC%8B%A0%EC%82%AC%28%E5%90%89%E5%82%99%E6%B4%A5%E7%A5%9E%E7%A4%BE%29+Okayama+Japan">기비쓰 신사(吉備津神社) · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kibitsu+Station%2C+Okayama%2C+Japan&amp;destination=%EA%B8%B0%EB%B9%84%EC%93%B0+%EC%8B%A0%EC%82%AC%28%E5%90%89%E5%82%99%E6%B4%A5%E7%A5%9E%E7%A4%BE%29+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B8%B0%EB%B9%84%EC%93%B0%ED%9E%88%EC%BD%94+%EC%8B%A0%EC%82%AC%28%E5%90%89%E5%82%99%E6%B4%A5%E5%BD%A6%E7%A5%9E%E7%A4%BE%29+Okayama+Japan">기비쓰히코 신사(吉備津彦神社) · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B8%B0%EB%B9%84%EC%93%B0%ED%9E%88%EC%BD%94+%EC%8B%A0%EC%82%AC%28%E5%90%89%E5%82%99%E6%B4%A5%E5%BD%A6%E7%A5%9E%E7%A4%BE%29+Okayama+Japan&amp;travelmode=transit&amp;origin=%EA%B8%B0%EB%B9%84%EC%93%B0+%EC%8B%A0%EC%82%AC%28%E5%90%89%E5%82%99%E6%B4%A5%E7%A5%9E%E7%A4%BE%29+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">오전–오후 선택</div><div><b>기비지 자전거길 · 비추 고쿠분지 오층탑</b><p>평탄한 전원 자전거 코스와 논 한가운데 솟은 오층탑. 자전거 대여소 운영·반납 시간과 겨울철 날씨를 확인.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B8%B0%EB%B9%84%EC%A7%80+%EC%9E%90%EC%A0%84%EA%B1%B0%EA%B8%B8+Okayama+Japan">기비지 자전거길 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B8%B0%EB%B9%84%EC%A7%80+%EC%9E%90%EC%A0%84%EA%B1%B0%EA%B8%B8+Okayama+Japan&amp;travelmode=transit&amp;origin=%EA%B8%B0%EB%B9%84%EC%93%B0%ED%9E%88%EC%BD%94+%EC%8B%A0%EC%82%AC%28%E5%90%89%E5%82%99%E6%B4%A5%E5%BD%A6%E7%A5%9E%E7%A4%BE%29+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B9%84%EC%B6%94+%EA%B3%A0%EC%BF%A0%EB%B6%84%EC%A7%80+%EC%98%A4%EC%B8%B5%ED%83%91+Okayama+Japan">비추 고쿠분지 오층탑 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%B9%84%EC%B6%94+%EA%B3%A0%EC%BF%A0%EB%B6%84%EC%A7%80+%EC%98%A4%EC%B8%B5%ED%83%91+Okayama+Japan&amp;travelmode=transit&amp;origin=%EA%B8%B0%EB%B9%84%EC%A7%80+%EC%9E%90%EC%A0%84%EA%B1%B0%EA%B8%B8+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">선택 확장</div><div><b>사이조이나리 신사 · 기노조(鬼ノ城)</b><p>오카야마 북서쪽의 대형 신사와 산성 유적. 서로 다른 방향으로 이동해야 하므로 하루에 기비지 코스와 모두 소화하기는 매우 빡빡한 대안 코스.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%82%AC%EC%9D%B4%EC%A1%B0%EC%9D%B4%EB%82%98%EB%A6%AC+%EC%8B%A0%EC%82%AC+Okayama+Japan">사이조이나리 신사 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%82%AC%EC%9D%B4%EC%A1%B0%EC%9D%B4%EB%82%98%EB%A6%AC+%EC%8B%A0%EC%82%AC+Okayama+Japan&amp;travelmode=transit&amp;origin=%EB%B9%84%EC%B6%94+%EA%B3%A0%EC%BF%A0%EB%B6%84%EC%A7%80+%EC%98%A4%EC%B8%B5%ED%83%91+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B8%B0%EB%85%B8%EC%A1%B0%28%E9%AC%BC%E3%83%8E%E5%9F%8E%29+Okayama+Japan">기노조(鬼ノ城) · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B8%B0%EB%85%B8%EC%A1%B0%28%E9%AC%BC%E3%83%8E%E5%9F%8E%29+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%82%AC%EC%9D%B4%EC%A1%B0%EC%9D%B4%EB%82%98%EB%A6%AC+%EC%8B%A0%EC%82%AC+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">선택 확장</div><div><b>비젠 이마베 · 비젠야키 도자기 마을</b><p>비젠야키 갤러리·도자기 상점·체험을 즐기는 별도 반나절 코스. 월요일 영업/체험 가능 여부를 사전 문의.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B9%84%EC%A0%A0+%EC%9D%B4%EB%A7%88%EB%B2%A0+Okayama+Japan">비젠 이마베 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%B9%84%EC%A0%A0+%EC%9D%B4%EB%A7%88%EB%B2%A0+Okayama+Japan&amp;travelmode=transit&amp;origin=%EA%B8%B0%EB%85%B8%EC%A1%B0%28%E9%AC%BC%E3%83%8E%E5%9F%8E%29+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B9%84%EC%A0%A0%EC%95%BC%ED%82%A4+%EB%8F%84%EC%9E%90%EA%B8%B0+%EB%A7%88%EC%9D%84+Okayama+Japan">비젠야키 도자기 마을 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%B9%84%EC%A0%A0%EC%95%BC%ED%82%A4+%EB%8F%84%EC%9E%90%EA%B8%B0+%EB%A7%88%EC%9D%84+Okayama+Japan&amp;travelmode=transit&amp;origin=%EB%B9%84%EC%A0%A0+%EC%9D%B4%EB%A7%88%EB%B2%A0+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">오후</div><div><b>오카야마 시내 · 오모테초 · 덴마야 · 이온몰</b><p>쇼핑과 카페, 기념품 구경. 기비당고, 무라스즈메, 과일 디저트 등 지역 간식도 탐색.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+%EC%8B%9C%EB%82%B4+Okayama+Japan">오카야마 시내 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+%EC%8B%9C%EB%82%B4+Okayama+Japan&amp;travelmode=transit&amp;origin=%EB%B9%84%EC%A0%A0%EC%95%BC%ED%82%A4+%EB%8F%84%EC%9E%90%EA%B8%B0+%EB%A7%88%EC%9D%84+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%EB%AA%A8%ED%85%8C%EC%B4%88+Okayama+Japan">오모테초 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%98%A4%EB%AA%A8%ED%85%8C%EC%B4%88+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+%EC%8B%9C%EB%82%B4+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8D%B4%EB%A7%88%EC%95%BC+Okayama+Japan">덴마야 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%8D%B4%EB%A7%88%EC%95%BC+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%98%A4%EB%AA%A8%ED%85%8C%EC%B4%88+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9D%B4%EC%98%A8%EB%AA%B0+Okayama+Japan">이온몰 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%9D%B4%EC%98%A8%EB%AA%B0+Okayama+Japan&amp;travelmode=transit&amp;origin=%EB%8D%B4%EB%A7%88%EC%95%BC+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">저녁 산책</div><div><b>니시가와 녹도공원 · 다마치/혼마치 이자카야 거리</b><p>강변 산책 후 마지막 저녁 식사. 호텔까지 도보 복귀.</p><div class="place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8B%88%EC%8B%9C%EA%B0%80%EC%99%80+%EB%85%B9%EB%8F%84%EA%B3%B5%EC%9B%90+Okayama+Japan">니시가와 녹도공원 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%8B%88%EC%8B%9C%EA%B0%80%EC%99%80+%EB%85%B9%EB%8F%84%EA%B3%B5%EC%9B%90+Okayama+Japan&amp;travelmode=transit&amp;origin=%EC%9D%B4%EC%98%A8%EB%AA%B0+Okayama+Japan">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8B%A4%EB%A7%88%EC%B9%98%2F%ED%98%BC%EB%A7%88%EC%B9%98+%EC%9D%B4%EC%9E%90%EC%B9%B4%EC%95%BC+%EA%B1%B0%EB%A6%AC+Okayama+Japan">다마치/혼마치 이자카야 거리 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%8B%A4%EB%A7%88%EC%B9%98%2F%ED%98%BC%EB%A7%88%EC%B9%98+%EC%9D%B4%EC%9E%90%EC%B9%B4%EC%95%BC+%EA%B1%B0%EB%A6%AC+Okayama+Japan&amp;travelmode=transit&amp;origin=%EB%8B%88%EC%8B%9C%EA%B0%80%EC%99%80+%EB%85%B9%EB%8F%84%EA%B3%B5%EC%9B%90+Okayama+Japan">가는 방법</a></div></div></div>
+<div class="item"><div class="time">저녁</div><div><b>마지막 저녁 · 호텔 온천</b><p>바라즈시, 오카야마 라멘 등 못 먹은 지역 음식을 즐기기.</p></div></div>
+<div class="links">
+<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Kibitsu+Shrine+Okayama&amp;travelmode=transit">오카야마역 → 기비쓰 신사</a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kibitsu+Station+Okayama&amp;destination=Kibitsu+Shrine+Okayama&amp;travelmode=walking">기비쓰역 → 신사 도보</a>
+</div>
+<div class="day-food note">
+<h3>🍜 DAY 3 식당·카페 추천 · 오카야마 시내</h3>
+<p class="small">기비지 코스에서 오카야마역으로 돌아온 뒤 저녁 식사 후보입니다. 아래 링크는 위치와 직전 일정 구역에서의 도보 길찾기를 각각 엽니다.</p>
+<div class="item"><div class="time">라멘</div><div><b>봇케 라멘 (ぼっけゑラーメン)</b><p>진한 돈코츠 계열 국물 라멘 후보. 혼잡 시간과 영업 여부를 확인하세요.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bokkee+Ramen+Okayama">지도에서 위치 보기</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Nishigawa+Canal+Park+Okayama&amp;destination=Bokkee+Ramen+Okayama&amp;travelmode=walking">니시가와 녹도공원에서 가는 길</a></div></div></div>
+<div class="item"><div class="time">해산물</div><div><b>묘진마루 오카야마 혼마치 (明神丸 岡山本町店)</b><p>가다랑어 짚불구이 등 해산물 요리 후보. 마지막 저녁에 일본식 술집 분위기를 원할 때 적합합니다.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Myojinmaru+Okayama+Honmachi">지도에서 위치 보기</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Myojinmaru+Okayama+Honmachi&amp;travelmode=walking">오카야마역에서 가는 길</a></div></div></div>
+<div class="item"><div class="time">초밥</div><div><b>아즈마 스시 산스테 오카야마점 (吾妻寿司)</b><p>바라즈시와 마마카리 등 오카야마 향토 초밥을 맛보기 좋은 역 구내 후보.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Azuma+Sushi+Sun+Station+Terrace+Okayama">지도에서 위치 보기</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Azuma+Sushi+Sun+Station+Terrace+Okayama&amp;travelmode=walking">오카야마역에서 가는 길</a></div></div></div>
+<div class="item"><div class="time">철판요리</div><div><b>오코노미야키 모리 (お好み焼き もり)</b><p>굴 오코노미야키(카키오코)와 호르몬 우동 후보. 좌석이 많지 않을 수 있어 방문 전 확인·예약을 권합니다.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Okonomiyaki+Mori+Okayama">지도에서 위치 보기</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Okonomiyaki+Mori+Okayama&amp;travelmode=walking">오카야마역에서 가는 길</a></div></div></div>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=restaurants%20near%20Okayama%20Station%2C%20Okayama%2C%20Japan">오카야마역 주변 식당 더 보기</a></div>
+</div>
+</section>
+</div></details>
+<details class="major-fold day-fold" id="day4"><summary>🗓️ DAY 4 · 1월 19일 화요일 · 귀국</summary><div class="major-fold-content"><section class="day">
+<div class="dayhead"><div><div class="date">DAY 4 · 1월 19일 화요일</div><h3>귀국</h3></div><span class="tag">공항 이동</span></div>
+<div class="transport-guide">
+<h4>🚌 호텔에서 오카야마 공항까지: 리무진버스 이용법</h4>
+<ol>
+<li>호텔에서 오카야마역 서쪽 출구(運動公園口)로 이동합니다. 공항행 21번 승강장을 찾습니다.</li>
+<li>종이 승차권을 살 경우 서쪽 출구 버스 대합실의 발매기에서 ‘Okayama Airport’ 표를 구입합니다. 성인 편도 1,000엔 기준입니다. IC카드 이용 시 차량 리더기에 승차·하차 터치합니다.</li>
+<li>버스는 예약제가 아니므로 정류장에 먼저 줄을 서고, 행선지가 ‘岡山桃太郎空港’인지 확인한 뒤 탑승합니다. 약 30분 소요지만 도로 상황에 따라 달라질 수 있습니다.</li>
+<li>공항 도착 후 항공사 체크인 카운터로 이동합니다. 11:55 출발편이므로 버스 시간표와 항공사 수속 마감 시간을 확인해 여유 있게 도착하도록 하세요.</li>
+</ol>
+<div class="links"><a href="https://okayama-kido.co.jp/bus/kuukou.html">공항버스 공식 승차·표 구입·IC카드 안내</a><a href="https://www.okayama-airport.org/en/access/bus">공항 공식 시간표·승강장 안내</a><a href="https://www.chutetsu-bus.co.jp/rosen/rimujin20261025.htm">중철버스 2027년 1월 시간표</a></div>
+</div>
+<div class="item"><div class="time">07:30 전후</div><div><b>체크아웃 및 오카야마역 이동</b><p>호텔에서 오카야마역 서쪽 출구로 도보 이동.</p></div></div>
+<div class="item"><div class="time">08:15</div><div><b>공항 리무진버스 출발</b><p>오카야마역 서쪽 출구 21번 승강장 → 오카야마 공항. 약 30분, 성인 편도 약 1,000엔 기준.</p></div></div>
+<div class="item"><div class="time">08:45 전후</div><div><b>오카야마 공항 도착</b><p>항공사 체크인 및 출국 수속. 실제 버스 시간표와 항공사 수속 마감 시간 재확인.</p></div></div>
+<div class="item"><div class="time">11:55</div><div><b>대한항공 귀국편 출발</b></div></div>
+<div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Dormy+Inn+Okayama&amp;destination=Okayama+Station+West+Exit+Bus+Stop+21&amp;travelmode=walking">호텔 → 공항버스 21번 승강장</a></div>
+</section>
+</div></details>
+</div></details>
+<details class="major-fold" id="hotel-guide"><summary>🏨 Dormy Inn Okayama 호텔 이용 가이드</summary><div class="major-fold-content">
+<section class="note" id="dormy-inn-guide">
+<h3>호텔 기본 정보 · 체크인부터 체크아웃까지</h3>
+<p><b>호텔명:</b> Natural Hot Spring Kibi no Yu Dormy Inn Okayama (天然温泉 吉備の湯 ドーミーイン岡山)<br><b>주소:</b> 8-1 Nishikimachi, Kita-ku, Okayama-shi, Okayama 700-0902, Japan<br><b>전화:</b> +81-86-233-5489<br><b>위치:</b> 오카야마역 고라쿠엔 출구(동쪽 출구)에서 도보 약 7분. 11층에 천연온천 대욕장과 사우나가 있습니다.</p>
+<div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Dormy+Inn+Okayama+8-1+Nishikimachi+Okayama">호텔 위치 · Google 지도</a><a href="https://dormy-hotels.com/dormyinn/hotels/okayama/">호텔 공식 홈페이지</a></div>
+<div class="table-wrap"><table><thead><tr><th>시설·서비스</th><th>운영시간·요금</th><th>이용 포인트</th></tr></thead><tbody>
+<tr><td>체크인</td><td>15:00부터</td><td>예약자 여권을 준비하고 프런트에서 숙박자 정보를 등록합니다.</td></tr>
+<tr><td>체크아웃</td><td>11:00까지</td><td>객실 키를 반납하고 추가 이용료가 있는지 확인합니다.</td></tr>
+<tr><td>조식 HATAGO</td><td>06:30~09:30<br>최종 입장 09:00<br>성인 약 ¥2,000</td><td>1층 레스토랑. 조식 포함 예약인지 먼저 확인하세요.</td></tr>
+<tr><td>천연온천 대욕장 키비노유</td><td>15:00~다음 날 10:00</td><td>11층, 남녀 분리 운영. 실내탕·노천탕·냉탕·사우나.</td></tr>
+<tr><td>사우나</td><td>05:00~다음 날 01:00</td><td>01:00~05:00에는 사우나 이용 불가. 대욕장 운영시간과 다릅니다.</td></tr>
+<tr><td>무료 야식 소바</td><td>21:30~23:00</td><td>1층 HATAGO. 간장 맛의 작은 라멘 스타일 소바를 무료 제공.</td></tr>
+<tr><td>목욕 후 아이스크림</td><td>대욕장 이용 후 제공 시간대</td><td>목욕 후 휴식 공간에서 제공 여부와 당일 운영을 확인하세요.</td></tr>
+<tr><td>아침 유산균 음료</td><td>아침 제공 시간대</td><td>목욕 후 서비스로 제공되는 경우가 있습니다. 당일 안내 확인.</td></tr>
+</tbody></table></div>
+<p class="small">운영시간·요금은 현재 확인 가능한 호텔 안내 기준입니다. 2027년 1월 실제 운영 및 조식 요금은 체크인 전 공식 안내에서 재확인하세요. 조식은 예약에 포함되지 않았다면 현장 추가 요금이 발생할 수 있습니다.</p>
+</section>
+<section class="note">
+<h3>1. 체크인하는 방법</h3>
+<ol>
+<li>호텔 입구로 들어가 프런트에서 여권과 예약 확인서를 보여줍니다. 예약자 이름은 영문 여권 표기와 동일하게 말하면 됩니다.</li>
+<li>직원이 숙박자 정보를 확인합니다. 외국인 투숙객은 여권 제시 및 사본 제출을 요청받을 수 있으니 여권을 준비하세요.</li>
+<li>숙박세·온천 관련 세금 등이 숙박요금에 포함되지 않은 경우 체크인 때 별도로 결제할 수 있습니다. 카드 또는 엔화 현금을 준비하세요.</li>
+<li>객실 키와 조식 포함 여부, 대욕장 위치(11층), 조식 장소(1층), 야식 소바 시간을 확인합니다.</li>
+<li>체크인 전 도착하면 프런트에 짐을 맡길 수 있는지 요청하세요. 일본어가 어려우면 아래 문장을 화면으로 보여주면 됩니다.</li>
+</ol>
+<div class="tip"><b>짐을 맡길 때 보여줄 문장</b><br>チェックイン前ですが、荷物を預かっていただけますか。<br><span class="small">체크인 마에 데스가, 니모츠오 아즈캇테 이타다케마스카? · 체크인 전인데 짐을 맡아 주실 수 있나요?</span></div>
+</section>
+<section class="note">
+<h3>2. 조식 이용 방법 · 1층 HATAGO</h3>
+<ul>
+<li><b>시간:</b> 06:30~09:30, 최종 입장 09:00. 늦어도 08:45 전후에는 식당에 들어가는 것을 추천합니다.</li>
+<li><b>장소:</b> 1층 레스토랑 HATAGO. 객실에서 엘리베이터로 1층에 내려가면 됩니다.</li>
+<li><b>이용:</b> 입구 직원에게 객실 번호 또는 조식 이용권을 보여주고 안내에 따라 착석합니다. 식사는 뷔페 방식입니다.</li>
+<li><b>추천 메뉴:</b> 오카야마 명물 바라즈시(해산물·채소를 올린 초밥), 사와라 타타키(삼치 겉면을 익힌 요리) 등 지역 메뉴와 일본식·서양식 반찬을 골라 드세요.</li>
+<li><b>요금:</b> 성인 1인 약 ¥2,000 안내가 있습니다. 예약에 조식이 포함되어 있는지 확인하고, 미포함이면 프런트에 추가 가능 여부와 당일 요금을 문의하세요.</li>
+</ul>
+<div class="tip">DAY 4는 공항 이동이 있으므로 조식을 먹는다면 06:30~07:15 사이에 이용하는 편이 여유롭습니다. 식사 후 객실로 돌아가 짐을 정리하세요.</div>
+</section>
+<section class="note">
+<h3>3. 대욕장·노천탕·사우나 이용 방법 · 11층 키비노유</h3>
+<ol>
+<li>객실에서 호텔 제공 실내복과 슬리퍼를 착용하고 11층으로 이동합니다. 대욕장은 남녀 구분되어 있으므로 본인 성별 표시가 있는 입구로 들어갑니다.</li>
+<li>입구에서 신발을 벗어 신발장에 넣고, 탈의실에서 옷을 벗어 바구니 또는 락커에 보관합니다. 귀중품은 객실에 두거나 프런트 보관 가능 여부를 문의하세요.</li>
+<li>욕탕에 들어가기 전 샤워 자리에서 몸을 먼저 깨끗이 씻습니다. 비누·샴푸 등을 사용한 뒤 거품을 충분히 헹굽니다.</li>
+<li>수건이나 큰 타월은 탕 안에 넣지 않습니다. 작은 수건은 머리 위에 올리거나 탕 밖에 둡니다. 수영복은 착용하지 않습니다.</li>
+<li>실내탕·노천탕을 이용하고, 사우나는 무리하지 말고 짧게 이용합니다. 사우나 후 냉탕에 들어가기 전 땀을 씻어내고, 어지럽거나 몸이 불편하면 즉시 나옵니다.</li>
+<li>목욕을 마친 뒤 몸을 닦고 탈의실로 돌아갑니다. 비치된 드라이어와 화장품류를 이용하고, 목욕 후 아이스크림 등 제공 서비스가 있는지 확인합니다.</li>
+</ol>
+<ul>
+<li><b>운영:</b> 대욕장 15:00~다음 날 10:00. 사우나는 01:00~05:00 이용 불가.</li>
+<li><b>시설:</b> 실내 온천탕, 노천탕, 냉탕, 고온 사우나(셀프 로우류 안내).</li>
+<li><b>주의:</b> 욕탕과 탈의실에서는 사진·영상 촬영 및 휴대전화 사용을 하지 마세요. 큰 소리 대화와 탕 안에서 수건 사용도 피합니다.</li>
+<li><b>문신:</b> 호텔 안내상 문신·바디아트가 있는 투숙객은 대욕장 이용이 제한될 수 있습니다. 커버 스티커로 이용 가능한지 포함해 입실 전에 호텔에 직접 확인하고, 가능하다고 답변받기 전에는 이용을 전제로 하지 마세요.</li>
+</ul>
+<div class="tip">추천 시간은 저녁 관광을 마친 뒤 20:00~22:00 또는 아침 06:00~08:00입니다. 사람이 붐비는 시간은 달라질 수 있으니 객실 TV에 혼잡도 안내가 표시되는지 확인하세요. 입욕 전후 물을 충분히 마시고 음주 후 사우나는 피하세요.</div>
+</section>
+<section class="note">
+<h3>4. 무료 야식 소바 · 밤 21:30~23:00</h3>
+<p>도미인 체인의 인기 서비스인 ‘요나키 소바(夜鳴きそば)’를 1층 HATAGO에서 무료로 제공합니다. 간장 베이스의 담백한 국물에 면을 넣은 작은 라멘 스타일 메뉴입니다.</p>
+<ul><li>21:30~23:00 사이 1층 식당으로 내려가 직원 안내에 따라 받습니다.</li><li>저녁 식사를 늦게 했더라도 양이 부담스럽지 않은 야식으로 즐길 수 있습니다.</li><li>마감 직전에는 줄이 생길 수 있으니 22시 전후 이용을 추천합니다.</li><li>당일 재료 소진·운영 변경이 있을 수 있으므로 프런트나 식당 공지를 확인하세요.</li></ul>
+</section>
+<section class="note">
+<h3>5. 객실·편의시설 이용 꿀팁</h3>
+<ul>
+<li><b>실내복:</b> 객실에 비치된 실내복과 슬리퍼는 호텔 내 이동에 활용할 수 있습니다. 외부 외출 시에는 평상복으로 갈아입으세요.</li>
+<li><b>객실:</b> 전 객실 금연 안내이며, 흡연은 지정 흡연실을 이용해야 합니다. 객실 내 흡연·전자담배 사용은 피하세요.</li>
+<li><b>어메니티:</b> 객실 또는 대욕장에 수건, 샴푸·컨디셔너·바디워시, 드라이어 등 기본 용품이 제공됩니다. 칫솔·면도기 등 비품의 위치는 객실 안내를 확인하세요.</li>
+<li><b>수건:</b> 대욕장에 갈 때 객실 수건을 가져가야 하는지 객실 안내를 확인하세요. 연박 청소 생략 플랜은 2026년 3월부터 매일 문 앞에 수건을 자동으로 걸어두지 않고 요청 시 제공하는 방식으로 바뀌었습니다.</li>
+<li><b>세탁:</b> 제휴 세탁 서비스는 2026년 7월 25일 접수 종료 공지가 확인됩니다. 세탁이 필요하면 호텔에 셀프 세탁기 운영 여부와 이용법을 별도로 문의하세요.</li>
+<li><b>짐 보관:</b> 체크아웃 후 짐 보관 가능 여부와 수령 마감 시간을 프런트에 확인하면 마지막 날 이동이 편합니다.</li>
+<li><b>분실 주의:</b> 대욕장 락커에 귀중품을 두지 말고, 객실 금고 유무를 확인하세요. 여권·현금은 별도로 안전하게 보관합니다.</li>
+<li><b>역 이동:</b> 오카야마역 동쪽 출구에서 도보 약 7분입니다. 큰 캐리어가 있거나 비가 오면 택시 이용도 고려하세요.</li>
+</ul>
+</section>
+<section class="note">
+<h3>6. 일본어를 몰라도 보여주면 되는 호텔 문장</h3>
+<div class="item"><div class="time">조식 포함 확인</div><div><b>朝食は宿泊料金に含まれていますか。</b><p>초쇼쿠와 슈쿠하쿠료킨니 후쿠마레테이마스카? · 조식이 숙박요금에 포함되어 있나요?</p></div></div>
+<div class="item"><div class="time">대욕장 위치</div><div><b>大浴場は何階ですか。</b><p>다이요쿠조와 난카이데스카? · 대욕장은 몇 층인가요?</p></div></div>
+<div class="item"><div class="time">짐 보관</div><div><b>チェックアウト後、荷物を預けられますか。</b><p>체크아우토고, 니모츠오 아즈케라레마스카? · 체크아웃 후 짐을 맡길 수 있나요?</p></div></div>
+<div class="item"><div class="time">수건 추가 요청</div><div><b>タオルをもう一枚いただけますか。</b><p>타오루오 모- 이치마이 이타다케마스카? · 수건 한 장 더 받을 수 있을까요?</p></div></div>
+<div class="item"><div class="time">영어 안내 요청</div><div><b>英語で説明していただけますか。</b><p>에이고데 세츠메이시테 이타다케마스카? · 영어로 설명해 주실 수 있나요?</p></div></div>
+</section>
+
+<section class="note"><h3>교통 이용 공통 팁 · 표 사기와 IC카드</h3><ul><li><b>JR 종이표:</b> 역 자동발매기에서 English를 선택하고 도착역을 검색해 1인 1장 구입 → 개찰구에 넣고 통과 → 도착역 개찰구에 다시 넣고 나옵니다.</li><li><b>교통 IC카드:</b> ICOCA·Suica 등은 1인 1장씩 사용합니다. 전철은 개찰구 입장·퇴장 때 터치합니다. 잔액은 역 발매기나 편의점에서 충전할 수 있습니다.</li><li><b>버스:</b> 노선별로 앞문 승차/뒷문 승차 방식이 다릅니다. 승차구 IC 표시와 차량 안내를 확인하고, 정리권 방식이면 탈 때 정리권을 뽑아 하차 때 운임표 금액을 현금으로 냅니다. IC 사용 시 승차·하차 모두 터치합니다.</li><li><b>주의:</b> IC카드가 모든 버스·모든 구간에서 되는 것은 아닙니다. 카드 표시가 없거나 불확실하면 현금과 소액 동전을 준비하세요.</li></ul><div class="links"><a href="https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/basics/">JR 공식 이용법</a><a href="https://www.japan.travel/en/guide/how-to-travel-by-train-and-bus-in-japan/">일본관광청 열차·버스 이용법</a></div></section>
+
+</div></details>
+<details class="major-fold" id="all-recommendations"><summary>추천 명소 전체 목록 · 일정에 전부 후보 등록</summary><div class="major-fold-content"><p class="small">각 장소명 아래의 “지도”는 해당 장소 위치 검색, “가는 방법”은 Google 지도 길찾기입니다. 출발지를 지정하지 않아 현재 위치 또는 기기에서 설정한 위치를 기준으로 경로를 확인할 수 있습니다.</p>
+<p class="small">여행 블로그·관광 가이드에서 자주 소개되는 장소를 권역별로 최대한 넓게 모았습니다. 실제 방문은 영업일, 겨울철 일몰, 교통편에 따라 골라서 진행하세요.</p>
+<section class="note">
+<h3>오카야마 시내 · DAY 1 중심</h3>
+<div class="extra-grid">
+<div class="extra-card"><b>고라쿠엔 · 오카야마성</b><p>오카야마 대표 정원과 검은 외관의 성. 두 곳을 한 번에 묶는 기본 코스.</p><span class="pill">필수 추천</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B3%A0%EB%9D%BC%EC%BF%A0%EC%97%94+Okayama+Japan">고라쿠엔 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B3%A0%EB%9D%BC%EC%BF%A0%EC%97%94+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88%EC%84%B1+Okayama+Japan">오카야마성 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88%EC%84%B1+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>하야시바라 미술관 · 유메지 향토미술관</b><p>성·정원 주변의 미술관 선택지. 관람 취향에 따라 추가.</p><span class="pill">미술/문화</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%95%98%EC%95%BC%EC%8B%9C%EB%B0%94%EB%9D%BC+%EB%AF%B8%EC%88%A0%EA%B4%80+Okayama+Japan">하야시바라 미술관 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%ED%95%98%EC%95%BC%EC%8B%9C%EB%B0%94%EB%9D%BC+%EB%AF%B8%EC%88%A0%EA%B4%80+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9C%A0%EB%A9%94%EC%A7%80+%ED%96%A5%ED%86%A0%EB%AF%B8%EC%88%A0%EA%B4%80+Okayama+Japan">유메지 향토미술관 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%9C%A0%EB%A9%94%EC%A7%80+%ED%96%A5%ED%86%A0%EB%AF%B8%EC%88%A0%EA%B4%80+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>오모테초 상점가 · 덴마야</b><p>현지 상점가와 백화점 쇼핑.</p><span class="pill">쇼핑</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%EB%AA%A8%ED%85%8C%EC%B4%88+%EC%83%81%EC%A0%90%EA%B0%80+Okayama+Japan">오모테초 상점가 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%98%A4%EB%AA%A8%ED%85%8C%EC%B4%88+%EC%83%81%EC%A0%90%EA%B0%80+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8D%B4%EB%A7%88%EC%95%BC+Okayama+Japan">덴마야 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%8D%B4%EB%A7%88%EC%95%BC+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>니시가와 녹도공원</b><p>도심 속 수변 산책로. 저녁 산책에 적합.</p><span class="pill">산책</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8B%88%EC%8B%9C%EA%B0%80%EC%99%80+%EB%85%B9%EB%8F%84%EA%B3%B5%EC%9B%90+Okayama+Japan">니시가와 녹도공원 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%8B%88%EC%8B%9C%EA%B0%80%EC%99%80+%EB%85%B9%EB%8F%84%EA%B3%B5%EC%9B%90+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>이온몰 오카야마 · 이치방가이 · 산스테</b><p>역 주변 쇼핑·식사·기념품. 실내 일정으로도 활용.</p><span class="pill">쇼핑/실내</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9D%B4%EC%98%A8%EB%AA%B0+%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+Okayama+Japan">이온몰 오카야마 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%9D%B4%EC%98%A8%EB%AA%B0+%EC%98%A4%EC%B9%B4%EC%95%BC%EB%A7%88+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9D%B4%EC%B9%98%EB%B0%A9%EA%B0%80%EC%9D%B4+Okayama+Japan">이치방가이 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%9D%B4%EC%B9%98%EB%B0%A9%EA%B0%80%EC%9D%B4+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%82%B0%EC%8A%A4%ED%85%8C+Okayama+Japan">산스테 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%82%B0%EC%8A%A4%ED%85%8C+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>모모타로 동상 · 모모타로 대로</b><p>오카야마역 앞 사진 포인트와 시내 산책 축.</p><span class="pill">사진</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%AA%A8%EB%AA%A8%ED%83%80%EB%A1%9C+%EB%8F%99%EC%83%81+Okayama+Japan">모모타로 동상 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%AA%A8%EB%AA%A8%ED%83%80%EB%A1%9C+%EB%8F%99%EC%83%81+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%AA%A8%EB%AA%A8%ED%83%80%EB%A1%9C+%EB%8C%80%EB%A1%9C+Okayama+Japan">모모타로 대로 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%AA%A8%EB%AA%A8%ED%83%80%EB%A1%9C+%EB%8C%80%EB%A1%9C+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+</div>
+<div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Korakuen&amp;destination=Okayama+Station&amp;waypoints=Okayama+Castle|Hayashibara+Museum+of+Art|Yumeji+Art+Museum|Omotecho+Shopping+Street|Nishigawa+Canal+Park&amp;travelmode=walking">오카야마 시내 추가 명소 지도</a></div>
+</section>
+<section class="note">
+<h3>구라시키 · DAY 2 중심</h3>
+<div class="extra-grid">
+<div class="extra-card"><b>미관지구 · 구라시키강 보트</b><p>흰 벽 창고와 버드나무 운하, 작은 배 체험.</p><span class="pill">필수 추천</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%AF%B8%EA%B4%80%EC%A7%80%EA%B5%AC+Okayama+Japan">미관지구 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%AF%B8%EA%B4%80%EC%A7%80%EA%B5%AC+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4%EA%B0%95+%EB%B3%B4%ED%8A%B8+Okayama+Japan">구라시키강 보트 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4%EA%B0%95+%EB%B3%B4%ED%8A%B8+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>오하라 미술관</b><p>구라시키 대표 미술관. 월요일 휴관 가능성이 높아 1/17 일요일 우선.</p><span class="pill">미술</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%ED%95%98%EB%9D%BC+%EB%AF%B8%EC%88%A0%EA%B4%80+Okayama+Japan">오하라 미술관 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%98%A4%ED%95%98%EB%9D%BC+%EB%AF%B8%EC%88%A0%EA%B4%80+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>아치 신사 · 신케이엔</b><p>언덕 위 전망과 정원 산책.</p><span class="pill">전통/풍경</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EC%B9%98+%EC%8B%A0%EC%82%AC+Okayama+Japan">아치 신사 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%95%84%EC%B9%98+%EC%8B%A0%EC%82%AC+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%8B%A0%EC%BC%80%EC%9D%B4%EC%97%94+Okayama+Japan">신케이엔 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%8B%A0%EC%BC%80%EC%9D%B4%EC%97%94+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>민예관 · 고고관 · 오하시가 주택</b><p>민속공예, 지역 역사, 상가 건축을 보는 실내 코스.</p><span class="pill">박물관</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%AF%BC%EC%98%88%EA%B4%80+Okayama+Japan">민예관 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%AF%BC%EC%98%88%EA%B4%80+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B3%A0%EA%B3%A0%EA%B4%80+Okayama+Japan">고고관 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B3%A0%EA%B3%A0%EA%B4%80+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%ED%95%98%EC%8B%9C%EA%B0%80+%EC%A3%BC%ED%83%9D+Okayama+Japan">오하시가 주택 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%98%A4%ED%95%98%EC%8B%9C%EA%B0%80+%EC%A3%BC%ED%83%9D+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>모모타로 가라쿠리 박물관</b><p>모모타로 전승을 테마로 한 체험형 전시.</p><span class="pill">체험</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%AA%A8%EB%AA%A8%ED%83%80%EB%A1%9C+%EA%B0%80%EB%9D%BC%EC%BF%A0%EB%A6%AC+%EB%B0%95%EB%AC%BC%EA%B4%80+Okayama+Japan">모모타로 가라쿠리 박물관 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%AA%A8%EB%AA%A8%ED%83%80%EB%A1%9C+%EA%B0%80%EB%9D%BC%EC%BF%A0%EB%A6%AC+%EB%B0%95%EB%AC%BC%EA%B4%80+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>아이비스퀘어 · 혼마치/히가시마치</b><p>붉은 벽돌 건물, 공예 체험, 골목 상점과 카페.</p><span class="pill">산책/쇼핑</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EC%9D%B4%EB%B9%84%EC%8A%A4%ED%80%98%EC%96%B4+Okayama+Japan">아이비스퀘어 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%95%84%EC%9D%B4%EB%B9%84%EC%8A%A4%ED%80%98%EC%96%B4+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%98%BC%EB%A7%88%EC%B9%98%2F%ED%9E%88%EA%B0%80%EC%8B%9C%EB%A7%88%EC%B9%98+Okayama+Japan">혼마치/히가시마치 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%ED%98%BC%EB%A7%88%EC%B9%98%2F%ED%9E%88%EA%B0%80%EC%8B%9C%EB%A7%88%EC%B9%98+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>구라시키 모모코 · 데님 스트리트</b><p>제철 과일 파르페와 데님·캔버스·마스킹테이프 쇼핑.</p><span class="pill">먹거리/쇼핑</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+%EB%AA%A8%EB%AA%A8%EC%BD%94+Okayama+Japan">구라시키 모모코 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+%EB%AA%A8%EB%AA%A8%EC%BD%94+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8D%B0%EB%8B%98+%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8+Okayama+Japan">데님 스트리트 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%8D%B0%EB%8B%98+%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>미쓰이 아울렛 · 아리오 구라시키</b><p>구라시키역 북쪽의 대형 쇼핑 구역.</p><span class="pill">쇼핑</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%AF%B8%EC%93%B0%EC%9D%B4+%EC%95%84%EC%9A%B8%EB%A0%9B+Okayama+Japan">미쓰이 아울렛 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%AF%B8%EC%93%B0%EC%9D%B4+%EC%95%84%EC%9A%B8%EB%A0%9B+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EB%A6%AC%EC%98%A4+%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+Okayama+Japan">아리오 구라시키 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%95%84%EB%A6%AC%EC%98%A4+%EA%B5%AC%EB%9D%BC%EC%8B%9C%ED%82%A4+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>고지마 진즈 스트리트</b><p>일본 데님 브랜드와 청바지 공방·매장 밀집 거리.</p><span class="pill">장거리 확장</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B3%A0%EC%A7%80%EB%A7%88+%EC%A7%84%EC%A6%88+%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8+Okayama+Japan">고지마 진즈 스트리트 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B3%A0%EC%A7%80%EB%A7%88+%EC%A7%84%EC%A6%88+%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>와슈산 전망대 · 시모쓰이 옛 항구</b><p>세토대교와 세토내해 조망, 옛 항구마을 산책.</p><span class="pill">장거리 확장</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%99%80%EC%8A%88%EC%82%B0+%EC%A0%84%EB%A7%9D%EB%8C%80+Okayama+Japan">와슈산 전망대 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%99%80%EC%8A%88%EC%82%B0+%EC%A0%84%EB%A7%9D%EB%8C%80+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%8B%9C%EB%AA%A8%EC%93%B0%EC%9D%B4+%EC%98%9B+%ED%95%AD%EA%B5%AC+Okayama+Japan">시모쓰이 옛 항구 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%8B%9C%EB%AA%A8%EC%93%B0%EC%9D%B4+%EC%98%9B+%ED%95%AD%EA%B5%AC+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+</div>
+<div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Station&amp;destination=Kurashiki+Station&amp;waypoints=Kurashiki+Bikan+Historical+Quarter|Kurashiki+Riverboat|Achi+Shrine|Ohara+Museum+of+Art|Shinkeien|Kurashiki+Museum+of+Folk+Craft|Kurashiki+Archaeological+Museum|Ohashi+House|Momotaro+Karakuri+Museum|Kurashiki+Ivy+Square|Kurashiki+Momoko|Kurashiki+Denim+Street|Mitsui+Outlet+Park+Kurashiki&amp;travelmode=walking">구라시키 도보 핵심 명소 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kojima+Station&amp;destination=Washuzan+Second+Observation+Deck&amp;waypoints=Kojima+Jeans+Street|Shimotsui+Old+Town&amp;travelmode=transit">고지마·와슈산 확장 지도</a></div>
+</section>
+<section class="note">
+<h3>기비지 · 비젠 · 세토내해 · DAY 3 및 별도 선택 코스</h3>
+<div class="extra-grid">
+<div class="extra-card"><b>기비쓰 신사 · 기비쓰히코 신사</b><p>모모타로 전승과 긴 회랑으로 알려진 신사 두 곳.</p><span class="pill">신사</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B8%B0%EB%B9%84%EC%93%B0+%EC%8B%A0%EC%82%AC+Okayama+Japan">기비쓰 신사 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B8%B0%EB%B9%84%EC%93%B0+%EC%8B%A0%EC%82%AC+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B8%B0%EB%B9%84%EC%93%B0%ED%9E%88%EC%BD%94+%EC%8B%A0%EC%82%AC+Okayama+Japan">기비쓰히코 신사 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B8%B0%EB%B9%84%EC%93%B0%ED%9E%88%EC%BD%94+%EC%8B%A0%EC%82%AC+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>기비지 자전거길 · 비추 고쿠분지 오층탑</b><p>전원 풍경과 오층탑을 잇는 자전거/도보 코스.</p><span class="pill">자전거</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B8%B0%EB%B9%84%EC%A7%80+%EC%9E%90%EC%A0%84%EA%B1%B0%EA%B8%B8+Okayama+Japan">기비지 자전거길 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B8%B0%EB%B9%84%EC%A7%80+%EC%9E%90%EC%A0%84%EA%B1%B0%EA%B8%B8+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B9%84%EC%B6%94+%EA%B3%A0%EC%BF%A0%EB%B6%84%EC%A7%80+%EC%98%A4%EC%B8%B5%ED%83%91+Okayama+Japan">비추 고쿠분지 오층탑 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%B9%84%EC%B6%94+%EA%B3%A0%EC%BF%A0%EB%B6%84%EC%A7%80+%EC%98%A4%EC%B8%B5%ED%83%91+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>사이조이나리 · 기노조</b><p>대형 신사와 산성 유적. 기비지와 별도 일정으로도 고려.</p><span class="pill">확장</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%82%AC%EC%9D%B4%EC%A1%B0%EC%9D%B4%EB%82%98%EB%A6%AC+Okayama+Japan">사이조이나리 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%82%AC%EC%9D%B4%EC%A1%B0%EC%9D%B4%EB%82%98%EB%A6%AC+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B8%B0%EB%85%B8%EC%A1%B0+Okayama+Japan">기노조 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EA%B8%B0%EB%85%B8%EC%A1%B0+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>비젠 이마베 · 비젠야키</b><p>전통 도자기 마을, 갤러리, 공방 체험.</p><span class="pill">공예</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B9%84%EC%A0%A0+%EC%9D%B4%EB%A7%88%EB%B2%A0+Okayama+Japan">비젠 이마베 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%B9%84%EC%A0%A0+%EC%9D%B4%EB%A7%88%EB%B2%A0+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B9%84%EC%A0%A0%EC%95%BC%ED%82%A4+Okayama+Japan">비젠야키 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%B9%84%EC%A0%A0%EC%95%BC%ED%82%A4+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>나오시마 예술섬</b><p>지중미술관, 베네세 하우스, 이에 프로젝트, 야외 작품, I♥湯. 우노항에서 페리로 이동.</p><span class="pill">하루 전체 대체 코스</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%82%98%EC%98%A4%EC%8B%9C%EB%A7%88+%EC%98%88%EC%88%A0%EC%84%AC+Okayama+Japan">나오시마 예술섬 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%82%98%EC%98%A4%EC%8B%9C%EB%A7%88+%EC%98%88%EC%88%A0%EC%84%AC+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>이누지마 · 우노항</b><p>세토내해 섬 여행 후보. 배편과 시설 운영일을 먼저 확인.</p><span class="pill">장거리 확장</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9D%B4%EB%88%84%EC%A7%80%EB%A7%88+Okayama+Japan">이누지마 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%9D%B4%EB%88%84%EC%A7%80%EB%A7%88+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9A%B0%EB%85%B8%ED%95%AD+Okayama+Japan">우노항 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%9A%B0%EB%85%B8%ED%95%AD+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>다카마쓰 · 리쓰린 공원</b><p>시간과 열차편이 맞을 경우 고려하는 시코쿠 당일치기 대안.</p><span class="pill">장거리 확장</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8B%A4%EC%B9%B4%EB%A7%88%EC%93%B0+Okayama+Japan">다카마쓰 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%8B%A4%EC%B9%B4%EB%A7%88%EC%93%B0+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%A6%AC%EC%93%B0%EB%A6%B0+%EA%B3%B5%EC%9B%90+Okayama+Japan">리쓰린 공원 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%A6%AC%EC%93%B0%EB%A6%B0+%EA%B3%B5%EC%9B%90+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>다카하시 · 빗추마쓰야마성 · 후키야</b><p>산성·붉은 벽 마을을 보는 오카야마현 북서부 장거리 코스.</p><span class="pill">장거리 확장</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8B%A4%EC%B9%B4%ED%95%98%EC%8B%9C+Okayama+Japan">다카하시 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%8B%A4%EC%B9%B4%ED%95%98%EC%8B%9C+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B9%97%EC%B6%94%EB%A7%88%EC%93%B0%EC%95%BC%EB%A7%88%EC%84%B1+Okayama+Japan">빗추마쓰야마성 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%B9%97%EC%B6%94%EB%A7%88%EC%93%B0%EC%95%BC%EB%A7%88%EC%84%B1+Okayama+Japan&amp;travelmode=transit">가는 방법</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%9B%84%ED%82%A4%EC%95%BC+Okayama+Japan">후키야 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%ED%9B%84%ED%82%A4%EC%95%BC+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+<div class="extra-card"><b>우시마도</b><p>세토내해 풍경과 항구마을을 즐기는 해안 코스.</p><span class="pill">장거리 확장</span><div class="extra-place-links links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9A%B0%EC%8B%9C%EB%A7%88%EB%8F%84+Okayama+Japan">우시마도 · 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%9A%B0%EC%8B%9C%EB%A7%88%EB%8F%84+Okayama+Japan&amp;travelmode=transit">가는 방법</a></div></div>
+</div>
+<div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Okayama+Station&amp;waypoints=Kibitsu+Shrine|Kibitsuhiko+Shrine|Bitchu+Kokubunji+Temple&amp;travelmode=transit">기비지 지역 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Naoshima&amp;waypoints=Uno+Port|Chichu+Art+Museum|Benesse+House+Museum|Art+House+Project&amp;travelmode=transit">나오시마 하루 코스 지도</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Bitchu+Matsuyama+Castle&amp;waypoints=Fukiya+Furusato+Village&amp;travelmode=transit">다카하시·후키야 확장 지도</a></div>
+</section>
+<div class="warning"><b>중요한 일정 현실성 메모</b><br/>1/18(월)은 오하라 미술관 등 일부 미술관·시설이 정기휴관일일 수 있습니다. 나오시마의 지중미술관 등도 월요일 휴관·예약제 운영이 흔하므로, 나오시마는 월요일에 무조건 방문하는 일정으로 확정하지 말고 운영일을 먼저 확인하세요. 고지마·와슈산, 나오시마, 비젠, 다카마쓰, 다카하시 코스는 서로 다른 방향의 장거리 일정이므로 지도 링크는 경로 탐색용이며 실제 대중교통 시간표에 맞춰 일부를 선택해야 합니다.</div>
+</div></details>
+<details class="major-fold" id="korean-food"><summary>한국 음식 · 한국인 입맛에 익숙한 식사 대안</summary><div class="major-fold-content">
+<section class="note" id="korean-food-list">
+<h3>한식 및 익숙한 일본식 메뉴</h3>
+<p>일본 음식이 입에 맞지 않거나 밥·고기·국물처럼 익숙한 메뉴가 먹고 싶을 때 이용할 수 있도록 오카야마역 주변의 한국 식당과 무난한 일본식 식당을 추가했습니다. 일정 중 식당을 고를 때 이 목록을 우선 확인하세요. 지도 링크를 누르면 현재 위치가 아니라 해당 식당의 위치가 열립니다.</p>
+<div class="item"><div class="time">한국 음식 · 가벼운 식사</div><div><b>한 다이닝 야오미 (韓ダイニング やおみ)</b><p>오카야마역 지하상가 오카야마 이치방가이 B1F. 역에서 가까운 한국 음식점으로, 점심·저녁 모두 이용 가능한 안내가 있습니다. 예산 참고: 1인 약 ¥1,000~2,000.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Korean+Dining+Yaomi+Okayama+Ichibangai+B1F">Google 지도에서 위치 보기</a><a href="https://tabelog.com/en/okayama/A3301/A330101/33021773/">메뉴·영업정보 확인</a></div></div></div>
+<div class="item"><div class="time">한국 음식 · 불고기</div><div><b>현창불고기 오카야마역앞점 (ヒョンチャンプルコギ 岡山駅前)</b><p>불고기와 채소를 함께 먹는 한국식 고기 메뉴가 중심입니다. 친구 3명이 함께 먹기 좋고, 1인 예산은 약 ¥2,000~3,000부터 여유 있게 잡으세요. 저녁 영업 위주이며 주말은 점심 영업 안내도 있습니다.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hyunchan+Bulgogi+Okayama+Ekimae+8-24+Nishikimachi">Google 지도에서 위치 보기</a><a href="https://tabelog.com/en/okayama/A3301/A330101/33019674/">메뉴·영업정보 확인</a></div></div></div>
+<div class="item"><div class="time">한국 음식 · 김밥·만두·삼겹살</div><div><b>한국주점 혼마치 NOWA (韓国酒場本町 NOWA)</b><p>치즈김밥, 만두, 족발, 삼겹살 등 한국식 메뉴가 소개되어 있습니다. 오카야마역에서 도보 약 5분으로 안내됩니다. 예산 참고: 점심 약 ¥1,000~2,000, 저녁 약 ¥3,000~4,000.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Korean+Sakaba+Honmachi+NOWA+Okayama">Google 지도에서 위치 보기</a><a href="https://tabelog.com/en/okayama/A3301/A330101/33019111/">메뉴·영업정보 확인</a></div></div></div>
+<div class="item"><div class="time">한국 음식 · 한식 백업</div><div><b>한국요리 장원 (韓国料理 張園 / Zanuxon)</b><p>오카야마역 서쪽 출구에서 도보 약 5분. 한식 메뉴가 다양하고 점심·저녁 영업 안내가 있어 역 서쪽에 있을 때 대안으로 좋습니다. 점심은 1인 ¥1,000 안팎부터, 저녁은 ¥3,000~4,000 정도를 참고하세요.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kankokuryouri+Zanuxon+2-2-10+Hokancho+Okayama">Google 지도에서 위치 보기</a><a href="https://tabelog.com/en/okayama/A3301/A330101/33019422/">메뉴·영업정보 확인</a></div></div></div>
+<div class="item"><div class="time">일본 음식 · 돈가스 정식</div><div><b>돈카츠 와코 (とんかつ和幸) · 이온몰 오카야마 7F</b><p>바삭한 돈가스와 밥·된장국·양배추를 곁들인 정식이라 한국에서 먹는 돈가스와 비슷해 비교적 부담이 적습니다. 쇼핑 일정과 함께 들르기 좋습니다.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tonkatsu+Wako+Aeon+Mall+Okayama+7F">Google 지도에서 위치 보기</a></div></div></div>
+<div class="item"><div class="time">일본 음식 · 우동·튀김·덮밥</div><div><b>아지노민게이 오카야마 호칸초점 (味の民芸 岡山奉還町店)</b><p>우동·소바·튀김·덮밥·정식 등 메뉴 폭이 넓은 가족형 식당입니다. 맵고 낯선 향신료가 부담될 때 따뜻한 우동이나 튀김 정식을 고르기 좋습니다.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ajinomingei+Okayama+Hokancho">Google 지도에서 위치 보기</a></div></div></div>
+<div class="item"><div class="time">일본 음식 · 카레우동</div><div><b>우동 오요베 오모테초 본점 (うどんおよべ 表町本店)</b><p>카레우동과 일반 우동을 먹을 수 있는 선택지입니다. 카레·면 요리를 좋아하면 일본 현지 음식 중 비교적 익숙한 대안입니다.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Udon+Oyobe+Omotecho+Okayama">Google 지도에서 위치 보기</a></div></div></div>
+<p class="small">식당 정보와 가격은 검색 시점의 안내 기준이며 2027년 1월 실제 영업 여부·메뉴·가격은 바뀔 수 있습니다. 방문 당일 지도와 공식/예약 페이지를 확인하세요. 한국 식당은 주류·세트 주문 여부에 따라 실제 지출이 달라질 수 있습니다.</p>
+</section>
+</div></details>
+<details class="major-fold" id="transport-budget"><summary>교통 · 예산 메모</summary><div class="major-fold-content">
+<section class="note">
+<h3>공항 리무진버스</h3>
+<ul>
+<li>공항에서 오카야마역 방향: 공항 2번 승강장 탑승.</li>
+<li>오카야마역에서 공항 방향: 서쪽 출구 21번 승강장 탑승.</li>
+<li>소요 약 30분, 성인 편도 약 1,000엔 기준. 3명 편도 합계 약 3,000엔.</li>
+<li>운행 시각은 항공편과 날짜에 맞춰 공식 시간표에서 반드시 재확인.</li>
+</ul>
+</section>
+<section class="note">
+<h3>음식 후보</h3>
+<p>데미카츠동 · 오카야마 라멘 · 바라즈시 · 기비당고 · 굴 오코노미야키 · 호르몬 우동</p>
+<p class="small">지도에 표시한 후보: Katsudon Nomura, Shokudo Yamato, Okonomiyaki Mori, Azuma Sushi, Bokkee Ramen, Kurashiki Kappa, Kurashiki Ramen Masuya. 영업일·영업시간은 방문 전 확인하세요.</p>
+</section>
+<section class="note">
+<h3>예산 참고</h3>
+<p><b>예상 현지 경비(1인 기준): 약 26,000~36,000엔</b>입니다. 2026년 12월 26일 참고 환율(1엔≈8.25원)로 약 <b>21만~30만 원</b>이며, 환전 수수료와 현장 가격 변동을 고려해 <b>1인 35,000~40,000엔(약 29만~33만 원)</b> 정도를 준비하면 여유롭습니다. 성인 3명 합계는 약 78,000~108,000엔(약 64만~89만 원) 예상입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>1인 예상</th><th>산정 기준</th></tr></thead><tbody>
+<tr><td>식비</td><td>¥16,000~20,000</td><td>DAY 1 점심·저녁, DAY 2~3 식사, DAY 4 아침 및 간단한 음료·간식 포함. 한 끼 약 ¥1,000~2,000 수준으로 가정.</td></tr>
+<tr><td>교통비</td><td>¥4,000~7,000</td><td>공항 리무진 왕복 ¥2,000, 오카야마↔구라시키 JR 왕복 약 ¥660, DAY 3 기비지 왕복 열차 및 시내 이동, 일부 버스·노면전차 여유분 포함.</td></tr>
+<tr><td>관광지 입장료</td><td>¥1,500~3,000</td><td>고라쿠엔+오카야마성 공통권 ¥800 기준, 오하라 미술관 등 유료 시설을 선택하는 경우 추가.</td></tr>
+<tr><td>자전거·체험</td><td>¥1,500~2,500</td><td>DAY 3 기비지 자전거 대여 및 소규모 체험 비용 예상.</td></tr>
+<tr><td>예비비</td><td>¥3,000~4,000</td><td>교통 추가 이용, 간식·음료, 요금 변동 등에 대비.</td></tr>
+</tbody></table></div>
+<p><b>DAY 2 고지마 진즈 스트리트·와슈산까지 모두 확장하는 경우</b>에는 열차·버스 이동이 늘어나므로 1인당 약 ¥2,000~4,000을 추가로 잡으세요. 나오시마·다카마쓰·다카하시 등 별도 장거리 대안 코스는 위 예산에 포함하지 않았습니다.</p>
+<p class="small">포함: 일정에 따른 현지 식사·대중교통·일반 관광 입장료·기비지 자전거 대여·간단한 간식. 제외: 한국↔일본 항공권, 3박 숙박비, 쇼핑·기념품·주류·고가 체험 및 개인 지출. 호텔 조식이 예약에 포함되어 있다면 식비에서 1인 약 ¥2,000~3,000 정도 줄일 수 있습니다. 실제 요금은 2027년 1월 방문 전 재확인하세요.</p>
+</section>
+<p class="small">※ 추천지를 최대한 수록한 확장형 계획입니다. 지도는 다수 경유지를 포함한 참고 경로이며, 하루에 전부 방문한다는 뜻은 아닙니다. 2027년 1월 실제 열차·버스·페리 시간, 시설 휴관일, 식당 영업 여부를 출발 전에 공식 사이트에서 확인하세요.</p>
+<details class="major-fold" id="entry-customs"><summary>🛂 일본 입국신고서 · 세관신고서 종이 작성 방법</summary><div class="major-fold-content">
+<h2>일본 입국신고서 · 세관신고서 종이 작성 방법</h2>
+<p>2027년 1월 오카야마 여행(1월 16일 입국, 1월 19일 출국 / 성인 3명) 기준 안내입니다. 종이 서류로 작성하려면 아래 순서대로 준비하세요. 입국신고서는 여행자 각자 1장씩, 세관신고서는 가족이 함께 입국하는 경우 대표 1장으로 작성할 수 있지만 친구·지인끼리 여행한다면 각자 작성하는 편이 안전합니다.</p>
+<div class="sample-panel" id="filled-example">
+<h3>오카야마 여행용 실제 기재 예시</h3>
+<p>아래 예시는 현재 일정에 맞춰 미리 채운 참고본입니다. 입국신고서와 세관신고서는 <b>여행자 3명이 각각 작성</b>하는 기준으로 준비하세요. 각자 같은 일정 정보를 옮겨 적고, 개인 정보와 서명은 본인 여권·탑승권을 보고 기재합니다.</p>
+<div class="sample-sub">A. 입국신고서(일본 입국기록) — 기재 예시</div>
+<div class="sample-grid">
+<div class="sample-field"><b>성명 (여권 영문 표기)</b><span>여권의 영문 성명 그대로</span></div>
+<div class="sample-field"><b>국적</b><span>여권에 표시된 국적 그대로</span></div>
+<div class="sample-field"><b>생년월일</b><span class="blank"></span></div>
+<div class="sample-field"><b>여권번호</b><span class="blank"></span></div>
+<div class="sample-field"><b>거주 국가·도시</b><span>KOREA, [거주 도시 영문명]</span></div>
+<div class="sample-field"><b>방문 목적</b><span>TOURISM</span></div>
+<div class="sample-field"><b>도착 항공편명</b><span>KE<span class="blank"></span> (탑승권의 실제 편명)</span></div>
+<div class="sample-field"><b>체류 예정 기간</b><span>4 DAYS</span></div>
+<div class="sample-field"><b>일본 체류 호텔</b><span>DORMY INN OKAYAMA</span></div>
+<div class="sample-field"><b>호텔 주소</b><span>8-1 Nishikimachi, Kita-ku, Okayama-shi, Okayama, Japan</span></div>
+<div class="sample-field"><b>호텔 전화번호</b><span>호텔 예약확인서의 전화번호 기재</span></div>
+<div class="sample-field"><b>서명</b><span>본인 서명 직접 기재</span></div>
+</div>
+<p class="small">입국일은 2027-01-16, 출국일은 2027-01-19입니다. 입국심사 질문(추방·유죄판결·규제약물 등)은 본인 사실에 따라 YES/NO를 선택하세요. 항공편명은 출발편의 실제 편명을 탑승권에서 확인합니다. KE는 대한항공 코드일 뿐, 뒤의 숫자는 임의로 채우지 않았습니다.</p>
+<div class="sample-sub">B. 세관신고서(C-5360-C) — 기재 예시</div>
+<div class="sample-grid">
+<div class="sample-field"><b>성명</b><span>여권 영문 성명 그대로</span></div>
+<div class="sample-field"><b>국적</b><span>여권에 표시된 국적 그대로</span></div>
+<div class="sample-field"><b>생년월일</b><span class="blank"></span></div>
+<div class="sample-field"><b>여권번호</b><span class="blank"></span></div>
+<div class="sample-field"><b>직업</b><span>본인의 실제 직업을 영어로 기재</span></div>
+<div class="sample-field"><b>도착 항공편명</b><span>KE<span class="blank"></span> (탑승권 확인)</span></div>
+<div class="sample-field"><b>출발지</b><span>KOREA</span></div>
+<div class="sample-field"><b>일본 체류지</b><span>DORMY INN OKAYAMA</span></div>
+<div class="sample-field"><b>체류지 주소</b><span>8-1 Nishikimachi, Kita-ku, Okayama-shi, Okayama, Japan</span></div>
+<div class="sample-field"><b>입국일</b><span>2027-01-16</span></div>
+<div class="sample-field"><b>동반 가족 수</b><span>0 (친구·지인은 가족 수에 포함하지 않음)</span></div>
+<div class="sample-field"><b>서명</b><span>본인 서명 직접 기재</span></div>
+</div>
+<p><b>세관 질문 응답:</b> 금지·제한 물품, 면세 한도 초과 또는 상업용·타인 부탁 물품, 100만 엔 초과 현금·유가증권/1kg 초과 귀금속, 별송품 여부는 각자 실제 소지품에 따라 표시합니다. 해당 여부를 확인하지 않은 채 미리 NO로 체크하지 마세요.</p>
+<div class="tip"><b>출력·작성 팁</b><br/>성인 3명이 각각 입국신고서 1장과 세관신고서 1장을 준비하는 방식으로 안내합니다. 이 예시를 인쇄해 참고하거나, 공식 한국어 PDF에 옮겨 적으세요. 실제 서류에는 여권번호·생년월일·항공편명 외에도 서명, 세관 질문 답변, 해당 양식에서 요구하는 직업·거주지 등 개인별 항목을 반드시 확인해 채워야 합니다.</div>
+<div class="links"><a href="https://www.moj.go.jp/isa/content/930002136.pdf">입국신고서 한국어 공식 양식 PDF</a><a href="https://www.customs.go.jp/kaisei/youshiki/form_C/C5360-C.pdf">세관신고서 한국어 공식 양식 PDF</a></div>
+</div>
+<h3>1. 입국신고서(ED Card)</h3>
+<ol>
+<li>기내 또는 입국심사장 앞에서 외국인 입국기록(Disembarkation Card for Foreigner)을 받아 작성합니다. 한국어 양식이 있으면 한국어로 작성해도 됩니다. 여권을 보면서 영문 대문자로 정확히 적으세요.</li>
+<li><b>성명:</b> 여권에 적힌 영문 성·이름 순서대로 기재합니다.</li>
+<li><b>생년월일·국적·성별:</b> 여권 정보와 동일하게 작성합니다. 국적은 KOREA 또는 REPUBLIC OF KOREA로 적습니다.</li>
+<li><b>현주소:</b> 한국의 거주 국가와 도시를 영문으로 적습니다. 예: KOREA, [거주 도시].</li>
+<li><b>방문 목적:</b> 관광이면 TOURISM에 표시합니다.</li>
+<li><b>도착 항공편:</b> 탑승권의 항공편명을 그대로 적습니다. 항공사명만 적지 말고 KE___ 등 실제 편명을 확인하세요.</li>
+<li><b>체류 예정 기간:</b> 4 DAYS (2027년 1월 16일부터 19일까지, 입국일과 출국일 포함)로 적습니다.</li>
+<li><b>일본 체류지:</b> 호텔명 DORMY INN OKAYAMA / 주소 8-1 Nishikimachi, Kita-ku, Okayama-shi, Okayama, Japan. 전화번호는 호텔 예약확인서에 적힌 번호를 확인해 옮겨 적으세요.</li>
+<li><b>질문 항목:</b> 추방·유죄판결·규제약물 등 관련 질문은 본인 사실대로 YES/NO를 표시합니다. 해당 사항이 없다고 임의로 답하지 말고 문항을 읽고 답하세요.</li>
+<li><b>서명:</b> 여권 서명과 일치하도록 본인이 서명합니다.</li>
+</ol>
+<div class="tip">입국신고서는 성인 3명이 각각 작성합니다. 항공편명, 생년월일, 여권번호 등 개인 정보는 이 페이지에 미리 입력하지 말고 여권·탑승권을 보며 현장에서 직접 기재하세요.</div>
+<div class="links"><a href="https://www.moj.go.jp/isa/content/930002136.pdf">입국신고서 공식 양식(PDF)</a><a href="https://www.moj.go.jp/isa/immigration/procedures/translation.html?hl=en">일본 출입국재류관리청 안내</a></div>
+<h3>2. 휴대품·별송품 신고서(세관신고서)</h3>
+<ol>
+<li>수하물을 찾은 뒤 세관검사장으로 가기 전에 세관신고서(C-5360-C)를 작성합니다. 한국어 양식을 이용할 수 있으며 A4로 출력해 미리 작성해도 됩니다.</li>
+<li><b>성명·국적·직업·생년월일:</b> 여권 정보에 맞춰 기재합니다.</li>
+<li><b>도착 항공편명·출발지:</b> 탑승권과 여행 경로를 보고 작성합니다.</li>
+<li><b>동반 가족 수:</b> 신고서 작성 기준에 맞춰 함께 신고하는 가족 수를 적습니다. 친구·지인은 가족으로 합산하지 않습니다.</li>
+<li><b>일본 체류지:</b> DORMY INN OKAYAMA, 8-1 Nishikimachi, Kita-ku, Okayama-shi, Okayama, Japan.</li>
+<li><b>질문 1~3:</b> 금지·제한 물품, 면세 범위 초과 물품 또는 상업용 물품·타인 부탁 물품, 100만 엔 초과 현금·유가증권 또는 1kg 초과 귀금속, 별송품 등에 관한 질문입니다. 본인의 실제 소지품과 상황에 따라 YES/NO를 표시합니다.</li>
+<li><b>서명:</b> 신고 내용을 확인하고 본인이 서명합니다. 신고할 물품이 있거나 판단이 어려우면 NO로 단정하지 말고 세관 직원에게 문의하세요.</li>
+</ol>
+<div class="tip">세관신고서의 질문은 면세 한도와 반입 제한 규정에 관한 것입니다. 주류·담배·향수 등은 면세 한도가 별도로 있고, 육류·과일·식물·의약품 등은 반입 제한이 있을 수 있으니 해당 물품이 있으면 일본 세관·검역 안내를 미리 확인하세요.</div>
+<div class="links"><a href="https://www.customs.go.jp/kaisei/youshiki/form_C/C5360-C.pdf">세관신고서 한국어 공식 양식(PDF · C-5360-C)</a><a href="https://www.customs.go.jp/english/passenger/declaration/declaration_app.html">일본 세관 신고 안내</a></div>
+<h3>3. 공항에서 제출하는 순서</h3>
+<ol><li>비행기 안이나 입국심사장 앞에서 입국신고서를 작성합니다.</li><li>입국심사대에서 여권과 입국신고서를 제출합니다.</li><li>위탁수하물을 찾습니다.</li><li>세관신고서를 준비해 세관검사대로 이동하고, 신고 내용에 따라 신고 통로에서 제출합니다.</li><li>신고할 물품이 있거나 기재가 불확실하면 세관 직원에게 먼저 말하고 안내를 받습니다.</li></ol>
+<p class="small">※ 서류 양식과 면세·반입 규정은 출국 전 변경될 수 있습니다. 위 링크의 일본 정부 공식 최신 양식을 확인하세요. 호텔 전화번호와 항공편명은 예약확인서·탑승권에 있는 실제 정보를 사용하세요.</p>
+</div></details>
+</main>
+<script>
+// 모든 날짜별 지도 출발지는 실제 GPS가 아닌 숙소(Dormy Inn Okayama)로 고정합니다.
+(function () {
+  const hotel = 'Dormy Inn Okayama, 8-1 Nishikimachi, Kita Ward, Okayama, Japan';
+  document.querySelectorAll('[data-current-route]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      const destination = button.dataset.destination;
+      const waypoints = button.dataset.waypoints || '';
+      const mode = button.dataset.mode || 'walking';
+      const params = new URLSearchParams({ api: '1', origin: hotel, destination: destination, travelmode: mode });
+      if (waypoints) params.set('waypoints', waypoints);
+      window.open('https://www.google.com/maps/dir/?' + params.toString(), '_blank', 'noopener');
+    });
+  });
+})();
+</script>
+<script>
+// 여행 시작 전에는 모든 DAY를 접고, 여행 기간에는 해당 날짜의 DAY만 펼칩니다.
+(function () {
+  const dayIds = ['day1', 'day2', 'day3', 'day4'];
+  const start = Date.UTC(2027, 0, 16); // 2027-01-16
+  function getJapanDate() {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date());
+    const values = Object.fromEntries(parts.map(p => [p.type, p.value]));
+    return Date.UTC(Number(values.year), Number(values.month) - 1, Number(values.day));
+  }
+  function openCurrentDay() {
+    const today = getJapanDate();
+    const dayNumber = Math.floor((today - start) / 86400000);
+    const itinerary = document.getElementById('itinerary');
+    if (itinerary) itinerary.open = (dayNumber >= 0);
+    dayIds.forEach((id, i) => {
+      const panel = document.getElementById(id);
+      if (!panel) return;
+      // 여행 시작 전에는 모두 닫아 둡니다.
+      if (dayNumber < 0) panel.open = false;
+      else panel.open = (i === Math.min(3, dayNumber));
+    });
+  }
+  openCurrentDay();
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) openCurrentDay();
+  });
+})();
+</script>
+<footer>오카야마 3박 4일 여행 · 2027.01.16–19</footer>
+</body>
+</html>
