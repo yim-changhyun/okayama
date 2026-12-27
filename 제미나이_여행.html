@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오카야마 3박 4일 겨울 자유여행 가이드 (2027.01.16~19)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #FAF8F5;
+    color: #2D3134;
+    overflow-x: hidden;
+  }
+  .chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 290px;
+    max-height: 360px;
+  }
+  @media (min-width: 768px) {
+    .chart-container {
+      height: 320px;
+    }
+  }
+  .nav-pill.active {
+    background-color: #3E5C63;
+    color: #FFFFFF;
+  }
+  .filter-btn.active {
+    background-color: #B86B4B;
+    color: #FFFFFF;
+    border-color: #B86B4B;
+  }
+  .day-tab.active {
+    background-color: #3E5C63;
+    color: #FFFFFF;
+    border-color: #3E5C63;
+  }
+  .fade-in {
+    animation: fadeIn 0.28s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .warm-card {
+    background-color: #FFFFFF;
+    border: 1px solid #EAE3DA;
+  }
+</style>
+</head>
+<body class="antialiased">
+<!-- Chosen Palette: Warm Kurashiki Neutral (#FAF8F5 warm ivory background, #FFFFFF card surfaces, #EAE3DA subtle sand borders, #3E5C63 Kurashiki canal slate-teal primary accent, #B86B4B Bizen terracotta warm accent, #D49A52 subtle amber highlight, #2D3134 charcoal text) -->
+<!-- Application Structure Plan: Designed as a single-page tabbed/dashboard travel planner organized by user decision flow rather than report chapters: 1) 핵심 요약 & 1월 환경 (at-a-glance KPIs, winter sunset/temperature context, interactive Jan 16-19 closure & event checker so users immediately avoid Naoshima/Monday traps), 2) 3박 4일 실전 동선 (interactive day-by-day timeline with Day 3 Option A Hinase vs Option B Kojima toggle), 3) 핵심 관광지 (card grid + interactive Chart.js comparison toggling between entrance fees and transit time from Okayama Station), 4) 대표 미식 & 맛집 (category filter pills, cash-only/holiday badges, interactive Chart.js winter budget comparison), 5) 교통·쇼핑·숙소 (airport bus summary, interactive Okaden pass breakeven calculator, shopping hours, hotel location comparison). This structure minimizes scrolling while making critical holiday constraints actionable. -->
+<!-- Visualization & Content Choices: 1) Jan Winter Operating Hours & Sunset Timeline -> Goal: Change/Compare -> Chart.js Horizontal Floating Bar Chart -> Shows Ohara early close (15:00), sunset (17:15), and illumination windows on Canvas -> No SVG. 2) Sightseeing Fee vs Access Time -> Goal: Compare -> Chart.js Bar Chart with interactive metric toggle button -> Users can compare 2,000 JPY Ohara vs free Kibitsu or 50 min Hinase vs 16 min Kurashiki -> No SVG. 3) Gourmet Budget Ranges -> Goal: Compare -> Chart.js Floating Horizontal Bar Chart -> Visualizes typical meal budgets per person in JPY with dynamic updates when filtering categories -> No SVG. 4) Interactive Closure Matrix, Day 3 Toggle, Okaden Calculator -> Goal: Organize/Inform -> Pure HTML/CSS/Tailwind grids and vanilla JS DOM updates -> Clear iconography via Unicode emojis, no SVG or Mermaid JS. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#EAE3DA]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-xl" aria-hidden="true">🍑</span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[#2D3134]">오카야마 3박 4일 겨울 자유여행</h1>
+        </div>
+        <p class="text-xs text-[#6B655E]">2027.01.16(토) – 01.19(화) · 여행 블로그 &amp; 공식 정보 교차 검증 가이드</p>
+      </div>
+    </div>
+    <nav class="flex flex-wrap gap-1.5" id="main-nav" aria-label="주요 섹션 이동">
+      <button type="button" data-section="overview" class="nav-pill active px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition border border-[#D8CFC3] text-[#4A453F] hover:bg-[#EAE3DA]">요약·휴관 체크</button>
+      <button type="button" data-section="itinerary" class="nav-pill px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition border border-[#D8CFC3] text-[#4A453F] hover:bg-[#EAE3DA]">3박 4일 동선</button>
+      <button type="button" data-section="sights" class="nav-pill px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition border border-[#D8CFC3] text-[#4A453F] hover:bg-[#EAE3DA]">핵심 관광지</button>
+      <button type="button" data-section="gourmet" class="nav-pill px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition border border-[#D8CFC3] text-[#4A453F] hover:bg-[#EAE3DA]">대표 미식</button>
+      <button type="button" data-section="tips" class="nav-pill px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition border border-[#D8CFC3] text-[#4A453F] hover:bg-[#EAE3DA]">교통·쇼핑·숙소</button>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+  <section id="section-overview" class="app-section fade-in space-y-6">
+    <div class="warm-card rounded-2xl p-5 sm:p-6 shadow-sm">
+      <p class="text-xs font-semibold uppercase tracking-wider text-[#B86B4B] mb-1">여행 개요 및 겨울철 체크포인트</p>
+      <h2 class="text-xl sm:text-2xl font-bold text-[#2D3134] mb-2">주말(16~17일)과 평일(18~19일) 전략 배치가 핵심입니다</h2>
+      <p class="text-sm sm:text-base text-[#554F48] leading-relaxed">
+        이 섹션에서는 2027년 1월 오카야마 여행의 기후·일몰 조건과 함께, 인기 여행 블로그 글을 참고할 때 놓치기 쉬운 <strong>월·화요일 정기휴관, 동절기 단축 운영, 나오시마 정기 점검 휴관</strong> 정보를 한눈에 점검할 수 있습니다. 아래 요일 버튼을 눌러 여행 날짜별로 정상 운영하는 명소와 주의해야 할 휴무 시설을 바로 확인해 보세요.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-5">
+        <div class="bg-[#FAF8F5] rounded-xl p-4 border border-[#EAE3DA]">
+          <p class="text-xs text-[#6B655E]">1월 평균 기온</p>
+          <p class="text-xl font-bold text-[#3E5C63] mt-1">0~1°C / 7~9°C</p>
+          <p class="text-[11px] text-[#7A736A] mt-1">강수량 약 37mm · 방한복 필수</p>
+        </div>
+        <div class="bg-[#FAF8F5] rounded-xl p-4 border border-[#EAE3DA]">
+          <p class="text-xs text-[#6B655E]">1월 일출 / 일몰</p>
+          <p class="text-xl font-bold text-[#B86B4B] mt-1">07:09 / 17:15</p>
+          <p class="text-[11px] text-[#7A736A] mt-1">야외 관람은 16시 전후 마무리</p>
+        </div>
+        <div class="bg-[#FAF8F5] rounded-xl p-4 border border-[#EAE3DA]">
+          <p class="text-xs text-[#6B655E]">겨울 제철 미식</p>
+          <p class="text-xl font-bold text-[#3E5C63] mt-1">굴·딸기 시즌</p>
+          <p class="text-[11px] text-[#7A736A] mt-1">히나세 카키오코 · 딸기 파르페</p>
+        </div>
+        <div class="bg-[#FFF5F0] rounded-xl p-4 border border-[#EBC9BA]">
+          <p class="text-xs text-[#9B4D31]">방문 주의 (정기점검)</p>
+          <p class="text-xl font-bold text-[#B86B4B] mt-1">나오시마 제외 권장</p>
+          <p class="text-[11px] text-[#8E5743] mt-1">1/12~18 점검 · 지중미술관 3/19 휴관</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="warm-card rounded-2xl p-5 shadow-sm flex flex-col">
+        <div class="mb-3">
+          <h3 class="text-base sm:text-lg font-bold text-[#2D3134]">📅 날짜별 휴관·운영 체크기</h3>
+          <p class="text-xs text-[#6B655E] mt-1">날짜를 선택하면 주요 명소와 식당의 영업·휴무 여부를 필터링해 보여줍니다.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mb-4" id="closure-day-btns">
+          <button type="button" data-cday="sat" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium border border-[#D8CFC3] text-[#4A453F] transition">1/16 (토)</button>
+          <button type="button" data-cday="sun" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[#D8CFC3] text-[#4A453F] transition">1/17 (일)</button>
+          <button type="button" data-cday="mon" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[#D8CFC3] text-[#4A453F] transition">1/18 (월)</button>
+          <button type="button" data-cday="tue" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[#D8CFC3] text-[#4A453F] transition">1/19 (화)</button>
+        </div>
+        <div id="closure-list" class="space-y-2 text-xs sm:text-sm overflow-y-auto max-h-[300px] pr-1"></div>
+      </div>
+
+      <div class="warm-card rounded-2xl p-5 shadow-sm flex flex-col">
+        <div class="mb-2">
+          <h3 class="text-base sm:text-lg font-bold text-[#2D3134]">☀️ 1월 동절기 운영시간 vs 일몰(17:15)</h3>
+          <p class="text-xs text-[#6B655E] mt-1">오하라 미술관과 구라시키 모모코는 겨울철 폐관·마감이 빠르니 오전·이른 오후 배치가 유리합니다.</p>
+        </div>
+        <div class="chart-container my-auto">
+          <canvas id="hoursChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="warm-card rounded-2xl p-5 shadow-sm">
+      <h3 class="text-base sm:text-lg font-bold text-[#2D3134] mb-1">✨ 2027년 1월 16~19일 겨울 이벤트 진행 여부</h3>
+      <p class="text-xs text-[#6B655E] mb-4">예년 블로그 글에 자주 나오는 오카야마역 앞 모모타로 판타지 조명은 1월 11일에 종료되므로, 진행 중인 구라시키 일루미네이션을 노리는 것이 좋습니다.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[560px]">
+          <thead>
+            <tr class="border-b border-[#EAE3DA] text-[#6B655E] bg-[#FAF8F5]">
+              <th class="py-2.5 px-3 font-semibold">행사명</th>
+              <th class="py-2.5 px-3 font-semibold">기간</th>
+              <th class="py-2.5 px-3 font-semibold">점등/시간</th>
+              <th class="py-2.5 px-3 font-semibold">1/16~19 상태</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#F0EAE2]" id="events-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-itinerary" class="app-section hidden fade-in space-y-6">
+    <div class="warm-card rounded-2xl p-5 sm:p-6 shadow-sm">
+      <p class="text-xs font-semibold uppercase tracking-wider text-[#B86B4B] mb-1">맞춤형 동선 설계</p>
+      <h2 class="text-xl sm:text-2xl font-bold text-[#2D3134] mb-2">1월 16일(토) ~ 19일(화) 3박 4일 실전 동선</h2>
+      <p class="text-sm sm:text-base text-[#554F48] leading-relaxed">
+        동절기 휴관일과 일몰 시간(17:15)을 피해 <strong>주말에는 오카야마성·고라쿠엔·노무라·구라시키(오하라 미술관·유람선)</strong>를 배치하고, <strong>월요일에는 연중무휴 기비쓰 신사와 근교 로컬 마을</strong>로 이동하는 구조입니다. 각 일차 탭을 눌러 시간대별 코스와 식사 추천, 그리고 3일차의 <strong>선택 A(히나세 미식) / 선택 B(고지마 데님)</strong> 옵션을 비교해 보세요.
+      </p>
+
+      <div class="flex flex-wrap gap-2 mt-5" id="itinerary-tabs">
+        <button type="button" data-day="1" class="day-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#D8CFC3] text-[#4A453F] transition">1일차 · 1/16(토)</button>
+        <button type="button" data-day="2" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#D8CFC3] text-[#4A453F] transition">2일차 · 1/17(일)</button>
+        <button type="button" data-day="3" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#D8CFC3] text-[#4A453F] transition">3일차 · 1/18(월)</button>
+        <button type="button" data-day="4" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#D8CFC3] text-[#4A453F] transition">4일차 · 1/19(화)</button>
+      </div>
+    </div>
+
+    <div id="itinerary-content" class="warm-card rounded-2xl p-5 sm:p-6 shadow-sm"></div>
+
+    <div class="warm-card rounded-2xl p-5 shadow-sm">
+      <h3 class="text-base font-bold text-[#2D3134] mb-1">📚 참고한 주요 여행 블로그 및 가이드 성격</h3>
+      <p class="text-xs text-[#6B655E] mb-4">블로그의 생생한 현장 후기와 공식 관광청의 동절기 운영 정보를 교차 검증해 동선을 구성했습니다.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+          <p class="font-bold text-[#3E5C63] mb-1">국내 여행 플랫폼 블로그</p>
+          <p class="text-[#554F48] mb-1">트립스토어 블로그</p>
+          <p class="text-[#7A736A]">뚜벅이 코스, 3대 미식 동선, 공항 버스·이온몰 실전 팁. 요금은 최신 공식 확인 필요.</p>
+        </div>
+        <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+          <p class="font-bold text-[#3E5C63] mb-1">국내 독립 매거진·일기</p>
+          <p class="text-[#554F48] mb-1">브릭스 매거진, 트래블러스 하이</p>
+          <p class="text-[#7A736A]">노무라·야마토·미야케 쇼텐·우메노키 등 개별 맛집 분위기와 메뉴 후기.</p>
+        </div>
+        <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+          <p class="font-bold text-[#3E5C63] mb-1">일본 로컬 블로그·리뷰</p>
+          <p class="text-[#554F48] mb-1">note.com, 자란, 타베로그</p>
+          <p class="text-[#7A736A]">히나세 카키오코 계절감, 아이비 스퀘어 숙박 후기, 현금 전용·정기휴무 확인.</p>
+        </div>
+        <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+          <p class="font-bold text-[#3E5C63] mb-1">공식 관광·시설 사이트</p>
+          <p class="text-[#554F48] mb-1">오카야마현 관광, 고라쿠엔, 오하라, 베네세</p>
+          <p class="text-[#7A736A]">동절기 운영시간, 입장료, 일루미네이션 종료일, 2027년 1월 정기 휴관 기준점.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-sights" class="app-section hidden fade-in space-y-6">
+    <div class="warm-card rounded-2xl p-5 sm:p-6 shadow-sm">
+      <p class="text-xs font-semibold uppercase tracking-wider text-[#B86B4B] mb-1">핵심 관광지 탐색</p>
+      <h2 class="text-xl sm:text-2xl font-bold text-[#2D3134] mb-2">여행 블로그가 공통으로 꼽는 6대 명소</h2>
+      <p class="text-sm sm:text-base text-[#554F48] leading-relaxed">
+        오카야마의 대표 볼거리는 에도 시대 정원과 성, 흰 벽의 운하 마을 구라시키, 국산 데님의 발상지 고지마, 모모타로 전설의 기비쓰 신사로 요약됩니다. 아래 차트에서 <strong>입장료(엔)</strong>와 <strong>JR 오카야마역 기준 접근 시간(분)</strong>을 전환하며 각 명소의 특징과 동절기 유의사항을 비교해 보세요.
+      </p>
+    </div>
+
+    <div class="warm-card rounded-2xl p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-[#2D3134]">📊 관광지 비교 차트</h3>
+          <p class="text-xs text-[#6B655E]" id="sights-chart-desc">성인 기준 입장료·체험비 비교 (고라쿠엔+오카야마성 통합권은 800엔으로 200엔 절약)</p>
+        </div>
+        <div class="flex gap-1.5">
+          <button type="button" id="toggle-sights-fee" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium border border-[#D8CFC3] text-[#4A453F] transition">입장료 (엔)</button>
+          <button type="button" id="toggle-sights-time" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[#D8CFC3] text-[#4A453F] transition">역에서 소요시간 (분)</button>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="sightsChart"></canvas>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="sights-grid"></div>
+  </section>
+
+  <section id="section-gourmet" class="app-section hidden fade-in space-y-6">
+    <div class="warm-card rounded-2xl p-5 sm:p-6 shadow-sm">
+      <p class="text-xs font-semibold uppercase tracking-wider text-[#B86B4B] mb-1">오카야마 대표 미식</p>
+      <h2 class="text-xl sm:text-2xl font-bold text-[#2D3134] mb-2">데미카츠돈·바라즈시·겨울 굴·딸기 파르페</h2>
+      <p class="text-sm sm:text-base text-[#554F48] leading-relaxed">
+        1월의 오카야마 미식은 진한 데미글라스 소스를 얹은 로컬 양식(데미카츠돈), 향토 초밥(바라즈시), 제철을 맞은 비젠시 히나세 굴 오코노미야키(카키오코), 그리고 백도·포도 대신 주역을 맡는 <strong>딸기 파르페</strong>로 채워집니다. 카테고리 버튼으로 식당을 걸러보며 정기휴무와 <strong>현금 전용</strong> 여부를 미리 체크하세요.
+      </p>
+      <div class="flex flex-wrap gap-1.5 mt-4" id="gourmet-filters">
+        <button type="button" data-gcat="all" class="filter-btn active px-3 py-1.5 rounded-full text-xs font-medium border border-[#D8CFC3] text-[#4A453F] transition">전체 보기</button>
+        <button type="button" data-gcat="데미카츠돈" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[#D8CFC3] text-[#4A453F] transition">🍖 데미카츠돈</button>
+        <button type="button" data-gcat="바라즈시" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[#D8CFC3] text-[#4A453F] transition">🍣 바라즈시</button>
+        <button type="button" data-gcat="카키오코" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[#D8CFC3] text-[#4A453F] transition">🦪 히나세 카키오코</button>
+        <button type="button" data-gcat="딸기 파르페" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[#D8CFC3] text-[#4A453F] transition">🍓 딸기 파르페</button>
+        <button type="button" data-gcat="라멘·카페" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[#D8CFC3] text-[#4A453F] transition">🍜 라멘·로컬 카페</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 content-start" id="gourmet-grid"></div>
+      <div class="warm-card rounded-2xl p-5 shadow-sm flex flex-col">
+        <div class="mb-2">
+          <h3 class="text-base font-bold text-[#2D3134]">💴 주요 식당 1인 예상 예산 (엔)</h3>
+          <p class="text-xs text-[#6B655E] mt-1">리뷰 기준 최소~최대 예산 범위입니다. 아지츠카사 노무라는 현금만 가능합니다.</p>
+        </div>
+        <div class="chart-container my-auto" style="height: 290px;">
+          <canvas id="budgetChart"></canvas>
+        </div>
+        <div class="mt-4 bg-[#FFF5F0] border border-[#EBC9BA] rounded-xl p-3 text-xs text-[#7D442F]">
+          <p class="font-bold mb-1">💡 1월 과일 시즌 참고</p>
+          <p>생 백도(복숭아)는 7~8월 중순, 샤인머스캣·피오네는 8월 하순~11월 초가 제철입니다. <strong>12월~5월은 딸기 시즌</strong>이므로 딸기 파르페를 즐기세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-tips" class="app-section hidden fade-in space-y-6">
+    <div class="warm-card rounded-2xl p-5 sm:p-6 shadow-sm">
+      <p class="text-xs font-semibold uppercase tracking-wider text-[#B86B4B] mb-1">실전 준비 가이드</p>
+      <h2 class="text-xl sm:text-2xl font-bold text-[#2D3134] mb-2">교통·패스·쇼핑·숙소 선택 기준</h2>
+      <p class="text-sm sm:text-base text-[#554F48] leading-relaxed">
+        오카야마 모모타로 공항에는 철도가 없어 리무진 버스로 이동하며, 시내 노면전차(오카덴)와 JR 재래선을 조합해 다니게 됩니다. 아래 <strong>오카덴 1일 승차권 손익 계산기</strong>로 탑승 횟수에 따른 유리한 결제 방식을 확인하고, 주요 쇼핑 스팟의 영업시간과 숙소 거점을 살펴보세요.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="warm-card rounded-2xl p-5 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-[#2D3134]">🚌 공항 리무진 &amp; 근교 이동</h3>
+          <p class="text-xs text-[#6B655E] mt-1">국제선 도착 승객 수속 완료 시까지 버스가 대기하며, ICOCA·Suica 등 교통카드 태그 승차가 가능합니다.</p>
+        </div>
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA] flex justify-between items-center gap-2">
+            <div>
+              <p class="font-bold text-[#2D3134]">공항 → 오카야마역 서쪽 출구</p>
+              <p class="text-xs text-[#6B655E]">2번 승강장 · 약 30분 소요</p>
+            </div>
+            <span class="font-bold text-[#3E5C63] whitespace-nowrap">성인 1,000엔</span>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA] flex justify-between items-center gap-2">
+            <div>
+              <p class="font-bold text-[#2D3134]">공항 → 구라시키역 북쪽 출구</p>
+              <p class="text-xs text-[#6B655E]">3번 승강장 · 약 35분 · 하루 약 8편</p>
+            </div>
+            <span class="font-bold text-[#3E5C63] whitespace-nowrap">성인 1,400엔</span>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+            <p class="font-bold text-[#2D3134] mb-1">오카야마 조이패스 (Have Fun in Okayama Pass)</p>
+            <p class="text-xs text-[#554F48]">현지 정가 2,800엔(국내 플랫폼 약 1.6~2.4만 원대). 7일간 3곳 선택형. 오카야마성+우조 카페, 구라시키 마치아루키 쿠폰, 산스테 1,500엔 상품권 조합 시 혜택 큼.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="warm-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-[#2D3134]">🚃 오카덴(노면전차) 1일권 손익 계산기</h3>
+          <p class="text-xs text-[#6B655E] mt-1">1회 균일 요금 160엔 vs 1일 승차권 400엔(RYDE PASS 등 구매 가능). 고라쿠엔 입장 할인(500→400엔) 안내도 반영해 보세요.</p>
+          <div class="mt-5 space-y-4">
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span>하루 오카덴 탑승 예상 횟수</span>
+                <span class="text-[#3E5C63] font-bold" id="rides-val">3회</span>
+              </div>
+              <input type="range" id="rides-slider" min="1" max="8" value="3" class="w-full accent-[#3E5C63]">
+            </div>
+            <label class="flex items-center gap-2 text-xs text-[#4A453F] cursor-pointer">
+              <input type="checkbox" id="korakuen-check" checked class="accent-[#B86B4B] rounded">
+              <span>고라쿠엔 단독 방문 시 1일권 제시 할인(100엔) 적용</span>
+            </label>
+          </div>
+        </div>
+        <div id="pass-result" class="mt-5 rounded-xl p-4 border text-xs sm:text-sm"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="warm-card rounded-2xl p-5 shadow-sm">
+        <h3 class="text-base sm:text-lg font-bold text-[#2D3134] mb-3">🛍️ 주요 쇼핑 스팟 영업시간</h3>
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+            <div class="flex justify-between font-bold text-[#2D3134]">
+              <span>이온몰 오카야마</span>
+              <span class="text-[#3E5C63]">연중무휴</span>
+            </div>
+            <p class="text-xs text-[#6B655E] mt-1">역 동쪽 출구 지하 연결 도보 5분 · 매장/푸드코트 10:00~21:00 · 6~7층 레스토랑 11:00~22:00 · 마트 07:00~23:00</p>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+            <div class="flex justify-between font-bold text-[#2D3134]">
+              <span>산스테 오카야마 (역 직결)</span>
+              <span class="text-[#3E5C63]">연중무휴</span>
+            </div>
+            <p class="text-xs text-[#6B655E] mt-1">오미야게 가이도 기념품 07:00~23:00 · 음식점 11:00~22:00 (귀국일 아침 쇼핑에 최적)</p>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+            <div class="flex justify-between font-bold text-[#2D3134]">
+              <span>돈키호테 오카야마역 앞점</span>
+              <span class="text-[#B86B4B]">새벽 2시까지</span>
+            </div>
+            <p class="text-xs text-[#6B655E] mt-1">역 도보 4분 · 연중무휴 09:00~익일 02:00 (24시간 매장은 없음)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="warm-card rounded-2xl p-5 shadow-sm">
+        <h3 class="text-base sm:text-lg font-bold text-[#2D3134] mb-3">🏨 숙소 위치 선택 기준</h3>
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+            <p class="font-bold text-[#3E5C63]">JR 오카야마역 3박 연박 (추천 · 실리형)</p>
+            <p class="text-xs text-[#554F48] mt-1">구라시키·기비쓰·히나세·고지마를 오갈 때 짐 이동 부담이 없습니다. 역 직결 <strong>호텔 그란비아 오카야마</strong>, 접근성·평점이 좋은 <strong>미쓰이 가든 호텔</strong>, <strong>다이와 로이넷 호텔 에키마에</strong>가 인기입니다.</p>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+            <p class="font-bold text-[#B86B4B]">구라시키 1박 분리 (감성형)</p>
+            <p class="text-xs text-[#554F48] mt-1">미관지구의 고요한 밤과 아침 풍경을 온전히 즐기고 싶다면 메이지 시대 방적공장을 개조한 붉은 벽돌 호텔 <strong>구라시키 아이비 스퀘어</strong> 1박을 조합해 보세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-[#8A8279] border-t border-[#EAE3DA] mt-8">
+  <p>본 인터랙티브 가이드는 오카야마 3박 4일 겨울 자유여행 리서치 리포트(2027.01.16~19) 데이터를 기반으로 제작되었습니다.</p>
+  <p class="mt-1">방문 전 공식 홈페이지에서 최종 동절기 단축 운영 및 임시 휴관 공지를 한 번 더 확인하세요.</p>
+</footer>
+
+<script>
+const closureData = {
+  sat: [
+    { name: '오카야마 고라쿠엔 & 오카야마성', status: 'open', note: '정상 운영 (08:00~17:00 / 성 09:00~17:30)' },
+    { name: '오하라 미술관 (구라시키)', status: 'warn', note: '운영하나 동절기 단축 폐관 (09:00~15:00, 입장 14:30 마감)' },
+    { name: '구라시키 미관지구 유람선', status: 'open', note: '주말 한정 운행 (12~13시 휴식, 당일권 전용)' },
+    { name: '아지츠카사 노무라 (데미카츠돈)', status: 'open', note: '토·일 영업 (11:00~14:30, 17:00~20:30 · 현금 전용)' },
+    { name: '팔러 프루트 코마치 (딸기 파르페)', status: 'open', note: '정상 운영 (11:00~17:00)' },
+    { name: '쇼쿠도 야마토 / 간논야마', status: 'open', note: '정상 운영' },
+    { name: '나오시마 섬 주요 미술관군', status: 'closed', note: '연간 정기 점검 휴관 (1/12~18, 지중미술관은 3/19까지)' }
+  ],
+  sun: [
+    { name: '오하라 미술관 (구라시키)', status: 'warn', note: '운영 (14:30 입장 마감 · 월요일은 휴관이니 오늘 방문 권장!)' },
+    { name: '구라시키 미관지구 유람선', status: 'open', note: '주말 한정 운행 (1~2월 평일은 운휴하므로 오늘 필수)' },
+    { name: '팔러 프루트 코마치 (딸기 파르페)', status: 'open', note: '정상 운영 (월·화 휴무 전 마지막 기회)' },
+    { name: '구라시키 모모코 본점', status: 'warn', note: '11~2월 단축 영업 (10:00~17:00)' },
+    { name: '아지츠카사 노무라 (데미카츠돈)', status: 'open', note: '토·일 영업 (현금 전용)' },
+    { name: '나오시마 섬 주요 미술관군', status: 'closed', note: '연간 정기 점검 휴관 (1/12~18)' }
+  ],
+  mon: [
+    { name: '기비쓰 신사', status: 'open', note: '연중무휴 (경내 05:00~18:00, 접수 09:00~16:00)' },
+    { name: '히나세 오코노미야키 모리시타', status: 'open', note: '정상 운영 (10:00~21:00, 수요일·1·3목 휴무)' },
+    { name: '고지마 청바지 거리', status: 'warn', note: '거리 무료 산책 (개별 점포 영업일 확인)' },
+    { name: '오하라 미술관 (구라시키)', status: 'closed', note: '매주 월요일 정기 휴관' },
+    { name: '구라시키 미관지구 유람선', status: 'closed', note: '1~2월 평일 운휴' },
+    { name: '아지츠카사 노무라 (데미카츠돈)', status: 'closed', note: '매주 월요일 정기 휴무' },
+    { name: '팔러 프루트 코마치', status: 'closed', note: '월·화요일 정기 휴무' },
+    { name: '나오시마 섬 주요 미술관군', status: 'closed', note: '연간 정기 점검 마지막 날 (1/12~18)' }
+  ],
+  tue: [
+    { name: '아즈마즈시 산스테 오카야마점', status: 'open', note: '연중무휴 (11:00~22:00, 귀국 전 식사 최적)' },
+    { name: '산스테 오카야마 & 이온몰', status: 'open', note: '연중무휴 (기념품 07:00~23:00 / 이온몰 10:00~21:00)' },
+    { name: '아지츠카사 노무라 (데미카츠돈)', status: 'open', note: '화~금 영업 (11:00~15:00 · 현금 전용)' },
+    { name: '구라시키 미관지구 유람선', status: 'closed', note: '1~2월 평일 운휴' },
+    { name: '쇼쿠도 야마토 (데미카츠·소바)', status: 'closed', note: '매주 화요일 정기 휴무' },
+    { name: '간논야마 후르츠 팔러', status: 'closed', note: '매주 화요일 정기 휴무' },
+    { name: '팔러 프루트 코마치', status: 'closed', note: '월·화요일 정기 휴무' },
+    { name: '나오시마 지중미술관', status: 'closed', note: '장기 휴관 (3/19까지, 일부 설치작품도 휴관 지속)' }
+  ]
+};
+
+const winterEvents = [
+  { name: '구라시키 기라메키노 미치 (일루미네이션)', period: '2026.10.31 ~ 2027.01.31', time: '17:00~22:00 (일부 21:00)', status: 'active', note: '진행 중 · 미라이 공원, 아치테라스, 역 북쪽 데크' },
+  { name: '사이다이지 절 정원 조명 행사 2026', period: '2026.12.05 ~ 2027.02.28', time: '17:00~22:00', status: 'active', note: '진행 중 · 료카 파크 햐카프라자' },
+  { name: '오카야마 고라쿠엔 두루미(단정학) 산책', period: '가을~겨울 시즌 한정', time: '특정일 실시 (입장료 외 무료)', status: 'warn', note: '시즌 중 · 방사 여부 사전 확인 권장' },
+  { name: '오카야마 모모타로 판타지 (역 앞 LED)', period: '2026.11.26 ~ 2027.01.11', time: '17:00~22:00', status: 'ended', note: '종료됨 (출발 전 종료)' },
+  { name: '니시가와 일루미네이션 2026', period: '~ 2027.01.03', time: '-', status: 'ended', note: '종료됨' }
+];
+
+const itineraryDays = {
+  1: {
+    title: '1일차 · 1월 16일(토) : 오카야마 시내 · 정원과 성 · 노무라',
+    badge: '도심 집중',
+    tip: '도착일 오후가 촉박하면 노무라 저녁 영업(17:00~20:30)을 활용하고, 역 직결 아즈마즈시(바라즈시)는 야간이나 마지막 날로 유동 배치하세요.',
+    steps: [
+      { time: '도착 직후', icon: '🚌', name: '오카야마 공항 → 오카야마역 이동', detail: '공항 2번 승강장 리무진 버스(약 30분, 1,000엔). 체크인 및 짐 보관.' },
+      { time: '오후 (16:45 이전)', icon: '🏯', name: '오카야마 고라쿠엔 & 오카야마성', detail: '성인 통합권 800엔으로 200엔 절약. 쓰키미 다리로 바로 연결되며 3~4시간 소요. 성내 우조 카페 파르페도 인기.' },
+      { time: '점심 또는 저녁', icon: '🍖', name: '아지츠카사 노무라 (데미카츠돈)', detail: '1931년 창업 원조 노포. 월요일 휴무이므로 주말 방문 추천. 카드 불가, 엔화 현금 필수!' },
+      { time: '저녁·야간', icon: '🛍️', name: '이온몰 오카야마 & 돈키호테', detail: '이온몰(21:00/레스토랑 22:00) 및 역 앞 돈키호테(익일 02:00) 실내 쇼핑.' }
+    ]
+  },
+  2: {
+    title: '2일차 · 1월 17일(일) : 구라시키 미관지구 · 오하라 · 유람선 · 야경',
+    badge: '주말 필수 코스',
+    tip: '이번 여행 기간 중 오하라 미술관, 운하 유람선, 팔러 프루트 코마치가 모두 영업하는 요일은 토·일요일뿐입니다.',
+    steps: [
+      { time: '오전', icon: '🚆', name: 'JR 산요 본선 → 구라시키역 이동', detail: '오카야마역에서 약 16~20분(330엔). 역 남쪽 출구에서 도보 10~15분.' },
+      { time: '14:30 마감 전', icon: '🎨', name: '오하라 미술관 관람', detail: '동절기 폐관 15:00(최종 입장 14:30). 모네·피카소·뭉크 거장 소장품. 별관은 장기 휴관.' },
+      { time: '오후', icon: '🛶', name: '미관지구 운하 유람선 & 거리 산책', detail: '1~2월 주말 한정 운행(12~13시 휴식, 약 20분). 아이비 스퀘어·마치야·잡화점 도보 탐방.' },
+      { time: '점심·디저트', icon: '🍓', name: '우메노키 / 모모코 / 코마치 / 미야케 쇼텐', detail: '미소카츠 우메노키 또는 미관지구 식사 후, 딸기 시즌 파르페(모모코 17:00 마감 주의).' },
+      { time: '17:00 이후', icon: '✨', name: '구라시키 기라메키노 미치 일루미네이션', detail: '미라이 공원, 아치테라스, 역 북쪽 데크 등 야간 조명 감상 후 오카야마 복귀.' }
+    ]
+  },
+  3: {
+    title: '3일차 · 1월 18일(월) : 기비쓰 신사 & 로컬 근교 (선택 A / B)',
+    badge: '월요일 휴관 회피',
+    tip: '월요일 휴관 시설(오하라·노무라·나오시마)을 피해 연중무휴 기비쓰 신사와 본토 근교 마을에 집중합니다.',
+    isSplit: true,
+    commonTop: { time: '오전', icon: '⛩️', name: '기비쓰 신사 (모모타로선)', detail: '오카야마역에서 JR 기비선 열차(시간당 약 2편)로 기비쓰역 하차 도보 10분. 직선 목조 회랑이 포토 스팟(45~80분 소요).' },
+    optionA: {
+      label: '선택 A · 겨울 미식 집중',
+      route: '오카야마역 환승 → JR 아코선 히나세역 (약 50분, 약 850엔)',
+      spot: '비젠시 히나세 카키오코(굴 오코노미야키)',
+      detail: '호리(대기 1~2시간 감수), 모리시타(10:00~21:00, 수 휴무), 타마짱, 우마우마 등 제철 굴이 탱글하게 구워지는 겨울 한정 미식.'
+    },
+    optionB: {
+      label: '선택 B · 패션·바다 산책',
+      route: '오카야마역 환승 → JR 세토대교선 마린라이너 고지마역 (약 22분, 680엔)',
+      spot: '고지마 청바지 거리 & 베티스미스 체험',
+      detail: '1965년 일본 최초 국산 청바지 성지. 단추·리벳·가죽 패치를 고르는 청바지 만들기 체험(데님 애호가 3~4시간 코스).'
+    },
+    commonBottom: { time: '저녁', icon: '🍜', name: '오카야마 복귀 · 멘자케 이쇼안 / 이온몰', detail: '조개·닭 육수에 겨울 한정 굴 라멘을 내는 이쇼안 본점(수 휴무) 또는 이온몰 레스토랑가.' }
+  },
+  4: {
+    title: '4일차 · 1월 19일(화) : 마지막 쇼핑 · 바라즈시 · 귀국',
+    badge: '귀국일 마무리',
+    tip: '화요일은 식당 야마토·간논야마 휴무이므로 역 빌딩 내 연중무휴 맛집으로 여유롭게 마무리하세요.',
+    steps: [
+      { time: '오전', icon: '🧳', name: '체크아웃 & 산스테·이온몰 쇼핑', detail: '산스테 오미야게 가이도 기념품 거리(07:00 오픈), 이온몰 오카야마(10:00 오픈).' },
+      { time: '11:00 오픈', icon: '🍣', name: '아즈마즈시 산스테 오카야마점', detail: '역 직결 연중무휴 바라즈시 노포(11:00~22:00). 또는 산스테 내 미노루 다이닝 딸기 디저트.' },
+      { time: '출발 전', icon: '✈️', name: '오카야마역 서쪽 출구 21번 승강장', detail: '리무진 버스(약 30분, 1,000엔) 탑승해 오카야마 모모타로 공항 이동 및 귀국.' }
+    ]
+  }
+};
+
+const sightsData = [
+  { name: '오카야마 고라쿠엔', fee: 500, time: 15, hours: '08:00~17:00 (입장 16:45)', closed: '연중무휴', access: '오카덴 시로시타 하차 도보 10~15분', desc: '일본 3대 정원 중 하나. 겨울에는 고요한 잔디·연못과 단정학 산책 이벤트를 기대할 수 있습니다.' },
+  { name: '오카야마성', fee: 500, time: 18, hours: '09:00~17:30 (입장 17:00)', closed: '12/29~31 외 운영', access: '고라쿠엔과 쓰키미 다리 연결', desc: '검은 외벽의 까마귀성. 고라쿠엔과 통합권(800엔) 구매 시 200엔 절약되며 우조 카페가 있습니다.' },
+  { name: '구라시키 유람선', fee: 1000, time: 30, hours: '30분 간격 (12~13시 휴식)', closed: '1~2월 평일 운휴', access: 'JR 구라시키역(16~20분) 도보 10~15분', desc: '흰 벽의 창고와 버드나무 운하를 약 20분간 둘러보는 뱃놀이. 2026.10~ 안내 기준 1,000엔(기존 700엔 표기 병존).' },
+  { name: '오하라 미술관', fee: 2000, time: 30, hours: '09:00~15:00 (입장 14:30)', closed: '매주 월요일 (1/18)', access: 'JR 구라시키역 남쪽 도보 10~15분', desc: '일본 최초 서양 미술 상설 사립미술관. 모네의 수련, 피카소, 뭉크 등 거장 작품 소장.' },
+  { name: '고지마 청바지 거리', fee: 0, time: 35, hours: '점포별 상이', closed: '점포별 상이', access: 'JR 마린라이너 고지마역(22분) 도보 10~15분', desc: '국산 데님의 성지. 거리 산책은 무료, 베티스미스 체험은 별도이며 장인 브랜드라 가격대는 다소 높은 편.' },
+  { name: '기비쓰 신사', fee: 0, time: 25, hours: '05:00~18:00 (접수 9~16시)', closed: '연중무휴', access: 'JR 기비선 기비쓰역 도보 10분', desc: '모모타로 전설의 모티브가 된 신사. 경사를 따라 뻗은 긴 목조 회랑이 대표 포토 스팟.' }
+];
+
+const gourmetData = [
+  { name: '아지츠카사 노무라', cat: '데미카츠돈', budgetMin: 1000, budgetMax: 1999, hours: '화~금 11:00~15:00 / 토·일 11:00~14:30, 17:00~20:30', closed: '월요일 (1/18)', badges: ['현금 전용', '원조 노포'], desc: '1931년 창업한 데미카츠돈 원조집. 카드·전자화폐·QR 불가.' },
+  { name: '쇼쿠도 야마토', cat: '데미카츠돈', budgetMin: 1000, budgetMax: 1800, hours: '11:00~15:00, 17:00~19:00', closed: '화요일 (1/19)', badges: ['점심 대기 잦음'], desc: '중화소바 육수 베이스 데미글라스. 미니 카츠돈+중화소바 조합 인기.' },
+  { name: '아즈마즈시 산스테점', cat: '바라즈시', budgetMin: 1200, budgetMax: 2500, hours: '11:00~22:00 (L.O. 21:00~21:30)', closed: '연중무휴', badges: ['오카야마역 직결'], desc: '에도 시대 유래 향토 초밥 바라즈시. 도착일·귀국일 식사로 매우 편리.' },
+  { name: '오코노미야키 모리시타', cat: '카키오코', budgetMin: 1300, budgetMax: 2200, hours: '10:00~21:00 (L.O. 20:00)', closed: '수요일, 1·3 목', badges: ['겨울 제철'], desc: '비젠시 히나세의 인기 카키오코집. 호리 오코노미야키는 대기 1~2시간 감수.' },
+  { name: '구라시키 모모코 본점', cat: '딸기 파르페', budgetMin: 2000, budgetMax: 3000, hours: '10:00~17:00 (11~2월 단축)', closed: '부정기 휴무', badges: ['1월 딸기 시즌'], desc: '구라시키 미관지구 대표 과일 파르페 카페. 마감 30~60분 전 L.O.' },
+  { name: '팔러 프루트 코마치', cat: '딸기 파르페', budgetMin: 1400, budgetMax: 2400, hours: '11:00~17:00', closed: '월·화요일 (1/18~19)', badges: ['테이크아웃 가능'], desc: '다이쇼 시대풍 의상 직원이 반기는 미관지구 인기 파르페 명소.' },
+  { name: '멘자케 이쇼안 본점', cat: '라멘·카페', budgetMin: 900, budgetMax: 1500, hours: '11:30~23:30 (L.O. 22:45)', closed: '수요일', badges: ['겨울 굴 라멘'], desc: '조개·닭 육수 맑은 국물. 겨울 한정 굴 라멘 이벤트로 현지인 인기.' },
+  { name: '로쿠산 라멘 / 우메노키', cat: '라멘·카페', budgetMin: 650, budgetMax: 1600, hours: '로쿠산 06:00~ / 미야케 쇼텐 등', closed: '점포별 상이', badges: ['로컬 추천'], desc: '오전 6시 아침 정어리 국물 라멘(650엔), 구라시키 미소카츠·전통 가옥 카페.' }
+];
+
+function wrapLabel(text, maxLen) {
+  if (text.length <= maxLen) return text;
+  const words = text.split(' ');
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    if ((line + ' ' + w).trim().length <= maxLen) {
+      line = (line + ' ' + w).trim();
+    } else {
+      if (line) lines.push(line);
+      line = w;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+const state = {
+  section: 'overview',
+  sightsMetric: 'fee',
+  day3Option: 'A',
+  gourmetCat: 'all'
+};
+
+let hoursChartInst = null;
+let sightsChartInst = null;
+let budgetChartInst = null;
+
+function renderClosures(dayKey) {
+  const container = document.getElementById('closure-list');
+  const items = closureData[dayKey] || [];
+  container.innerHTML = items.map(item => {
+    let badgeClass = 'bg-[#E6F2EE] text-[#2F6355] border-[#BBD9CE]';
+    let badgeText = '정상';
+    if (item.status === 'warn') {
+      badgeClass = 'bg-[#FFF7E6] text-[#9A6B1A] border-[#F0D9A3]';
+      badgeText = '단축/주의';
+    } else if (item.status === 'closed') {
+      badgeClass = 'bg-[#FCECE9] text-[#A8402F] border-[#EABFB7]';
+      badgeText = '휴관/휴무';
+    }
+    return `
+      <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-[#FAF8F5] border border-[#EAE3DA]">
+        <div>
+          <p class="font-semibold text-[#2D3134]">${item.name}</p>
+          <p class="text-[11px] text-[#6B655E] mt-0.5">${item.note}</p>
+        </div>
+        <span class="shrink-0 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${badgeClass}">${badgeText}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderEvents() {
+  const tbody = document.getElementById('events-tbody');
+  tbody.innerHTML = winterEvents.map(ev => {
+    let cls = 'text-[#2F6355] bg-[#E6F2EE]';
+    let label = '진행 중';
+    if (ev.status === 'warn') {
+      cls = 'text-[#9A6B1A] bg-[#FFF7E6]';
+      label = '특정일 확인';
+    } else if (ev.status === 'ended') {
+      cls = 'text-[#7A736A] bg-[#EFECE7]';
+      label = '종료됨';
+    }
+    return `
+      <tr>
+        <td class="py-2.5 px-3 font-medium text-[#2D3134]">${ev.name}</td>
+        <td class="py-2.5 px-3 text-[#554F48] whitespace-nowrap">${ev.period}</td>
+        <td class="py-2.5 px-3 text-[#554F48] whitespace-nowrap">${ev.time}</td>
+        <td class="py-2.5 px-3"><span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold ${cls} mr-1">${label}</span><span class="text-xs text-[#6B655E]">${ev.note}</span></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function initHoursChart() {
+  const ctx = document.getElementById('hoursChart').getContext('2d');
+  if (hoursChartInst) hoursChartInst.destroy();
+  hoursChartInst = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['오하라 미술관', '기비쓰 신사(접수)', '고라쿠엔', '구라시키 모모코', '오카야마성', '일몰 시간 기준', '기라메키노 조명'],
+      datasets: [{
+        label: '운영/점등 시간대 (시)',
+        data: [
+          [9, 15],
+          [9, 16],
+          [8, 17],
+          [10, 17],
+          [9, 17.5],
+          [7.15, 17.25],
+          [17, 22]
+        ],
+        backgroundColor: [
+          '#B86B4B',
+          '#3E5C63',
+          '#3E5C63',
+          '#B86B4B',
+          '#3E5C63',
+          '#D49A52',
+          '#4F6D7A'
+        ],
+        borderRadius: 6,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(c) {
+              const v = c.raw;
+              const fmt = n => {
+                const h = Math.floor(n);
+                const m = Math.round((n - h) * 60);
+                return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+              };
+              return `${fmt(v[0])} ~ ${fmt(v[1])}`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          min: 6,
+          max: 23,
+          ticks: {
+            stepSize: 2,
+            callback: v => `${v}시`
+          },
+          grid: { color: '#F0EAE2' }
+        },
+        y: {
+          grid: { display: false },
+          ticks: { font: { size: 11 } }
+        }
+      }
+    }
+  });
+}
+
+function renderItinerary(dayNum) {
+  const data = itineraryDays[dayNum];
+  const container = document.getElementById('itinerary-content');
+  if (!data) return;
+
+  if (!data.isSplit) {
+    container.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#EAE3DA]">
+        <h3 class="text-lg font-bold text-[#2D3134]">${data.title}</h3>
+        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E6F0F2] text-[#3E5C63]">${data.badge}</span>
+      </div>
+      <div class="mt-5 space-y-4">
+        ${data.steps.map(s => `
+          <div class="flex gap-3 sm:gap-4 items-start">
+            <div class="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#EAE3DA] flex items-center justify-center text-lg shrink-0">${s.icon}</div>
+            <div class="flex-1 bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+              <p class="text-[11px] font-bold text-[#B86B4B]">${s.time}</p>
+              <p class="text-sm font-bold text-[#2D3134] mt-0.5">${s.name}</p>
+              <p class="text-xs text-[#554F48] mt-1 leading-relaxed">${s.detail}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="mt-5 bg-[#FFF7E6] border border-[#F0D9A3] rounded-xl p-3.5 text-xs text-[#7D5A1C]">
+        <strong>💡 동선 포인트:</strong> ${data.tip}
+      </div>
+    `;
+  } else {
+    const opt = state.day3Option === 'A' ? data.optionA : data.optionB;
+    container.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#EAE3DA]">
+        <h3 class="text-lg font-bold text-[#2D3134]">${data.title}</h3>
+        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FCECE9] text-[#A8402F]">${data.badge}</span>
+      </div>
+      <div class="mt-5 space-y-4">
+        <div class="flex gap-3 sm:gap-4 items-start">
+          <div class="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#EAE3DA] flex items-center justify-center text-lg shrink-0">${data.commonTop.icon}</div>
+          <div class="flex-1 bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+            <p class="text-[11px] font-bold text-[#B86B4B]">${data.commonTop.time}</p>
+            <p class="text-sm font-bold text-[#2D3134] mt-0.5">${data.commonTop.name}</p>
+            <p class="text-xs text-[#554F48] mt-1 leading-relaxed">${data.commonTop.detail}</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border-2 border-[#3E5C63]/30 bg-[#F4F7F8] p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <p class="text-xs font-bold text-[#3E5C63]">오후 근교 코스 선택 (클릭해 비교)</p>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="setDay3Option('A')" class="px-3 py-1 rounded-lg text-xs font-semibold border transition ${state.day3Option === 'A' ? 'bg-[#B86B4B] text-white border-[#B86B4B]' : 'bg-white text-[#4A453F] border-[#D8CFC3]'}">선택 A · 히나세 카키오코</button>
+              <button type="button" onclick="setDay3Option('B')" class="px-3 py-1 rounded-lg text-xs font-semibold border transition ${state.day3Option === 'B' ? 'bg-[#3E5C63] text-white border-[#3E5C63]' : 'bg-white text-[#4A453F] border-[#D8CFC3]'}">선택 B · 고지마 청바지</button>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-[#DCE4E6]">
+            <p class="text-xs font-bold text-[#B86B4B]">${opt.label}</p>
+            <p class="text-sm font-bold text-[#2D3134] mt-1">${opt.spot}</p>
+            <p class="text-xs text-[#3E5C63] font-medium mt-1">🚆 ${opt.route}</p>
+            <p class="text-xs text-[#554F48] mt-1.5 leading-relaxed">${opt.detail}</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 sm:gap-4 items-start">
+          <div class="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#EAE3DA] flex items-center justify-center text-lg shrink-0">${data.commonBottom.icon}</div>
+          <div class="flex-1 bg-[#FAF8F5] rounded-xl p-3.5 border border-[#EAE3DA]">
+            <p class="text-[11px] font-bold text-[#B86B4B]">${data.commonBottom.time}</p>
+            <p class="text-sm font-bold text-[#2D3134] mt-0.5">${data.commonBottom.name}</p>
+            <p class="text-xs text-[#554F48] mt-1 leading-relaxed">${data.commonBottom.detail}</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 bg-[#FFF7E6] border border-[#F0D9A3] rounded-xl p-3.5 text-xs text-[#7D5A1C]">
+        <strong>💡 동선 포인트:</strong> ${data.tip}
+      </div>
+    `;
+  }
+}
+
+window.setDay3Option = function(opt) {
+  state.day3Option = opt;
+  renderItinerary(3);
+};
+
+function renderSights() {
+  const grid = document.getElementById('sights-grid');
+  grid.innerHTML = sightsData.map(s => `
+    <div class="warm-card rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-start justify-between gap-2">
+          <h4 class="font-bold text-[#2D3134] text-sm sm:text-base">${s.name}</h4>
+          <span class="shrink-0 px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#E6F0F2] text-[#3E5C63]">${s.fee === 0 ? '무료' : s.fee.toLocaleString() + '엔'}</span>
+        </div>
+        <p class="text-xs text-[#554F48] mt-2 leading-relaxed">${s.desc}</p>
+      </div>
+      <div class="mt-4 pt-3 border-t border-[#F0EAE2] text-[11px] text-[#6B655E] space-y-1">
+        <p><strong>시간:</strong> ${s.hours}</p>
+        <p><strong>휴무:</strong> <span class="${s.closed.includes('휴') ? 'text-[#A8402F] font-semibold' : ''}">${s.closed}</span></p>
+        <p><strong>접근:</strong> ${s.access}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function initSightsChart() {
+  const ctx = document.getElementById('sightsChart').getContext('2d');
+  if (sightsChartInst) sightsChartInst.destroy();
+  const isFee = state.sightsMetric === 'fee';
+  document.getElementById('sights-chart-desc').textContent = isFee
+    ? '성인 기준 입장료·체험비 비교 (고라쿠엔+오카야마성 통합권은 800엔으로 200엔 절약)'
+    : 'JR 오카야마역 출발 열차+도보 대략 소요 시간(분) 비교';
+
+  sightsChartInst = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: sightsData.map(s => wrapLabel(s.name, 10)),
+      datasets: [{
+        label: isFee ? '성인 입장료 (엔)' : '예상 소요시간 (분)',
+        data: sightsData.map(s => isFee ? s.fee : s.time),
+        backgroundColor: isFee ? '#3E5C63' : '#B86B4B',
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: c => isFee ? `${c.raw.toLocaleString()}엔` : `약 ${c.raw}분`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: '#F0EAE2' },
+          ticks: {
+            callback: v => isFee ? `${v.toLocaleString()}엔` : `${v}분`
+          }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { font: { size: 11 } }
+        }
+      }
+    }
+  });
+}
+
+function renderGourmet() {
+  const filtered = state.gourmetCat === 'all'
+    ? gourmetData
+    : gourmetData.filter(g => g.cat === state.gourmetCat);
+
+  const grid = document.getElementById('gourmet-grid');
+  grid.innerHTML = filtered.map(g => `
+    <div class="warm-card rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-semibold text-[#B86B4B]">${g.cat}</p>
+            <h4 class="font-bold text-[#2D3134] text-sm sm:text-base mt-0.5">${g.name}</h4>
+          </div>
+          <span class="shrink-0 text-[11px] font-semibold text-[#3E5C63]">${g.budgetMin.toLocaleString()}~${g.budgetMax.toLocaleString()}엔</span>
+        </div>
+        <div class="flex flex-wrap gap-1 mt-2">
+          ${g.badges.map(b => `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${b.includes('현금') ? 'bg-[#FCECE9] text-[#A8402F]' : 'bg-[#FAF8F5] text-[#554F48] border border-[#EAE3DA]'}">${b}</span>`).join('')}
+        </div>
+        <p class="text-xs text-[#554F48] mt-2.5 leading-relaxed">${g.desc}</p>
+      </div>
+      <div class="mt-3 pt-2.5 border-t border-[#F0EAE2] text-[11px] text-[#6B655E] space-y-0.5">
+        <p><strong>영업:</strong> ${g.hours}</p>
+        <p><strong>휴무:</strong> <span class="${g.closed.includes('1/18') || g.closed.includes('1/19') ? 'text-[#A8402F] font-semibold' : ''}">${g.closed}</span></p>
+      </div>
+    </div>
+  `).join('');
+
+  initBudgetChart(filtered);
+}
+
+function initBudgetChart(items) {
+  const ctx = document.getElementById('budgetChart').getContext('2d');
+  if (budgetChartInst) budgetChartInst.destroy();
+  budgetChartInst = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: items.map(i => i.name.length > 9 ? i.name.slice(0, 9) + '…' : i.name),
+      datasets: [{
+        label: '1인 예상 예산 범위 (엔)',
+        data: items.map(i => [i.budgetMin, i.budgetMax]),
+        backgroundColor: '#D49A52',
+        borderRadius: 5,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: c => `${c.raw[0].toLocaleString()} ~ ${c.raw[1].toLocaleString()}엔`
+          }
+        }
+      },
+      scales: {
+        x: {
+          min: 0,
+          max: 3200,
+          ticks: { stepSize: 1000, callback: v => `${v.toLocaleString()}엔` },
+          grid: { color: '#F0EAE2' }
+        },
+        y: {
+          grid: { display: false },
+          ticks: { font: { size: 11 } }
+        }
+      }
+    }
+  });
+}
+
+function updatePassCalc() {
+  const rides = Number(document.getElementById('rides-slider').value);
+  const useKorakuen = document.getElementById('korakuen-check').checked;
+  document.getElementById('rides-val').textContent = `${rides}회`;
+
+  const singleTotal = rides * 160;
+  const passEffective = 400 - (useKorakuen ? 100 : 0);
+  const diff = singleTotal - passEffective;
+  const el = document.getElementById('pass-result');
+
+  if (diff > 0) {
+    el.className = 'mt-5 rounded-xl p-4 border text-xs sm:text-sm bg-[#E6F2EE] border-[#BBD9CE] text-[#2F6355]';
+    el.innerHTML = `<strong>✅ 1일 승차권(400엔)이 ${diff.toLocaleString()}엔 더 유리!</strong><br><span class="text-xs">개별 결제 ${singleTotal.toLocaleString()}엔 vs 1일권 실질 비용 ${passEffective.toLocaleString()}엔${useKorakuen ? ' (고라쿠엔 100엔 할인 포함)' : ''}</span>`;
+  } else if (diff === 0) {
+    el.className = 'mt-5 rounded-xl p-4 border text-xs sm:text-sm bg-[#FFF7E6] border-[#F0D9A3] text-[#7D5A1C]';
+    el.innerHTML = `<strong>⚖️ 두 방식의 비용이 같습니다 (${singleTotal.toLocaleString()}엔)</strong><br><span class="text-xs">번거롭지 않게 교통카드(ICOCA)로 태그해 타거나 앱으로 1일권을 구매하세요.</span>`;
+  } else {
+    el.className = 'mt-5 rounded-xl p-4 border text-xs sm:text-sm bg-[#FAF8F5] border-[#EAE3DA] text-[#4A453F]';
+    el.innerHTML = `<strong>💳 개별 결제(ICOCA)가 ${Math.abs(diff).toLocaleString()}엔 더 유리!</strong><br><span class="text-xs">개별 결제 ${singleTotal.toLocaleString()}엔 vs 1일권 실질 비용 ${passEffective.toLocaleString()}엔</span>`;
+  }
+}
+
+function switchSection(sec) {
+  state.section = sec;
+  document.querySelectorAll('.app-section').forEach(el => {
+    el.classList.toggle('hidden', el.id !== `section-${sec}`);
+  });
+  document.querySelectorAll('#main-nav .nav-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.section === sec);
+  });
+  if (sec === 'overview') initHoursChart();
+  if (sec === 'sights') initSightsChart();
+  if (sec === 'gourmet') renderGourmet();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#main-nav .nav-pill').forEach(btn => {
+    btn.addEventListener('click', () => switchSection(btn.dataset.section));
+  });
+
+  document.querySelectorAll('#closure-day-btns button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#closure-day-btns button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderClosures(btn.dataset.cday);
+    });
+  });
+
+  document.querySelectorAll('#itinerary-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#itinerary-tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderItinerary(Number(btn.dataset.day));
+    });
+  });
+
+  document.getElementById('toggle-sights-fee').addEventListener('click', (e) => {
+    state.sightsMetric = 'fee';
+    e.target.classList.add('active');
+    document.getElementById('toggle-sights-time').classList.remove('active');
+    initSightsChart();
+  });
+
+  document.getElementById('toggle-sights-time').addEventListener('click', (e) => {
+    state.sightsMetric = 'time';
+    e.target.classList.add('active');
+    document.getElementById('toggle-sights-fee').classList.remove('active');
+    initSightsChart();
+  });
+
+  document.querySelectorAll('#gourmet-filters button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#gourmet-filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.gourmetCat = btn.dataset.gcat;
+      renderGourmet();
+    });
+  });
+
+  document.getElementById('rides-slider').addEventListener('input', updatePassCalc);
+  document.getElementById('korakuen-check').addEventListener('change', updatePassCalc);
+
+  renderClosures('sat');
+  renderEvents();
+  initHoursChart();
+  renderItinerary(1);
+  renderSights();
+  renderGourmet();
+  updatePassCalc();
+});
+</script>
+</body>
+</html>
