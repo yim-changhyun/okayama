@@ -47,6 +47,17 @@
     .routebar .route-primary { display:inline-flex; align-items:center; padding:9px 13px; border-radius:9px; background:#176b85; color:#fff; font-weight:800; text-decoration:none; margin:4px 8px 4px 0; }
     .routebar .route-primary:hover { background:#12566b; text-decoration:underline; }
     .small { color:var(--muted); font-size:.9rem; }
+
+    .best-plan { margin:26px 0 24px; padding:24px; border:2px solid #246b63; border-radius:18px; background:linear-gradient(145deg,#f0f8f5,#fff); box-shadow:0 8px 24px rgba(25,60,55,.08); }
+    .best-plan .best-kicker { color:#246b63; font-weight:900; letter-spacing:.08em; font-size:.82rem; }
+    .best-plan h2 { margin:5px 0 8px; font-size:clamp(1.65rem,4vw,2.25rem); line-height:1.25; color:#173f3a; }
+    .best-plan .best-intro { margin:0 0 18px; color:#536273; }
+    .best-days { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+    .best-day { background:#fff; border:1px solid #dce9e4; border-radius:13px; padding:15px; }
+    .best-day h3 { color:#205c54; margin:0 0 7px; }
+    .best-day p { margin:6px 0; font-size:.94rem; }
+    .best-plan .best-note { margin:15px 0 0; padding:12px 14px; background:#fff8e9; border-left:4px solid #d39b35; border-radius:8px; font-size:.92rem; }
+
     .route-order { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:6px 18px; margin:10px 0 2px; padding:10px 12px 10px 32px; background:rgba(255,255,255,.72); border-radius:9px; font-size:.92rem; }
     .route-order li { padding:2px 0; }
     footer { color:var(--muted); text-align:center; padding:24px 15px 38px; font-size:.85rem; }
@@ -115,6 +126,25 @@
 .day-fold > summary { background: #edf4fb; color: #244e72; }
 @media(max-width:560px){ .major-fold > summary { padding:14px 42px 14px 14px; font-size:1rem; } .major-fold-content { padding:12px; } }
 
+
+    .best-detail { margin:24px 0 30px; padding:22px; border:2px solid #246b63; border-radius:18px; background:#fff; }
+    .best-detail > h2 { margin:4px 0 8px; font-size:clamp(1.65rem,4vw,2.25rem); color:#173f3a; line-height:1.25; }
+    .best-detail .lead { color:#536273; margin:0 0 16px; }
+    .detail-day { margin:18px 0; padding:18px; border:1px solid var(--line); border-radius:14px; background:#fbfcfd; }
+    .detail-day h3 { color:#205c54; font-size:1.25rem; margin-bottom:8px; }
+    .detail-day h4 { margin:14px 0 5px; color:#244b61; }
+    .detail-day ol,.detail-day ul { padding-left:22px; }
+    .detail-day li { margin:5px 0; }
+    .detail-route { margin:10px 0; padding:12px 14px; border-radius:10px; background:#eaf4f1; }
+    .detail-route b { display:block; margin-bottom:5px; }
+    .detail-meals { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin:10px 0; }
+    .detail-meals > div { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; }
+    .detail-meals p { margin:4px 0; color:var(--muted); font-size:.92rem; }
+    .phrase { display:grid; grid-template-columns:1fr 1fr; gap:7px 12px; }
+    .phrase div { padding:8px 10px; border:1px solid var(--line); background:#fff; border-radius:8px; }
+    .phrase b { display:block; }
+    @media(max-width:560px){ .best-detail{padding:14px}.detail-day{padding:13px}.phrase{grid-template-columns:1fr} }
+
 </style>
 </head>
 <body>
@@ -134,6 +164,7 @@
 <div class="tile"><strong>귀국 편</strong><span>대한항공 · 1/19 11:55</span></div>
 </section>
 <nav aria-label="주요 항목 바로가기" class="top-nav">
+<a href="#best-plan-detailed">베스트 여행 상세 가이드</a>
 <a href="#itinerary">날짜별 일정</a>
 <a href="#day1-map">DAY 1 지도</a>
 <a href="#day2-map">DAY 2 지도</a>
@@ -149,6 +180,142 @@
 <a class="secondary" href="#entry-customs">입국·세관신고서</a>
 <a class="secondary" href="#transport-budget">교통 · 예산</a>
 </nav>
+
+<details class="major-fold" id="best-plan-fold"><summary>⭐ 가장 만족도 높은 오카야마 3박 4일 여행</summary><div class="major-fold-content">
+<section class="best-plan" id="best-plan" aria-label="추천 베스트 여행 일정">
+  <div class="best-kicker">MY BEST OKAYAMA PLAN · 추천 여행 구성</div>
+  <h2>가장 만족도 높은 오카야마 3박 4일 여행</h2>
+  <p class="best-intro">명소를 무리하게 많이 넣기보다 오카야마의 정원·성·전통 거리·시골 풍경·현지 음식을 균형 있게 즐기는 추천안입니다. 모든 날짜의 출발 기준은 Dormy Inn Okayama입니다.</p>
+  <div class="best-days">
+    <article class="best-day"><h3>DAY 1 · 1월 16일(토)</h3><p><b>오카야마 첫 만남</b></p><p>10:45 오카야마 도착 → 공항버스로 오카야마역 → 호텔에 짐 보관 → 카츠동 노무라에서 데미카츠동 → 고라쿠엔 → 오카야마성 → 오모테초·니시가와 산책 → 저녁 식사 → 호텔 온천.</p><p class="small">도착일은 이동 피로를 고려해 시내 핵심 명소 위주로 여유 있게 진행합니다.</p></article>
+    <article class="best-day"><h3>DAY 2 · 1월 17일(일)</h3><p><b>구라시키 감성 여행</b></p><p>호텔 → JR 구라시키역 → 오하라 미술관을 먼저 관람 → 미관지구에서 점심 → 운하와 전통 골목 산책 → 운하 유람선(당일 운항 확인) → 아치 신사·상점 구경 → 오카야마 복귀.</p><p class="small">겨울철 미술관 운영시간과 유람선 운항일·매표 마감은 출발 전 확인합니다.</p></article>
+    <article class="best-day"><h3>DAY 3 · 1월 18일(월)</h3><p><b>기비지의 일본 시골 풍경</b></p><p>호텔 → 오카야마역 → 소자역 → 자전거 대여 → 비추 고쿠분지·5층 목탑 → 기비지 자전거길 → 기비쓰 신사 긴 회랑 → 비젠이치노미야역에서 반납 → JR로 호텔 복귀.</p><p class="small">전동 자전거를 우선 추천합니다. 추위·비·강풍이면 자전거 대신 기비쓰 신사 중심의 짧은 일정으로 변경합니다.</p></article>
+    <article class="best-day"><h3>DAY 4 · 1월 19일(화)</h3><p><b>여유로운 귀국</b></p><p>호텔 조식 → 체크아웃 → 오카야마역 공항 리무진버스 승강장 → 오카야마 공항 → 11:55 출국.</p><p class="small">버스 시간표를 확인하고 항공편 출발에 충분한 여유를 두고 공항으로 이동합니다.</p></article>
+  </div>
+  <div class="best-note"><b>여행 완성도를 높이는 핵심 팁</b><br>① 매일 호텔 온천과 휴식 시간을 확보하기 ② 구라시키에서는 운하 주변 카페와 골목 산책 시간을 충분히 두기 ③ 기비지는 날씨와 체력에 맞춰 자전거 코스를 조절하기 ④ 데미카츠동·바라즈시·사와라·카키오코·과일 파르페 등 지역 음식을 경험하기 ⑤ 겨울철 운영시간·휴관일·교통편은 여행 직전에 재확인하기.</div>
+</section>
+</div></details>
+
+<details class="major-fold" id="best-plan-detailed-fold"><summary>🧭 가장 만족도 높은 오카야마 3박 4일 여행 — 이동·식사·관광 완전 상세 가이드</summary><div class="major-fold-content">
+<section class="best-detail" id="best-plan-detailed" aria-label="일본어를 몰라도 따라가는 오카야마 베스트 여행 상세 가이드">
+  <div class="best-kicker">STEP-BY-STEP TRAVEL GUIDE · 초행자·일본어 초보용</div>
+  <h2>가장 만족도 높은 오카야마 3박 4일 여행 — 이동·식사·관광 완전 상세 가이드</h2>
+  <p class="lead">일본어를 몰라도 그대로 따라갈 수 있도록 호텔을 출발·복귀 기준으로 삼아, 어디로 가서 무엇을 타고, 표를 어떻게 사고, 현장에서 무엇을 보면 되는지 정리했습니다. 시간은 열차·대기 상황에 따라 달라지는 계획용 예시이며, 실제 출발 전 운행 시간과 영업 여부를 다시 확인하세요.</p>
+  <div class="warning"><b>먼저 알아둘 점</b><br>이번 여행은 1월 중순의 겨울 여행입니다. 해가 짧고 바람이 차가울 수 있으므로 장갑·목도리·미끄럽지 않은 신발을 준비하세요. 일정은 성인 3명 기준이며, JR 열차는 전광판의 행선지와 출발 시각을 확인하고 승강장 번호는 현장 안내판을 따릅니다. 모든 길찾기 링크는 현재 위치가 아니라 Dormy Inn Okayama 또는 직전 방문 장소를 기준으로 열립니다.</div>
+
+  <article class="detail-day">
+    <h3>DAY 1 · 1월 16일(토) — 오카야마 도착, 데미카츠동, 일본 3대 정원과 오카야마성</h3>
+    <p><b>오늘의 목표:</b> 비행 후 무리하지 않고 오카야마 대표 풍경을 처음 만나는 날입니다. 정원과 성을 본 뒤 번화가에서 저녁을 먹고 호텔 온천으로 마무리합니다.</p>
+    <div class="detail-route"><b>오늘의 이동 순서</b>오카야마 공항 → 공항 리무진버스 → 오카야마역 서쪽 출구 → Dormy Inn Okayama(짐 보관) → 카츠동 노무라 → 고라쿠엔 → 오카야마성 → 오모테초·니시가와 → 호텔</div>
+    <h4>10:45 도착 후 호텔까지</h4>
+    <ol>
+      <li>입국심사와 수하물을 찾은 뒤 도착 로비로 나옵니다. 공항 안내판에서 <b>「岡山駅 / Okayama Station」</b> 또는 공항 리무진버스 표시를 찾으세요.</li>
+      <li>오카야마역행 버스 매표기에서 영어(English)를 선택하고 성인 3명 편도표를 구입하거나, 사용 가능한 교통 IC카드로 결제합니다. 현재 공항 안내 기준 편도 ¥1,000, 약 30분입니다. 버스 시간표는 항공편 도착 시간과 계절에 따라 달라집니다.</li>
+      <li>버스는 오카야마역 <b>서쪽 출구(West Exit)</b>에 도착합니다. 하차 후 역 건물 안을 통과해 동쪽 출구 방향으로 이동한 다음 호텔로 갑니다. 호텔까지는 도보 약 7~10분을 예상하고, 캐리어가 무거우면 무리하지 말고 택시를 이용하세요.</li>
+      <li>체크인 시간이 되지 않았으면 프런트에 예약자 이름과 예약 확인서를 보여주고 짐 보관을 요청합니다. 일본어가 필요하면 아래 문장을 화면으로 보여주세요.</li>
+    </ol>
+    <div class="phrase"><div><b>荷物を預けてもいいですか。</b>짐을 맡겨도 될까요?</div><div><b>チェックインは何時ですか。</b>체크인은 몇 시인가요?</div></div>
+    <h4>점심 — 오카야마 명물 데미카츠동</h4>
+    <p>호텔에서 <b>카츠동 노무라(かつ丼の野村)</b>로 이동합니다. 돈가스 위에 진한 데미글라스 소스를 얹은 오카야마 대표 음식입니다. 기본 데미카츠동부터 시도하고, 양이 부담되면 작은 사이즈나 메뉴 사진을 가리켜 주문하세요. 인기 시간에는 대기가 있을 수 있습니다. 대기가 길거나 재료 소진·휴무라면 오카야마역 주변 식당가에서 에비메시(새우 볶음밥) 또는 우동으로 대체합니다.</p>
+    <div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Dormy+Inn+Okayama%2C+Okayama%2C+Japan&amp;destination=Katsudon+Nomura%2C+Okayama%2C+Japan&amp;travelmode=walking">호텔 → 카츠동 노무라 도보 경로</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Katsudon+Nomura+Okayama">식당 위치·영업정보 확인</a></div>
+    <h4>오후 — 고라쿠엔과 오카야마성</h4>
+    <ol>
+      <li>점심 후 고라쿠엔(後楽園)으로 이동합니다. 체력이 괜찮으면 도보로 이동하고, 추우면 택시를 이용하세요. 겨울 운영 안내는 08:00~17:00, 입장은 16:45까지입니다.</li>
+      <li>입구 매표소에서 성인 3명 표를 구입합니다. 고라쿠엔 단독 성인 입장료는 공식 안내 기준 1인 ¥500입니다. 오카야마성도 방문할 예정이면 고라쿠엔+성 결합권이 판매되는지 매표소에서 확인하세요.</li>
+      <li>정원 안에서는 연못, 다리, 잔디밭, 정자와 배경의 성이 함께 보이는 풍경을 천천히 감상합니다. 정원은 넓으므로 60~90분 정도를 잡으세요.</li>
+      <li>정원에서 쓰키미바시(月見橋)를 건너 오카야마성으로 갑니다. 검은 외벽 때문에 '까마귀 성'이라고도 불립니다. 성 내부 전시를 관람하고 전망층에서 강과 정원을 내려다보세요. 성 입장 마감은 당일 공식 안내를 확인합니다.</li>
+    </ol>
+    <div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Katsudon+Nomura%2C+Okayama%2C+Japan&amp;destination=Okayama+Korakuen%2C+Okayama%2C+Japan&amp;travelmode=walking">노무라 → 고라쿠엔</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Korakuen&amp;destination=Okayama+Castle&amp;travelmode=walking">고라쿠엔 → 오카야마성</a><a href="https://okayama-korakuen.jp/section/english/info/index.html">고라쿠엔 공식 요금·운영 안내</a></div>
+    <h4>저녁 — 오모테초와 니시가와 산책</h4>
+    <p>성 관람 후 오모테초(表町) 상점가를 둘러보고, 시간이 남으면 니시가와 녹도공원에서 짧게 산책합니다. 저녁 메뉴는 바라즈시(해산물과 채소를 올린 오카야마식 초밥), 사와라(삼치) 요리, 라멘 중에서 고르세요. 식당이 붐비면 오카야마역 지하·역 빌딩 식당가가 주문과 귀가가 편합니다. 식사 후 호텔로 돌아와 대욕장과 온천에서 휴식합니다.</p>
+    <div class="detail-meals"><div><b>첫 번째 선택 · 바라즈시</b><p>여러 해산물과 계절 채소를 올린 지역식 초밥. 해산물을 다양하게 맛보고 싶을 때 추천.</p></div><div><b>두 번째 선택 · 사와라 요리</b><p>세토내해의 삼치 회·구이 등. 생선회가 익숙하지 않으면 구이 메뉴를 선택하세요.</p></div><div><b>간단한 선택 · 오카야마 라멘</b><p>추운 날 따뜻하게 먹기 좋습니다. 돈코츠·간장 등 국물 종류를 메뉴 사진으로 고르세요.</p></div></div>
+  </article>
+
+  <article class="detail-day">
+    <h3>DAY 2 · 1월 17일(일) — 구라시키 미관지구, 오하라 미술관, 운하 유람선</h3>
+    <p><b>오늘의 목표:</b> 이번 여행에서 가장 사진이 잘 나오는 날입니다. 미술관을 먼저 보고, 점심·운하·전통 골목을 천천히 즐깁니다.</p>
+    <div class="detail-route"><b>오늘의 이동 순서</b>Dormy Inn Okayama → 오카야마역 → JR 산요 본선 → 구라시키역 → 오하라 미술관 → 점심 → 구라시키 운하·유람선 → 아치 신사 → 구라시키역 → 오카야마역 → 호텔</div>
+    <h4>호텔에서 구라시키역까지 — JR 열차 타기</h4>
+    <ol>
+      <li>호텔에서 오카야마역으로 걸어갑니다. 역 안의 JR 재래선(JR Lines) 표지판을 따라 자동발매기 또는 개찰구로 이동합니다.</li>
+      <li>교통 IC카드가 있으면 잔액을 확인하고 개찰구에 터치합니다. 카드가 없으면 발매기에서 English를 선택하고 목적지 <b>Kurashiki(倉敷)</b>를 선택해 성인 3명 표를 구입합니다. 화면에 표시되는 운임을 확인한 뒤 현금 또는 지원되는 카드로 결제합니다.</li>
+      <li>개찰구를 통과해 전광판에서 <b>JR Sanyo Line / 山陽本線</b>의 구라시키·후쿠야마 방면 열차를 확인합니다. 승강장 번호는 당일 전광판을 따르세요. 신칸센이나 특급이 아니라 일반 열차(Local)를 타면 됩니다.</li>
+      <li>오카야마역에서 구라시키역까지 약 17~18분입니다. 구라시키역에서는 남쪽 출구(南口 / South Exit)로 나옵니다. 미관지구까지는 상점가 방향으로 약 15분 걸어갑니다.</li>
+    </ol>
+    <div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Dormy+Inn+Okayama&amp;destination=Okayama+Station&amp;travelmode=walking">호텔 → 오카야마역</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Kurashiki+Station&amp;travelmode=transit">오카야마역 → 구라시키역 JR 경로</a><a href="https://www.westjr.co.jp/global/en/howto/ticket/">JR 서일본 표 구입 안내</a></div>
+    <h4>오전 — 오하라 미술관을 먼저 관람</h4>
+    <p>미관지구 중심에 있는 오하라 미술관(大原美術館)으로 갑니다. 1~2월은 09:00~15:00, 최종 입장은 14:30이므로 오전에 들어가는 것이 안전합니다. 월요일 휴관이 기본이지만 이번 방문일은 일요일입니다. 입장권은 성인 1인 ¥2,000으로 안내되어 있습니다. 본관을 중심으로 관람하고 관심 있는 작품을 천천히 보세요. 미술관 내부 사진 촬영은 현장 표지와 직원 안내를 따릅니다.</p>
+    <div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Station&amp;destination=Ohara+Museum+of+Art&amp;travelmode=walking">구라시키역 → 오하라 미술관</a><a href="https://www.ohara.or.jp/visitor_info/">오하라 미술관 공식 운영·요금</a><a href="https://www.ohara.or.jp/calendar/">2027년 1월 개관 달력</a></div>
+    <h4>점심 — 미관지구에서 일본식 식사</h4>
+    <p>미술관 관람 후 미관지구 안에서 점심을 먹습니다. 추천은 ① 바라즈시·해산물 정식 ② 사와라 구이·회 정식 ③ 우동·소바입니다. 세 명이 함께 먹는다면 정식 2개와 면 요리 1개처럼 나눠 주문해 여러 메뉴를 맛보는 것도 좋습니다. 메뉴판 사진을 가리키고 손가락으로 인원수를 보여주면 일본어를 몰라도 주문하기 쉽습니다.</p>
+    <h4>오후 — 운하 유람선 표 사기와 전통거리 산책</h4>
+    <ol>
+      <li>구라시키강 주변의 흰 벽 창고와 버드나무 길을 산책합니다. 사진을 찍고 상점·카페를 구경하세요.</li>
+      <li>유람선을 타려면 <b>구라시키관 관광안내소(倉敷館観光案内所)</b>로 가서 당일 표를 삽니다. 1~2월은 토·일·공휴일 운항으로 안내되어 있어 방문일인 일요일은 운항 예정일입니다. 날씨·강풍·현장 사정으로 취소될 수 있습니다.</li>
+      <li>공식 안내 기준 첫 배 09:30, 이후 30분 간격, 마지막 출발 17:00이며 성인 요금은 1인 ¥1,000입니다. 표는 당일 오전 9시부터 관광안내소에서 출발 시각별 선착순 판매하므로 미술관 관람 후에는 원하는 시간대가 매진될 수 있습니다. 유람선이 꼭 중요하다면 역 도착 후 먼저 안내소에서 표를 확보한 다음 미술관에 가는 순서로 바꾸세요.</li>
+      <li>승선 시간이 맞지 않거나 결항이면 아치 신사(阿智神社)로 올라가 전망을 보고, 골목 상점과 카페에서 시간을 보내면 됩니다. 신사로 올라가는 계단이 있으므로 편한 신발을 신으세요.</li>
+    </ol>
+    <div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Ohara+Museum+of+Art&amp;destination=Kurashiki-kan+Tourist+Information+Office&amp;travelmode=walking">미술관 → 유람선 매표소</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki-kan+Tourist+Information+Office&amp;destination=Achi+Shrine&amp;travelmode=walking">매표소 → 아치 신사</a><a href="https://www.kurashiki-tabi.jp/see/see-3598/">구라시키 관광 유람선 공식 안내</a></div>
+    <h4>저녁과 복귀</h4>
+    <p>해가 지기 전후 운하 주변의 풍경을 감상한 뒤 구라시키역으로 돌아갑니다. 같은 방법으로 JR 산요 본선 오카야마행(Local)을 타고 오카야마역에서 내립니다. 저녁은 오카야마역 주변에서 과일 파르페 또는 가벼운 식사를 하고 호텔로 돌아옵니다.</p>
+  </article>
+
+  <article class="detail-day">
+    <h3>DAY 3 · 1월 18일(월) — 기비지 자전거 여행과 기비쓰 신사</h3>
+    <p><b>오늘의 목표:</b> 일본의 전원 풍경과 옛 사찰·신사를 만나는 날입니다. 자전거는 소자에서 비젠이치노미야 방향으로 타는 편도 코스를 추천하고, 마지막에 기비쓰 신사를 방문합니다.</p>
+    <div class="detail-route"><b>오늘의 이동 순서</b>호텔 → 오카야마역 → JR로 소자역 → 자전거 대여 → 비추 고쿠분지 오층탑·기비지 전원길 → 비젠이치노미야역 자전거 반납 → JR로 기비쓰역 → 기비쓰 신사 → JR로 오카야마역 → 호텔</div>
+    <h4>아침 — JR로 소자역 이동</h4>
+    <ol>
+      <li>오카야마역에서 JR 하쿠비선 또는 기비선(모모타로선) 소자행 열차를 확인합니다. 열차에 따라 소요시간과 경유가 다르므로 전광판에서 <b>Soja(総社)</b> 행선지를 확인하세요.</li>
+      <li>표는 목적지 소자(総社)로 구입하거나 IC카드를 사용합니다. 승차 전 발매기에서 성인 3명 목적지를 확인하고, 열차 출발 시각을 전광판에서 재확인합니다.</li>
+      <li>소자역 도착 후 역 주변 자전거 대여소의 당일 운영 여부를 확인합니다. 자전거를 빌릴 때 여권 또는 신분 확인, 보증금·대여료, 반납 시각, 다른 역 반납 가능 여부를 반드시 확인하세요. 편도 반납이 안 되면 왕복 코스로 바꾸거나 자전거 일정을 취소합니다.</li>
+    </ol>
+    <h4>오전~오후 — 기비지 자전거길</h4>
+    <p>기비지 코스는 소자역과 비젠이치노미야역 사이를 잇는 약 25km의 평탄한 전원 코스로 알려져 있습니다. 쉬지 않고 달리면 약 90분 수준이지만, 사진·사찰 관람·간식 시간을 포함하면 반나절을 잡으세요. 1월에는 전동 자전거가 체력 부담을 줄여줍니다.</p>
+    <ol>
+      <li>소자역에서 출발해 자전거길 표지판을 따라 이동합니다. 차량 도로와 교차하는 곳에서는 반드시 멈춰 좌우를 확인하고, 보행자에게 속도를 줄이세요.</li>
+      <li><b>비추 고쿠분지(備中国分寺) 오층탑</b>을 방문합니다. 논과 들판 사이로 보이는 탑이 이 코스의 대표 사진 장소입니다. 경내에서는 자전거를 끌고 이동하고 출입 가능 구역을 지켜주세요.</li>
+      <li>시간과 체력이 허락하면 고분·작은 신사 등 주변 유적을 추가로 둘러봅니다. 겨울철에는 해가 빨리 지므로 멀리 우회하지 말고 반납 시간을 우선하세요.</li>
+      <li>비젠이치노미야역 대여소에 도착하면 자전거를 반납하고 반납 완료를 확인합니다. 편도 대여와 반납 가능 여부·추가 요금은 출발 전 대여소에 확인해야 합니다.</li>
+    </ol>
+    <div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Soja+Station&amp;destination=Bizen-Ichinomiya+Station&amp;waypoints=Bitchu+Kokubunji+Five-story+Pagoda&amp;travelmode=bicycling">소자역 → 비추 고쿠분지 → 비젠이치노미야 자전거 경로</a><a href="https://www.japan.travel/en/spot/129/">JNTO 기비지 자전거 코스 소개</a><a href="https://www.okayama-kanko.jp/hareiro-cycling/en/route/route07.html">기비지 공식 사이클링 코스</a></div>
+    <h4>오후 — 기비쓰 신사 방문</h4>
+    <p>비젠이치노미야역에서 JR 기비선으로 기비쓰역까지 이동합니다. 역에서 내린 뒤 안내 표지를 따라 기비쓰 신사(吉備津神社)까지 걸어갑니다. 신사의 긴 회랑(回廊)은 꼭 걸어보세요. 사진 촬영은 가능 구역을 확인하고, 본전 내부·제례 공간에서는 조용히 관람합니다. 관람 후 기비쓰역으로 돌아와 오카야마행 열차를 타고 오카야마역에서 내립니다.</p>
+    <div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Bizen-Ichinomiya+Station&amp;destination=Kibitsu+Station&amp;travelmode=transit">비젠이치노미야역 → 기비쓰역</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kibitsu+Station&amp;destination=Kibitsu+Shrine&amp;travelmode=walking">기비쓰역 → 기비쓰 신사</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kibitsu+Station&amp;destination=Okayama+Station&amp;travelmode=transit">기비쓰역 → 오카야마역</a></div>
+    <h4>식사와 날씨 대안</h4>
+    <p>자전거 코스에는 식당이 많지 않을 수 있으므로 오카야마역에서 빵·주먹밥·음료를 미리 사두는 것이 좋습니다. 저녁은 오카야마 시내에서 에비메시, 라멘 또는 바라즈시를 추천합니다. 비·강풍·한파가 있거나 대여점이 휴무라면 자전거를 타지 말고 기비쓰 신사만 방문한 뒤 오카야마 시내에서 여유롭게 점심과 쇼핑을 즐기세요.</p>
+    <div class="warning"><b>중요한 주의:</b> 25km 자전거 코스는 '가볍게 걷는 관광'과 다릅니다. 3명 모두 자전거 운전에 익숙하고, 겨울 바람을 견딜 수 있을 때만 진행하세요. 편도 반납이 확인되지 않으면 현지에서 무리하게 출발하지 말고 대여점 안내에 따라 코스를 바꾸는 것이 안전합니다.</div>
+  </article>
+
+  <article class="detail-day">
+    <h3>DAY 4 · 1월 19일(화) — 공항 리무진버스로 귀국</h3>
+    <p><b>오늘의 목표:</b> 11:55 항공편이므로 아침 관광이나 쇼핑을 넣지 않습니다. 호텔에서 오카야마역 서쪽 출구로 이동해 공항버스를 탑니다.</p>
+    <div class="detail-route"><b>오늘의 이동 순서</b>Dormy Inn Okayama → 오카야마역 서쪽 출구 공항버스 승강장 → 오카야마 공항 → 항공사 체크인·출국</div>
+    <ol>
+      <li>호텔에서 조식 후 체크아웃합니다. 객실 키를 반납하고 추가 결제 여부를 확인합니다.</li>
+      <li>호텔에서 오카야마역으로 걸어가 서쪽 출구(West Exit)로 나옵니다. 공항 리무진버스 표지와 승강장 안내를 확인하세요. 승강장 번호는 현장 표지판과 공항 공식 시간표를 기준으로 합니다.</li>
+      <li>버스표는 매표기 또는 안내된 결제 방법으로 성인 3명 편도표를 구입합니다. 공항행인지 기사·직원에게 화면을 보여 확인하고 탑승합니다. 공식 안내 기준 편도 ¥1,000, 약 30분입니다.</li>
+      <li>11:55 국제선 출발이므로 공항에 늦어도 09:15~09:30 무렵 도착하도록 계획하고, 그보다 이른 버스가 있으면 우선 선택하세요. 실제 1월 시간표에서 도착 시각을 확인한 뒤 호텔 출발 시각을 확정합니다.</li>
+      <li>공항 도착 후 항공사 카운터에서 수하물을 부치고 탑승권을 받습니다. 보안검색·출국심사를 마친 뒤 탑승구와 탑승 시작 시간을 확인하세요.</li>
+    </ol>
+    <div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Dormy+Inn+Okayama&amp;destination=Okayama+Station+West+Exit&amp;travelmode=walking">호텔 → 오카야마역 서쪽 출구</a><a href="https://www.okayama-airport.org/en/access/bus?id=201108">오카야마 공항 공식 버스 시간표·요금</a></div>
+  </article>
+
+  <article class="detail-day">
+    <h3>일본어를 몰라도 식사·교통을 해결하는 방법</h3>
+    <h4>식당에서 주문하는 순서</h4>
+    <ol><li>입구의 식권 발매기가 있으면 English 버튼을 먼저 찾습니다. 메뉴 사진과 가격을 보고 선택한 뒤 인원수만큼 결제합니다.</li><li>발매기가 없으면 직원에게 손가락으로 메뉴 사진을 가리키고 3명을 표시합니다. 물은 무료 셀프 서비스인지 확인합니다.</li><li>계산은 식사 후 계산대에서 하거나, 식권을 미리 내는 방식인지 입구 안내를 확인합니다. 일본은 테이블에서 계산하지 않는 가게도 많습니다.</li></ol>
+    <div class="phrase"><div><b>これを三つお願いします。</b>이것 3개 주세요.</div><div><b>英語のメニューはありますか。</b>영어 메뉴가 있나요?</div><div><b>おすすめは何ですか。</b>추천 메뉴가 무엇인가요?</div><div><b>お会計をお願いします。</b>계산 부탁합니다.</div><div><b>持ち帰りできますか。</b>포장할 수 있나요?</div><div><b>ありがとうございます。</b>감사합니다.</div></div>
+    <h4>길을 물어볼 때</h4>
+    <div class="phrase"><div><b>岡山駅はどちらですか。</b>오카야마역은 어느 쪽인가요?</div><div><b>この電車は倉敷に行きますか。</b>이 열차는 구라시키에 가나요?</div><div><b>このバスは空港に行きますか。</b>이 버스는 공항에 가나요?</div><div><b>ここで降りますか。</b>여기서 내리나요?</div></div>
+    <h4>이번 여행에서 꼭 먹을 음식</h4>
+    <div class="detail-meals"><div><b>데미카츠동</b><p>돈가스+데미글라스 소스. DAY 1 점심 대표 메뉴.</p></div><div><b>바라즈시</b><p>해산물·채소를 다채롭게 올린 오카야마식 초밥. DAY 1 또는 DAY 2.</p></div><div><b>사와라(삼치)</b><p>회·구이·초밥 등. 날생선이 부담되면 구이로 주문.</p></div><div><b>에비메시</b><p>짭짤하고 고소한 갈색 새우 볶음밥. 라멘과 함께 지역 별미로 추천.</p></div><div><b>과일 파르페</b><p>오카야마의 과일 디저트. 1월은 제철 과일 구성이 다를 수 있으니 메뉴판 확인.</p></div><div><b>카키오코</b><p>굴을 넣은 오코노미야키. 오카야마현 히나세 지역의 겨울 별미로, 시내에서 먹을 수 있는 곳은 사전 확인.</p></div></div>
+    <div class="links"><a href="https://www.okayama-japan.jp/en/19144">오카야마 데미카츠동 소개</a><a href="https://www.okayama-japan.jp/en/19145">오카야마 바라즈시 소개</a><a href="https://okayama-kanko.net/sightseeing/gourmet/">오카야마 공식 지역 음식 안내</a><a href="https://www.city.okayama.jp/shisei/cmsfiles/contents/0000067/67623/20250122_guidemap.pdf">오카야마 음식 가이드 지도(PDF)</a></div>
+  </article>
+  <div class="warning"><b>출발 전 마지막 확인 체크</b><br>① 공항버스 1월 시간표 ② JR 열차 운행과 승강장 ③ 오하라 미술관 1월 17일 개관 여부 ④ 구라시키 유람선 운항·표 잔여 여부 ⑤ 기비지 자전거 대여·편도 반납 가능 여부 ⑥ 각 식당의 일요일·월요일 영업 여부. 특히 DAY 3은 월요일이므로 자전거 대여점과 식당의 정기휴무를 반드시 확인하세요.</div>
+</section>
+</div></details>
+
 <section aria-label="날짜별 Google 지도" id="daily-maps">
   <div class="daily-map-panel" id="day1-map">
     <h2>🗺️ DAY 1 · 1월 16일 오카야마 시내 이동 지도</h2>
