@@ -145,6 +145,32 @@
     .phrase b { display:block; }
     @media(max-width:560px){ .best-detail{padding:14px}.detail-day{padding:13px}.phrase{grid-template-columns:1fr} }
 
+
+    .railmap-wrap{margin:12px 0 18px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd;overflow:hidden}
+    .railmap-title{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-weight:850;color:#244b61}
+    .rail-line{margin:12px 0;padding:13px;border-radius:10px;background:#fff;border:1px solid #dce6ed}
+    .rail-line h4{margin:0 0 5px;color:#244b61}
+    .rail-line p{margin:5px 0;font-size:.92rem}
+    .rail-stations{display:flex;align-items:center;gap:5px;overflow-x:auto;padding:10px 2px 7px;white-space:nowrap}
+    .rail-station{flex:0 0 auto;min-width:76px;padding:8px 9px;border:2px solid #cbd5df;border-radius:9px;background:#fff;text-align:center;font-size:.82rem;font-weight:750}
+    .rail-station b{display:block;font-size:.75rem;color:#657486}
+    .rail-station.key{border-color:#176b85;background:#eaf4f8;color:#164d62}
+    .rail-arrow{flex:0 0 auto;color:#748396;font-weight:900}
+    .rail-note{font-size:.88rem;color:#5d6978;margin:8px 0 0}
+    .rail-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0}
+    .rail-links a{font-weight:750}
+    @media(max-width:560px){.railmap-wrap{padding:11px}.rail-line{padding:10px}.rail-station{min-width:70px}}
+
+
+/* Daily itinerary photo gallery */
+.day-photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0 18px}
+.day-photo-card{margin:0;overflow:hidden;border:1px solid var(--line,#dce4e8);border-radius:12px;background:#fff;min-width:0}
+.day-photo-card img{display:block;width:100%;height:168px;object-fit:cover;background:#edf1f4}
+.day-photo-card figcaption{padding:9px 11px;font-size:.9rem;font-weight:750;color:#29465b}
+.day-photo-card figcaption small{display:block;margin-top:4px;font-size:.76rem;font-weight:500;color:var(--muted,#687789)}
+.day-photo-card figcaption a{font-weight:600}
+@media(max-width:560px){.day-photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.day-photo-card img{height:118px}.day-photo-card figcaption{padding:8px;font-size:.82rem}}
+
 </style>
 </head>
 <body>
@@ -176,10 +202,69 @@
 <a href="#day4">DAY 4</a>
 <a href="#korean-food">한국 음식 · 식사 대안</a>
 <a href="#hotel-guide">호텔 이용 가이드</a>
+<a href="#japanese-phrasebook">일본어 회화 한 chapter</a>
+<a href="#packing-checklist">일본 여행 준비물 체크리스트</a>
+<a href="#railway-map">이용 전철 노선도</a>
 <a class="secondary" href="#all-recommendations">추천 명소</a>
 <a class="secondary" href="#entry-customs">입국·세관신고서</a>
 <a class="secondary" href="#transport-budget">교통 · 예산</a>
 </nav>
+
+
+<details class="major-fold" id="railway-map"><summary>🚆 이용 전철 노선도 · 오카야마–구라시키–기비지</summary><div class="major-fold-content">
+  <p>이번 일정에서 실제로 이용하는 JR 노선은 <b>산요 본선</b>과 <b>모모타로선(기비선)</b>입니다. 아래는 여행 구간만 뽑아 보기 쉽게 정리한 간이 노선도입니다. 역 이름은 일본어 표기도 함께 적었습니다.</p>
+  <div class="railmap-wrap">
+    <h3 class="railmap-title">① DAY 2 · JR 산요 본선 (山陽本線 / San-yō Line)</h3>
+    <div class="rail-line">
+      <h4>오카야마역 ↔ 구라시키역</h4>
+      <p>오카야마에서 구라시키로 갈 때 이용하는 노선입니다. 일반 열차(Local)를 타고 구라시키역에서 내립니다.</p>
+      <div class="rail-stations" aria-label="산요 본선 주요 역 순서">
+        <div class="rail-station key"><b>JR-S01</b>오카야마<br>岡山</div><span class="rail-arrow">→</span>
+        <div class="rail-station"><b>JR-S02</b>기타나가세<br>北長瀬</div><span class="rail-arrow">→</span>
+        <div class="rail-station"><b>JR-S03</b>니와세<br>庭瀬</div><span class="rail-arrow">→</span>
+        <div class="rail-station"><b>JR-S04</b>나카쇼<br>中庄</div><span class="rail-arrow">→</span>
+        <div class="rail-station key"><b>JR-S05</b>구라시키<br>倉敷</div>
+      </div>
+      <p class="rail-note">여행 구간: 오카야마역 → 구라시키역 약 17~20분. 돌아올 때는 오카야마 방면(Local)을 확인하세요.</p>
+    </div>
+  </div>
+  <div class="railmap-wrap">
+    <h3 class="railmap-title">② DAY 3 · JR 모모타로선(기비선) (桃太郎線 / 吉備線)</h3>
+    <div class="rail-line">
+      <h4>오카야마역 ↔ 소자역 · 기비쓰역 · 비젠이치노미야역</h4>
+      <p>기비지 자전거 여행과 기비쓰 신사 방문에 이용합니다. 분홍색 계열 노선 표시와 <b>U 표시</b>를 확인하세요.</p>
+      <div class="rail-stations" aria-label="모모타로선 주요 역 순서">
+        <div class="rail-station key"><b>U01</b>오카야마<br>岡山</div><span class="rail-arrow">→</span>
+        <div class="rail-station"><b>U02</b>비젠미카도<br>備前三門</div><span class="rail-arrow">→</span>
+        <div class="rail-station"><b>U03</b>다이안지<br>大安寺</div><span class="rail-arrow">→</span>
+        <div class="rail-station key"><b>U04</b>비젠이치노미야<br>備前一宮</div><span class="rail-arrow">→</span>
+        <div class="rail-station key"><b>U05</b>기비쓰<br>吉備津</div><span class="rail-arrow">→</span>
+        <div class="rail-station"><b>U06</b>비추타카마쓰<br>備中高松</div><span class="rail-arrow">→</span>
+        <div class="rail-station"><b>U07</b>아시모리<br>足守</div><span class="rail-arrow">→</span>
+        <div class="rail-station"><b>U08</b>핫토리<br>服部</div><span class="rail-arrow">→</span>
+        <div class="rail-station"><b>U09</b>히가시소자<br>東総社</div><span class="rail-arrow">→</span>
+        <div class="rail-station key"><b>U10</b>소자<br>総社</div>
+      </div>
+      <p class="rail-note"><b>DAY 3 이용 순서:</b> 오카야마 → 소자(자전거 출발) → 비젠이치노미야(자전거 반납 후 열차) → 기비쓰(신사 방문) → 오카야마. 역 순서상 비젠이치노미야와 기비쓰는 이웃 역입니다.</p>
+    </div>
+  </div>
+  <div class="transport-guide">
+    <h4>역에서 열차를 찾는 방법</h4>
+    <ul>
+      <li><b>구라시키:</b> 전광판에서 山陽本線(산요 본선), 倉敷(구라시키) 정차 여부를 확인합니다.</li>
+      <li><b>소자·기비쓰·비젠이치노미야:</b> 桃太郎線(모모타로선) 또는 吉備線(기비선), 総社(소자)·吉備津(기비쓰)·備前一宮(비젠이치노미야) 행선지를 확인합니다.</li>
+      <li>같은 방향으로 가는 열차라도 행선지와 정차역이 다를 수 있습니다. 승강장 번호와 출발 시각은 당일 전광판을 기준으로 하세요.</li>
+      <li>소자행 열차 중 하쿠비선(伯備線) 열차도 있을 수 있으므로, 이 일정에서는 안내판의 모모타로선/기비선 표시를 우선 확인하는 것이 가장 쉽습니다.</li>
+    </ul>
+    <div class="rail-links">
+      <a href="https://www.jr-odekake.net/station/pdf/oka.pdf" target="_blank" rel="noopener">JR 서일본 공식 오카야마 지역 노선도(PDF)</a>
+      <a href="https://www.westjr.co.jp/global/en/howto/ticket/" target="_blank" rel="noopener">JR 서일본 승차권 구입 안내</a>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Kurashiki+Station&amp;travelmode=transit" target="_blank" rel="noopener">오카야마 → 구라시키 경로</a>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Soja+Station&amp;travelmode=transit" target="_blank" rel="noopener">오카야마 → 소자 경로</a>
+    </div>
+    <p class="tip">참고: 노선도는 2026년 3월 14일 적용 JR 서일본 오카야마 지역 노선 안내를 기준으로 구성했습니다. 실제 운행·승강장·시간표는 2027년 1월 여행 직전에 다시 확인하세요.</p>
+  </div>
+</div></details>
 
 <details class="major-fold" id="best-plan-fold"><summary>⭐ 가장 만족도 높은 오카야마 3박 4일 여행</summary><div class="major-fold-content">
 <section class="best-plan" id="best-plan" aria-label="추천 베스트 여행 일정">
@@ -363,6 +448,11 @@
 <details class="major-fold" id="itinerary"><summary>🗓️ 날짜별 일정</summary><div class="major-fold-content">
 <details class="major-fold day-fold" id="day1"><summary>🗓️ DAY 1 · 1월 16일 토요일 · 오카야마 도착 · 고라쿠엔 · 오카야마성 · 시내 명소</summary><div class="major-fold-content"><section class="day">
 <div class="dayhead"><div><div class="date">DAY 1 · 1월 16일 토요일</div><h3>오카야마 도착 · 고라쿠엔 · 오카야마성 · 시내 명소</h3></div><span class="tag">시내 산책 + 선택 확장</span></div>
+<div class="day-photo-gallery" aria-label="DAY 1 실제 실제 관광지와 음식 사진">
+<figure class="day-photo-card"><img src="https://place.matcha-jp.com/resize/1280x2000/2022/11/24-14-49-56-f9596f2970b707e18fe61f24a44b1c90.webp" alt="겨울 풍경의 오카야마 고라쿠엔과 연못 너머 오카야마성" loading="eager" decoding="async"><figcaption>오카야마 고라쿠엔 <small>실제 사진 · MATCHA · <a href="https://matcha-jp.com/jp/place-master/10672" target="_blank" rel="noopener">출처 보기</a></small></figcaption></figure>
+<figure class="day-photo-card"><img src="https://www.japan-guide.com/blog/raina/g/740/210505_fiveday_70.jpg" alt="검은 외벽과 금색 장식의 오카야마성" loading="eager" decoding="async"><figcaption>오카야마성 <small>실제 사진 · Japan-Guide · <a href="https://www.japan-guide.com/blog/raina/210505_fiveday.html" target="_blank" rel="noopener">출처 보기</a></small></figcaption></figure>
+<figure class="day-photo-card"><img src="https://www.maff.go.jp/e/policies/market/k_ryouri/assets/uploads/2023/12/okayama_20_1.jpeg" alt="데미글라스 소스를 얹은 오카야마 데미카츠동" loading="eager" decoding="async"><figcaption>데미카츠동 <small>실제 사진 · 일본 농림수산성 · <a href="https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/5609/index.html" target="_blank" rel="noopener">출처 보기</a></small></figcaption></figure>
+</div>
 <div class="routebar"><b>🚶 DAY 1 전체 동선 · 도보 순환</b><div class="links"><a class="route-primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=8-1+Nishikimachi%2C+Kita+Ward%2C+Okayama%2C+700-0902%2C+Japan&amp;destination=8-1+Nishikimachi%2C+Kita+Ward%2C+Okayama%2C+700-0902%2C+Japan&amp;waypoints=Katsudon+Nomura%2C+Okayama%2C+Japan%7COkayama+Korakuen%2C+Okayama%2C+Japan%7COkayama+Castle%2C+Okayama%2C+Japan%7CHayashibara+Museum+of+Art%2C+Okayama%2C+Japan%7COkayama+Gokoku+Shrine%2C+Okayama%2C+Japan%7COmotecho+Shopping+Street%2C+Okayama%2C+Japan%7CNishigawa+Canal+Park%2C+Okayama%2C+Japan&amp;travelmode=walking">📍 DAY 1 시내 핵심 순환 지도 열기</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Dormy+Inn+Okayama&amp;waypoints=AEON+Mall+Okayama%7COkayama+Ichibangai&amp;travelmode=walking">역 주변 쇼핑 후 호텔 복귀</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Omotecho+Shopping+Street&amp;destination=Dormy+Inn+Okayama&amp;travelmode=walking">오모테초 → 호텔</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Castle&amp;destination=AEON+MALL+Okayama&amp;travelmode=walking">오카야마성 → 이온몰</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Castle&amp;destination=Dormy+Inn+Okayama&amp;travelmode=walking">오카야마성 → 호텔</a></div><div class="small">지도 경유지는 아래 번호 순서대로 입력되어 있습니다. Google 지도에서 경로와 정류장 목록을 함께 확인하세요.</div><ol class="route-order"><li><b>출발</b> · Dormy Inn Okayama</li><li>카츠동 노무라</li><li>오카야마 고라쿠엔</li><li>오카야마성</li><li>하야시바라 미술관</li><li>오카야마 고코쿠 신사</li><li>오모테초 상점가</li><li>니시가와 녹도공원</li><li><b>도착</b> · Dormy Inn Okayama</li></ol></div>
 <div class="transport-guide">
 <h4>🚍 공항에서 호텔·시내로 이동하는 방법</h4>
@@ -439,6 +529,11 @@
 </div></details>
 <details class="major-fold day-fold" id="day2"><summary>🗓️ DAY 2 · 1월 17일 일요일 · 구라시키 미관지구 · 고지마 진즈 스트리트 · 와슈산</summary><div class="major-fold-content"><section class="day">
 <div class="dayhead"><div><div class="date">DAY 2 · 1월 17일 일요일</div><h3>구라시키 미관지구 · 고지마 진즈 스트리트 · 와슈산</h3></div><span class="tag">전통 거리 · 예술 · 쇼핑 · 전망</span></div>
+<div class="day-photo-gallery" aria-label="DAY 2 실제 실제 관광지와 음식 사진">
+<figure class="day-photo-card"><img src="https://p.potaufeu.asahi.com/6375-p/picture/25900389/f03e554b34383fe5f91c7c451f5f3412.jpg" alt="구라시키 미관지구 운하를 오가는 전통 나룻배" loading="eager" decoding="async"><figcaption>구라시키 미관지구 운하 <small>실제 사진 · 아사히신문 · <a href="https://globe.asahi.com/article/14291783" target="_blank" rel="noopener">출처 보기</a></small></figcaption></figure>
+<figure class="day-photo-card"><img src="https://imagedelivery.net/eWIoXELxFsjrCqoBwekbcw/XN82JqomUgPfsPW9ZXaP25/public" alt="흰 벽의 전통 창고와 버드나무가 늘어선 구라시키 운하 주변 거리" loading="eager" decoding="async"><figcaption>미관지구 전통 거리 <small>실제 사진 · 구라시키 거리 · <a href="https://www.toyoko-inn.com/search/detail/00035/" target="_blank" rel="noopener">출처 보기</a></small></figcaption></figure>
+<figure class="day-photo-card"><img src="https://eats.jp/images/cuisine/photo/big_n20220307y7f3wc114323626014.jpg" alt="해산물과 채소를 풍성하게 올린 오카야마 바라즈시" loading="eager" decoding="async"><figcaption>오카야마 바라즈시 <small>실제 사진 · 오카야마 바라즈시 · <a href="https://eats.jp/detail/100306" target="_blank" rel="noopener">출처 보기</a></small></figcaption></figure>
+</div>
 <div class="routebar"><b>🚆 DAY 2 전체 동선 · 구간별 지도</b><div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Kurashiki+Station&amp;travelmode=transit">① JR 오카야마역 → 구라시키역</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Station&amp;destination=Kurashiki+Station&amp;waypoints=Kurashiki+Bikan+Historical+Quarter%7CAchi+Shrine%7COhara+Museum+of+Art%7CShinkeien+Garden%7CKurashiki+Museum+of+Folk+Craft%7CKurashiki+Ivy+Square%7CKurashiki+Denim+Street&amp;travelmode=walking">② 미관지구 도보 순환</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Station&amp;destination=Mitsui+Outlet+Park+Kurashiki&amp;waypoints=Ario+Kurashiki&amp;travelmode=walking">③ 아울렛·아리오 쇼핑</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kojima+Station&amp;destination=Washuzan+Second+Observation+Deck&amp;waypoints=Kojima+Jeans+Street%7CShimotsui+Old+Town&amp;travelmode=transit">④ 고지마·시모쓰이·와슈산 선택 코스</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kurashiki+Station&amp;destination=Okayama+Station&amp;travelmode=transit">⑤ 구라시키역 → 오카야마역 복귀</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Dormy+Inn+Okayama&amp;travelmode=walking">⑥ 오카야마역 → 호텔</a></div><div class="small">개별 장소의 ‘가는 방법’은 바로 앞 일정 장소를 출발지로 설정했습니다.</div></div>
 <div class="transport-guide">
 <h4>🚆 DAY 2 교통 안내: 오카야마 → 구라시키 → (선택) 고지마·와슈산</h4>
@@ -479,6 +574,10 @@
 </div></details>
 <details class="major-fold day-fold" id="day3"><summary>🗓️ DAY 3 · 1월 18일 월요일 · 기비지 자전거길 · 신사 · 오카야마 시내 · 비젠 선택 코스</summary><div class="major-fold-content"><section class="day">
 <div class="dayhead"><div><div class="date">DAY 3 · 1월 18일 월요일</div><h3>기비지 자전거길 · 신사 · 오카야마 시내 · 비젠 선택 코스</h3></div><span class="tag">전원 풍경 · 문화 · 쇼핑</span></div>
+<div class="day-photo-gallery" aria-label="DAY 3 관광지 사진">
+<figure class="day-photo-card"><img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/27/8c/7b/de/there-is-a-flat-16-kilometer.jpg?h=-1&s=1&w=1200" alt="기비지 자전거길을 달리는 자전거와 비추 고쿠분지 오층탑" loading="eager" decoding="async"><figcaption>기비지 자전거길 · 오층탑 <small>실제 사진 · 기비지 자전거길 · <a href="https://www.tripadvisor.com/Attraction_Review-g1023453-d11888052-Reviews-Rent_a_Cycle_Araki-Soja_Okayama_Prefecture_Chugoku.html" target="_blank" rel="noopener">출처 보기</a></small></figcaption></figure>
+<figure class="day-photo-card"><img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/26/f2/60/1d/caption.jpg?h=-1&s=1&w=1200" alt="기비쓰 신사의 긴 목조 회랑" loading="eager" decoding="async"><figcaption>기비쓰 신사 회랑 <small>실제 사진 · 기비쓰 신사 · <a href="https://www.tripadvisor.de/Attraction_Review-g298134-d23537262-Reviews-Kibitsu_Shrine_Kairo-Okayama_Okayama_Prefecture_Chugoku.html" target="_blank" rel="noopener">출처 보기</a></small></figcaption></figure>
+</div>
 <div class="routebar"><b>🚲 DAY 3 전체 동선 · 기비지와 시내 구간 분리</b><div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Kibitsu+Station&amp;travelmode=transit">① JR 오카야마역 → 기비쓰역</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kibitsu+Station&amp;destination=Kibitsu+Shrine&amp;travelmode=walking">② 기비쓰역 → 기비쓰 신사</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kibitsuhiko+Shrine&amp;destination=Bitchu+Kokubunji+Temple&amp;travelmode=bicycling">③ 기비쓰히코 신사 → 기비지·고쿠분지 자전거</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Soja+Station&amp;destination=Okayama+Station&amp;travelmode=transit">④ 소자역 → 오카야마역 복귀</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Dormy+Inn+Okayama&amp;waypoints=Omotecho+Shopping+Street%7CTenmaya+Okayama%7CAEON+Mall+Okayama%7CNishigawa+Canal+Park&amp;travelmode=walking">⑤ 오카야마 시내 쇼핑·산책 → 호텔</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Saijo+Inari&amp;travelmode=transit">대안 A · 사이조이나리</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Soja+Station&amp;destination=Kinojo+Castle&amp;travelmode=transit">대안 B · 기노조</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Okayama+Station&amp;destination=Imbe+Station&amp;travelmode=transit">대안 C · 비젠 이마베</a></div><div class="small">개별 장소의 ‘가는 방법’은 바로 앞 일정 장소를 출발지로 설정했습니다.</div></div>
 <div class="transport-guide">
 <h4>🚆🚲 DAY 3 교통 안내: 기비쓰 신사·기비쓰히코 신사·기비지 자전거길</h4>
@@ -518,6 +617,9 @@
 </div></details>
 <details class="major-fold day-fold" id="day4"><summary>🗓️ DAY 4 · 1월 19일 화요일 · 귀국</summary><div class="major-fold-content"><section class="day">
 <div class="dayhead"><div><div class="date">DAY 4 · 1월 19일 화요일</div><h3>귀국</h3></div><span class="tag">공항 이동</span></div>
+<div class="day-photo-gallery" aria-label="DAY 4 공항 이동 사진">
+<figure class="day-photo-card"><img src="https://upload.wikimedia.org/wikipedia/commons/1/16/OkadenBus_05-15.jpg" alt="오카야마 공항 리무진버스" loading="eager" decoding="async"><figcaption>오카야마 공항 리무진버스 <small>실제 사진 · Wikimedia Commons (Rsa) · <a href="https://commons.wikimedia.org/wiki/File:OkadenBus_05-15.jpg" target="_blank" rel="noopener">출처 보기</a></small></figcaption></figure>
+</div>
 <div class="transport-guide">
 <h4>🚌 호텔에서 오카야마 공항까지: 리무진버스 이용법</h4>
 <ol>
@@ -620,9 +722,264 @@
 <div class="item"><div class="time">영어 안내 요청</div><div><b>英語で説明していただけますか。</b><p>에이고데 세츠메이시테 이타다케마스카? · 영어로 설명해 주실 수 있나요?</p></div></div>
 </section>
 
+<details class="major-fold" id="japanese-phrasebook">
+<summary>🗣️ 자유여행 필수 일본어 회화 · 호텔에서 쓰는 말까지 한 chapter</summary>
+<div class="major-fold-content">
+<p class="lead"><b>일본어를 전혀 몰라도 이 장 하나만 열어 보여주면 됩니다.</b> 일본어 문장을 직원에게 그대로 보여주거나, 아래 한국어 발음을 참고해 말하세요. 한국어 발음은 실제 일본어 소리에 가까운 참고 표기이며 완전히 같지는 않습니다. 긴 문장은 직접 말하려고 애쓰기보다 휴대폰 화면을 보여주는 편이 정확합니다.</p>
+<div class="tip"><b>가장 먼저 기억할 5문장</b><br>① すみません。 (스미마센) — 실례합니다 / 저기요<br>② ありがとうございます。 (아리가토- 고자이마스) — 감사합니다<br>③ これをお願いします。 (코레오 오네가이시마스) — 이걸 부탁합니다<br>④ 英語は話せますか。 (에이고와 하나세마스카) — 영어 할 수 있나요?<br>⑤ ゆっくり話してください。 (윳쿠리 하나시테 쿠다사이) — 천천히 말해 주세요</div>
+<h3>1. 기본 인사와 의사 표현</h3>
+<div class="table-wrap"><table><thead><tr><th>일본어 · 직원에게 보여주기</th><th>한국어 발음</th><th>뜻 / 사용 상황</th></tr></thead><tbody>
+<tr><td><b>すみません。</b></td><td>스미마센</td><td>실례합니다 / 저기요. 말을 걸 때 가장 유용합니다.</td></tr>
+<tr><td><b>ありがとうございます。</b></td><td>아리가토- 고자이마스</td><td>감사합니다.</td></tr>
+<tr><td><b>お願いします。</b></td><td>오네가이시마스</td><td>부탁합니다.</td></tr>
+<tr><td><b>はい。</b> / <b>いいえ。</b></td><td>하이 / 이이에</td><td>네 / 아니요.</td></tr>
+<tr><td><b>わかりません。</b></td><td>와카리마센</td><td>모르겠습니다 / 이해하지 못했습니다.</td></tr>
+<tr><td><b>日本語が話せません。</b></td><td>니혼고가 하나세마센</td><td>일본어를 할 수 없습니다.</td></tr>
+<tr><td><b>英語は話せますか。</b></td><td>에이고와 하나세마스카</td><td>영어를 할 수 있나요?</td></tr>
+<tr><td><b>ゆっくり話してください。</b></td><td>윳쿠리 하나시테 쿠다사이</td><td>천천히 말해 주세요.</td></tr>
+<tr><td><b>これを見せてもいいですか。</b></td><td>코레오 미세테모 이이데스카</td><td>이것을 보여드려도 될까요? 번역 화면 등을 보여줄 때.</td></tr>
+</tbody></table></div>
+<h3>2. 길 찾기 · 역 · 전철 · 버스</h3>
+<div class="table-wrap"><table><thead><tr><th>일본어</th><th>한국어 발음</th><th>뜻 / 사용 상황</th></tr></thead><tbody>
+<tr><td><b>岡山駅はどこですか。</b></td><td>오카야마에키와 도코데스카</td><td>오카야마역은 어디인가요?</td></tr>
+<tr><td><b>この場所へ行きたいです。</b></td><td>코노 바쇼에 이키타이데스</td><td>이 장소로 가고 싶습니다. 지도 화면과 함께 보여주세요.</td></tr>
+<tr><td><b>ここへ行くにはどうすればいいですか。</b></td><td>코코에 이쿠니와 도-스레바 이이데스카</td><td>여기로 가려면 어떻게 해야 하나요?</td></tr>
+<tr><td><b>何番線ですか。</b></td><td>난반센데스카</td><td>몇 번 승강장인가요?</td></tr>
+<tr><td><b>この電車は倉敷に行きますか。</b></td><td>코노 덴샤와 쿠라시키니 이키마스카</td><td>이 전철은 구라시키에 가나요?</td></tr>
+<tr><td><b>倉敷までの切符を三枚ください。</b></td><td>쿠라시키마데노 킷푸오 산마이 쿠다사이</td><td>구라시키까지 표 3장 주세요.</td></tr>
+<tr><td><b>片道ですか、往復ですか。</b></td><td>카타미치데스카, 오-후쿠데스카</td><td>편도인가요, 왕복인가요? 질문을 들었을 때 이해하기.</td></tr>
+<tr><td><b>片道を三枚お願いします。</b></td><td>카타미치오 산마이 오네가이시마스</td><td>편도 3장 부탁합니다.</td></tr>
+<tr><td><b>バス乗り場はどこですか。</b></td><td>바스 노리바와 도코데스카</td><td>버스 타는 곳은 어디인가요?</td></tr>
+<tr><td><b>このバスは岡山駅に行きますか。</b></td><td>코노 바스와 오카야마에키니 이키마스카</td><td>이 버스는 오카야마역에 가나요?</td></tr>
+<tr><td><b>ここで降ります。</b></td><td>코코데 오리마스</td><td>여기서 내리겠습니다.</td></tr>
+<tr><td><b>いくらですか。</b></td><td>이쿠라데스카</td><td>얼마인가요?</td></tr>
+<tr><td><b>交通系ICカードは使えますか。</b></td><td>코-츠-케- 아이시- 카-도와 츠카에마스카</td><td>교통 IC카드를 사용할 수 있나요?</td></tr>
+<tr><td><b>乗り換えが必要ですか。</b></td><td>노리카에가 히츠요-데스카</td><td>환승해야 하나요?</td></tr>
+</tbody></table></div>
+<div class="tip">역에서는 목적지 한자를 직접 읽으려고 하지 않아도 됩니다. 휴대폰에 <b>倉敷</b> 또는 <b>総社</b>를 크게 띄워 직원에게 보여주고, 열차 전광판의 행선지와 출발 시각을 다시 확인하세요. 세 명이 이동할 때는 표도 각자 한 장씩인지 확인합니다.</div>
+<h3>2-A. 공항 · 택시 · 이동 중 긴급 확인</h3>
+<div class="table-wrap"><table><thead><tr><th>일본어</th><th>한국어 발음</th><th>뜻 / 사용 상황</th></tr></thead><tbody>
+<tr><td><b>岡山駅行きのバスはどこですか。</b></td><td>오카야마에키유키노 바스와 도코데스카</td><td>오카야마역행 버스는 어디인가요?</td></tr>
+<tr><td><b>岡山駅まで大人三人です。</b></td><td>오카야마에키마데 오토나 산닌데스</td><td>오카야마역까지 어른 세 명입니다.</td></tr>
+<tr><td><b>このバスは岡山駅まで行きますか。</b></td><td>코노 바스와 오카야마에키마데 이키마스카</td><td>이 버스는 오카야마역까지 가나요?</td></tr>
+<tr><td><b>降りる場所を教えてください。</b></td><td>오리루 바쇼오 오시에테 쿠다사이</td><td>내릴 곳을 알려주세요.</td></tr>
+<tr><td><b>ここまでお願いします。</b></td><td>코코마데 오네가이시마스</td><td>여기까지 부탁합니다. 택시에서 목적지를 지도 화면으로 보여주며.</td></tr>
+<tr><td><b>この住所までお願いします。</b></td><td>코노 주-쇼마데 오네가이시마스</td><td>이 주소까지 부탁합니다.</td></tr>
+<tr><td><b>領収書をいただけますか。</b></td><td>료-슈-쇼오 이타다케마스카</td><td>영수증을 받을 수 있을까요?</td></tr>
+<tr><td><b>道に迷いました。</b></td><td>미치니 마요이마시타</td><td>길을 잃었습니다.</td></tr>
+<tr><td><b>駅まで歩いて行けますか。</b></td><td>에키마데 아루이테 이케마스카</td><td>역까지 걸어서 갈 수 있나요?</td></tr>
+</tbody></table></div>
+<h3>3. 식당 · 음식 주문 · 계산</h3>
+<div class="table-wrap"><table><thead><tr><th>일본어</th><th>한국어 발음</th><th>뜻 / 사용 상황</th></tr></thead><tbody>
+<tr><td><b>三人です。</b></td><td>산닌데스</td><td>세 명입니다. 식당 입구에서.</td></tr>
+<tr><td><b>予約していません。</b></td><td>요야쿠시테 이마센</td><td>예약하지 않았습니다.</td></tr>
+<tr><td><b>メニューをお願いします。</b></td><td>메뉴-오 오네가이시마스</td><td>메뉴판 부탁합니다.</td></tr>
+<tr><td><b>おすすめは何ですか。</b></td><td>오스스메와 난데스카</td><td>추천 메뉴는 무엇인가요?</td></tr>
+<tr><td><b>これは何ですか。</b></td><td>코레와 난데스카</td><td>이것은 무엇인가요? 메뉴 사진을 가리키며.</td></tr>
+<tr><td><b>これを三つください。</b></td><td>코레오 밋츠 쿠다사이</td><td>이것 세 개 주세요.</td></tr>
+<tr><td><b>これを一つと、これを二つください。</b></td><td>코레오 히토츠토, 코레오 후타츠 쿠다사이</td><td>이것 하나, 이것 두 개 주세요.</td></tr>
+<tr><td><b>水をお願いします。</b></td><td>미즈오 오네가이시마스</td><td>물 부탁합니다.</td></tr>
+<tr><td><b>温かいお茶をください。</b></td><td>아타타카이 오챠오 쿠다사이</td><td>따뜻한 차 주세요.</td></tr>
+<tr><td><b>ご飯を少なめにできますか。</b></td><td>고항오 스쿠나메니 데키마스카</td><td>밥을 적게 할 수 있나요?</td></tr>
+<tr><td><b>辛くしないでください。</b></td><td>카라쿠 시나이데 쿠다사이</td><td>맵지 않게 해 주세요.</td></tr>
+<tr><td><b>持ち帰りできますか。</b></td><td>모치카에리 데키마스카</td><td>포장할 수 있나요?</td></tr>
+<tr><td><b>お会計をお願いします。</b></td><td>오카이케-오 오네가이시마스</td><td>계산 부탁합니다.</td></tr>
+<tr><td><b>別々に払えますか。</b></td><td>베츠베츠니 하라에마스카</td><td>따로 계산할 수 있나요?</td></tr>
+<tr><td><b>カードは使えますか。</b></td><td>카-도와 츠카에마스카</td><td>카드 사용할 수 있나요?</td></tr>
+</tbody></table></div>
+<div class="tip"><b>주문이 가장 쉬운 방법:</b> 메뉴판 사진을 손가락으로 가리키고 “これを一つください(코레오 히토츠 쿠다사이)”라고 말하면 됩니다. 세 명이 같은 메뉴를 먹을 때는 “これを三つください”라고 하세요. 일본 식당은 물·차가 무료로 제공되는 곳도 있지만 매장마다 다릅니다.</div>
+<h3>4. 쇼핑 · 편의점 · 결제</h3>
+<div class="table-wrap"><table><thead><tr><th>일본어</th><th>한국어 발음</th><th>뜻 / 사용 상황</th></tr></thead><tbody>
+<tr><td><b>これはいくらですか。</b></td><td>코레와 이쿠라데스카</td><td>이것은 얼마인가요?</td></tr>
+<tr><td><b>袋をお願いします。</b></td><td>후쿠로오 오네가이시마스</td><td>봉투 부탁합니다.</td></tr>
+<tr><td><b>袋はいりません。</b></td><td>후쿠로와 이리마센</td><td>봉투는 필요 없습니다.</td></tr>
+<tr><td><b>レシートをください。</b></td><td>레시-토오 쿠다사이</td><td>영수증 주세요.</td></tr>
+<tr><td><b>免税できますか。</b></td><td>멘제- 데키마스카</td><td>면세 가능한가요?</td></tr>
+<tr><td><b>試着してもいいですか。</b></td><td>시챠쿠시테모 이이데스카</td><td>입어봐도 될까요?</td></tr>
+<tr><td><b>もう少し見てもいいですか。</b></td><td>모- 스코시 미테모 이이데스카</td><td>조금 더 둘러봐도 될까요?</td></tr>
+</tbody></table></div>
+<h3>5. 호텔에서 꼭 필요한 일본어 · Dormy Inn Okayama</h3>
+<p>호텔 프런트에서는 아래 문장을 말하거나 화면으로 보여주세요. 예약 확인서와 여권을 함께 제시하면 의사소통이 더 쉬워집니다.</p>
+<div class="table-wrap"><table><thead><tr><th>일본어 · 그대로 보여주기</th><th>한국어 발음</th><th>뜻 / 사용하는 순간</th></tr></thead><tbody>
+<tr><td><b>チェックインをお願いします。</b></td><td>체크인오 오네가이시마스</td><td>체크인 부탁합니다.</td></tr>
+<tr><td><b>予約しています。名前は〇〇です。</b></td><td>요야쿠시테 이마스. 나마에와 ○○데스</td><td>예약했습니다. 이름은 ○○입니다. 이름은 여권 영문 표기를 보여주세요.</td></tr>
+<tr><td><b>チェックイン前ですが、荷物を預かっていただけますか。</b></td><td>체크인 마에데스가, 니모츠오 아즈캇테 이타다케마스카</td><td>체크인 전인데 짐을 맡아 주실 수 있나요?</td></tr>
+<tr><td><b>チェックアウト後も荷物を預けられますか。</b></td><td>체크아우토고모 니모츠오 아즈케라레마스카</td><td>체크아웃 후에도 짐을 맡길 수 있나요?</td></tr>
+<tr><td><b>朝食は付いていますか。</b></td><td>초-쇼쿠와 츠이테이마스카</td><td>조식이 포함되어 있나요?</td></tr>
+<tr><td><b>朝食会場は何階ですか。</b></td><td>초-쇼쿠 카이조-와 난카이데스카</td><td>조식 장소는 몇 층인가요?</td></tr>
+<tr><td><b>朝食は何時から何時までですか。</b></td><td>초-쇼쿠와 난지카라 난지마데데스카</td><td>조식은 몇 시부터 몇 시까지인가요?</td></tr>
+<tr><td><b>大浴場は何階ですか。</b></td><td>다이요쿠조-와 난카이데스카</td><td>대욕장은 몇 층인가요?</td></tr>
+<tr><td><b>タオルをもう一枚いただけますか。</b></td><td>타오루오 모- 이치마이 이타다케마스카</td><td>수건 한 장 더 받을 수 있을까요?</td></tr>
+<tr><td><b>部屋のカードキーが使えません。</b></td><td>헤야노 카-도키-가 츠카에마센</td><td>객실 카드키가 작동하지 않습니다.</td></tr>
+<tr><td><b>Wi-Fiのパスワードを教えてください。</b></td><td>와이파이노 파스와-도오 오시에테 쿠다사이</td><td>와이파이 비밀번호를 알려주세요.</td></tr>
+<tr><td><b>部屋に問題があります。</b></td><td>헤야니 몬다이가 아리마스</td><td>객실에 문제가 있습니다.</td></tr>
+<tr><td><b>タクシーを呼んでいただけますか。</b></td><td>타쿠시-오 욘데 이타다케마스카</td><td>택시를 불러주실 수 있나요?</td></tr>
+<tr><td><b>チェックアウトをお願いします。</b></td><td>체크아우토오 오네가이시마스</td><td>체크아웃 부탁합니다.</td></tr>
+<tr><td><b>領収書をお願いします。</b></td><td>료-슈-쇼오 오네가이시마스</td><td>영수증 부탁합니다.</td></tr>
+</tbody></table></div>
+<div class="tip"><b>호텔에서 가장 유용한 문장 3개를 즐겨찾기 해두세요.</b><br>짐 맡기기: チェックイン前ですが、荷物を預かっていただけますか。<br>조식 확인: 朝食は付いていますか。<br>온천 위치: 大浴場は何階ですか。</div>
+<h3>5-A. 호텔에서 실제로 자주 쓰는 추가 표현 · Dormy Inn Okayama</h3>
+<p>아래 문장은 호텔 프런트에서 실제로 마주칠 수 있는 상황별 표현입니다. 예약 확인서·여권·객실 카드키를 함께 보여주면 더 정확하게 전달할 수 있습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>상황</th><th>일본어 · 그대로 보여주기</th><th>한국어 발음</th><th>뜻</th></tr></thead><tbody>
+<tr><td>예약 확인</td><td><b>三名で予約しています。</b></td><td>산메이데 요야쿠시테 이마스</td><td>세 명으로 예약했습니다.</td></tr>
+<tr><td>예약 확인서 제시</td><td><b>予約確認書はこちらです。</b></td><td>요야쿠 카쿠닌쇼와 코치라데스</td><td>예약 확인서는 여기 있습니다.</td></tr>
+<tr><td>체크인 시간 문의</td><td><b>チェックインは何時からですか。</b></td><td>체크인와 난지카라데스카</td><td>체크인은 몇 시부터인가요?</td></tr>
+<tr><td>일찍 도착</td><td><b>早く着きました。荷物だけ預けたいです。</b></td><td>하야쿠 츠키마시타. 니모츠다케 아즈케타이데스</td><td>일찍 도착했습니다. 짐만 맡기고 싶습니다.</td></tr>
+<tr><td>객실 준비 확인</td><td><b>部屋の準備はできていますか。</b></td><td>헤야노 준비와 데키테이마스카</td><td>객실 준비가 되었나요?</td></tr>
+<tr><td>조식 포함 확인</td><td><b>三人とも朝食付きですか。</b></td><td>산닌토모 초-쇼쿠츠키데스카</td><td>세 명 모두 조식이 포함되어 있나요?</td></tr>
+<tr><td>조식 장소</td><td><b>朝食会場へはどう行けばいいですか。</b></td><td>초-쇼쿠 카이조-에와 도- 이케바 이이데스카</td><td>조식 장소에는 어떻게 가면 되나요?</td></tr>
+<tr><td>대욕장 이용</td><td><b>大浴場の利用時間を教えてください。</b></td><td>다이요쿠조-노 리요-지칸오 오시에테 쿠다사이</td><td>대욕장 이용 시간을 알려주세요.</td></tr>
+<tr><td>온천 수건</td><td><b>大浴場にタオルを持って行く必要がありますか。</b></td><td>다이요쿠조-니 타오루오 못테 이쿠 히츠요-가 아리마스카</td><td>대욕장에 수건을 가져가야 하나요?</td></tr>
+<tr><td>야식 소바</td><td><b>夜鳴きそばは何時からですか。</b></td><td>요나키소바와 난지카라데스카</td><td>요나키 소바는 몇 시부터인가요?</td></tr>
+<tr><td>어메니티</td><td><b>アメニティはどこにありますか。</b></td><td>아메니티와 도코니 아리마스카</td><td>어메니티는 어디에 있나요?</td></tr>
+<tr><td>추가 베개</td><td><b>枕をもう一つ借りられますか。</b></td><td>마쿠라오 모- 히토츠 카리라레마스카</td><td>베개를 하나 더 빌릴 수 있나요?</td></tr>
+<tr><td>객실 청소</td><td><b>部屋の掃除をお願いできますか。</b></td><td>헤야노 소-지오 오네가이 데키마스카</td><td>객실 청소를 부탁드릴 수 있나요?</td></tr>
+<tr><td>소음 문제</td><td><b>隣の部屋の音が聞こえます。</b></td><td>토나리노 헤야노 오토가 키코에마스</td><td>옆 객실 소리가 들립니다.</td></tr>
+<tr><td>에어컨 문제</td><td><b>エアコンが動きません。</b></td><td>에아콘가 우고키마센</td><td>에어컨이 작동하지 않습니다.</td></tr>
+<tr><td>체크아웃 시간</td><td><b>チェックアウトは何時までですか。</b></td><td>체크아우토와 난지마데데스카</td><td>체크아웃은 몇 시까지인가요?</td></tr>
+<tr><td>짐 찾기</td><td><b>預けた荷物を受け取りたいです。</b></td><td>아즈케타 니모츠오 우케토리타이데스</td><td>맡긴 짐을 찾고 싶습니다.</td></tr>
+<tr><td>택시 호출</td><td><b>岡山駅までタクシーをお願いできますか。</b></td><td>오카야마에키마데 타쿠시-오 오네가이 데키마스카</td><td>오카야마역까지 택시를 부탁할 수 있나요?</td></tr>
+</tbody></table></div>
+<div class="tip"><b>호텔에서 화면으로 보여주기 좋은 한 문장</b><br>日本語が話せません。翻訳アプリを使ってもいいですか。<br>니혼고가 하나세마센. 혼야쿠 아푸리오 츠캇테모 이이데스카.<br>일본어를 못합니다. 번역 앱을 사용해도 될까요?</div>
+<h3>5-B. 호텔 이용 시 알아두면 좋은 단어</h3>
+<div class="table-wrap"><table><thead><tr><th>일본어</th><th>발음</th><th>뜻</th></tr></thead><tbody>
+<tr><td>フロント</td><td>후론토</td><td>프런트 / 안내 데스크</td></tr><tr><td>大浴場</td><td>다이요쿠조-</td><td>대욕장</td></tr><tr><td>脱衣所</td><td>다츠이조</td><td>탈의실</td></tr><tr><td>露天風呂</td><td>로텐부로</td><td>노천탕</td></tr><tr><td>朝食会場</td><td>초-쇼쿠 카이조-</td><td>조식 장소</td></tr><tr><td>館内着</td><td>칸나이기</td><td>호텔 안에서 입는 실내복</td></tr><tr><td>貴重品</td><td>키초-힌</td><td>귀중품</td></tr><tr><td>自動販売機</td><td>지도-한바이키</td><td>자동판매기</td></tr><tr><td>製氷機</td><td>세-효-키</td><td>제빙기</td></tr><tr><td>コインランドリー</td><td>코인란도리-</td><td>코인 세탁실</td></tr>
+</tbody></table></div>
+<h3>5-C. 호텔 대욕장 이용 순서 · 일본어 안내판 읽기</h3>
+<ol><li>객실에서 수건과 필요한 물품을 챙깁니다. 객실 수건을 가져가야 하는지 프런트에 확인하세요.</li><li>탈의실(脱衣所)에서 옷을 벗고 바구니 또는 지정된 보관함에 넣습니다.</li><li>탕에 들어가기 전 세면 공간에서 몸을 씻고 헹굽니다.</li><li>작은 수건은 탕 안에 넣지 말고 탕 밖에 둡니다. 머리카락이 긴 경우 묶어주세요.</li><li>탕 안에서는 수영하거나 큰 소리로 대화하지 말고 조용히 이용합니다.</li><li>목욕 후 몸의 물기를 닦고 탈의실로 이동합니다.</li></ol>
+<p class="small">호텔의 실제 운영시간·수건 제공 방식·시설 이용 규칙은 현장 안내가 우선입니다. 문구가 이해되지 않으면 안내판 사진을 직원에게 보여주고 확인하세요.</p>
+<h3>6. 문제가 생겼을 때 · 도움 요청</h3>
+<div class="table-wrap"><table><thead><tr><th>일본어</th><th>한국어 발음</th><th>뜻 / 사용 상황</th></tr></thead><tbody>
+<tr><td><b>助けてください。</b></td><td>타스케테 쿠다사이</td><td>도와주세요.</td></tr>
+<tr><td><b>警察を呼んでください。</b></td><td>케-사츠오 욘데 쿠다사이</td><td>경찰을 불러주세요.</td></tr>
+<tr><td><b>救急車を呼んでください。</b></td><td>큐-큐-샤오 욘데 쿠다사이</td><td>구급차를 불러주세요.</td></tr>
+<tr><td><b>病院に行きたいです。</b></td><td>뵤-인니 이키타이데스</td><td>병원에 가고 싶습니다.</td></tr>
+<tr><td><b>財布をなくしました。</b></td><td>사이후오 나쿠시마시타</td><td>지갑을 잃어버렸습니다.</td></tr>
+<tr><td><b>パスポートをなくしました。</b></td><td>파스포-토오 나쿠시마시타</td><td>여권을 잃어버렸습니다.</td></tr>
+<tr><td><b>気分が悪いです。</b></td><td>키분가 와루이데스</td><td>몸이 좋지 않습니다.</td></tr>
+<tr><td><b>ここで待っていてください。</b></td><td>코코데 맛테이테 쿠다사이</td><td>여기서 기다려 주세요.</td></tr>
+</tbody></table></div>
+<div class="tip"><b>긴급 상황:</b> 일본의 경찰 긴급전화는 110, 구급차·소방은 119입니다. 긴급하지 않은 분실물은 가까운 역무실·파출소(交番, 코-반) 또는 호텔 프런트에 문의하세요. 여권을 분실하면 경찰에 신고하고 한국 영사관의 안내를 받으세요.</div>
+<h3>7. 숫자 · 인원 · 수량 빠르게 보기</h3>
+<div class="table-wrap"><table><thead><tr><th>한국어</th><th>일본어</th><th>한국어 발음</th></tr></thead><tbody>
+<tr><td>1명 / 2명 / 3명</td><td>一人 / 二人 / 三人</td><td>히토리 / 후타리 / 산닌</td></tr>
+<tr><td>1개 / 2개 / 3개</td><td>一つ / 二つ / 三つ</td><td>히토츠 / 후타츠 / 밋츠</td></tr>
+<tr><td>1장 / 2장 / 3장</td><td>一枚 / 二枚 / 三枚</td><td>이치마이 / 니마이 / 산마이</td></tr>
+<tr><td>1,000엔</td><td>千円</td><td>센엔</td></tr>
+<tr><td>3,000엔</td><td>三千円</td><td>산젠엔</td></tr>
+</tbody></table></div>
+<h3>8. 실제 여행에서 이렇게 사용하세요</h3>
+<ol>
+<li><b>말이 막히면:</b> 이 페이지에서 일본어 문장을 찾아 직원에게 휴대폰 화면을 보여주세요.</li>
+<li><b>장소를 물어볼 때:</b> Google 지도 목적지 화면을 함께 보여주고 “ここへ行きたいです”라고 하세요.</li>
+<li><b>식당에서:</b> 세 명이라고 먼저 말하고 메뉴 사진을 가리킨 뒤 수량을 손가락으로 표시하세요.</li>
+<li><b>호텔에서:</b> 예약자 영문 이름이 보이는 예약 확인서와 여권을 먼저 보여주면 체크인이 쉬워집니다.</li>
+<li><b>직원이 길게 설명하면:</b> “すみません、日本語がわかりません。ゆっくりお願いします。”라고 말하거나 번역 앱 화면을 보여주세요.</li>
+</ol>
+<div class="tip"><b>한 줄 생존 문장</b><br>すみません、日本語がわかりません。これを読んでください。<br>스미마센, 니혼고가 와카리마센. 코레오 욘데 쿠다사이.<br>죄송하지만 일본어를 모릅니다. 이것을 읽어주세요.<br><br>이 문장을 휴대폰 사진으로 저장해두면 식당·역·호텔 어디서든 활용할 수 있습니다.</div>
+</div></details>
+
 <section class="note"><h3>교통 이용 공통 팁 · 표 사기와 IC카드</h3><ul><li><b>JR 종이표:</b> 역 자동발매기에서 English를 선택하고 도착역을 검색해 1인 1장 구입 → 개찰구에 넣고 통과 → 도착역 개찰구에 다시 넣고 나옵니다.</li><li><b>교통 IC카드:</b> ICOCA·Suica 등은 1인 1장씩 사용합니다. 전철은 개찰구 입장·퇴장 때 터치합니다. 잔액은 역 발매기나 편의점에서 충전할 수 있습니다.</li><li><b>버스:</b> 노선별로 앞문 승차/뒷문 승차 방식이 다릅니다. 승차구 IC 표시와 차량 안내를 확인하고, 정리권 방식이면 탈 때 정리권을 뽑아 하차 때 운임표 금액을 현금으로 냅니다. IC 사용 시 승차·하차 모두 터치합니다.</li><li><b>주의:</b> IC카드가 모든 버스·모든 구간에서 되는 것은 아닙니다. 카드 표시가 없거나 불확실하면 현금과 소액 동전을 준비하세요.</li></ul><div class="links"><a href="https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/basics/">JR 공식 이용법</a><a href="https://www.japan.travel/en/guide/how-to-travel-by-train-and-bus-in-japan/">일본관광청 열차·버스 이용법</a></div></section>
 
 </div></details>
+<details class="major-fold" id="packing-checklist">
+<summary>🧳 일본 여행 준비물 체크리스트 · 출국 전 준비 한 chapter</summary>
+<div class="major-fold-content">
+<p class="lead"><b>오카야마 3박 4일 · 2027년 1월 16일~19일 · 성인 3명 기준</b><br>짐을 싸면서 항목을 하나씩 체크하세요. 여권·항공권·결제수단·휴대전화 데이터는 출발 직전에 다시 확인하고, 겨울 여행이므로 방한용품과 미끄럽지 않은 편한 신발을 준비하세요.</p>
+<div class="tip"><b>가장 중요한 7가지</b><br>① 여권 ② 항공권·호텔 예약 확인서 ③ 엔화와 해외결제 카드 ④ 일본에서 쓸 eSIM/유심 ⑤ 스마트폰·충전기 ⑥ 보조배터리(기내 반입 규정 확인) ⑦ 겨울 외투와 편한 신발</div>
+<style>
+#packing-checklist .pack-progress{position:sticky;top:8px;z-index:3;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;box-shadow:0 3px 12px rgba(25,40,60,.06)}
+#packing-checklist .pack-progress-top{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+#packing-checklist .pack-track{height:9px;background:#e9edf1;border-radius:99px;overflow:hidden;margin-top:8px}
+#packing-checklist .pack-fill{height:100%;width:0;background:#27816f;transition:width .15s}
+#packing-checklist .pack-group{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 16px;margin:13px 0}
+#packing-checklist .pack-group h3{margin:0 0 9px}
+#packing-checklist .pack-group label{display:flex;align-items:flex-start;gap:9px;padding:6px 0;border-bottom:1px dashed #edf0f3;cursor:pointer}
+#packing-checklist .pack-group label:last-child{border-bottom:0}
+#packing-checklist input[type=checkbox]{width:18px;height:18px;flex:0 0 18px;margin-top:3px;accent-color:#247568}
+#packing-checklist .pack-note{font-size:.9rem;color:var(--muted);margin:5px 0 0}
+</style>
+<div class="pack-progress" aria-live="polite"><div class="pack-progress-top"><span>준비 완료 현황</span><span id="pack-count">0 / 60개</span></div><div class="pack-track"><div class="pack-fill" id="pack-fill"></div></div><p class="pack-note">체크한 항목은 이 화면을 열어둔 동안 표시됩니다. 새로고침하면 초기화될 수 있으니 필요하면 체크 상태를 별도로 확인하세요.</p></div>
+<div class="pack-group"><h3>1. 여권·여행 서류</h3>
+<label><input type="checkbox" class="pack-item">여권 원본 — 유효기간과 훼손 여부 확인</label>
+<label><input type="checkbox" class="pack-item">여권 사진 또는 사본을 휴대전화와 별도 장소에 보관</label>
+<label><input type="checkbox" class="pack-item">왕복 항공권·탑승 정보 확인</label>
+<label><input type="checkbox" class="pack-item">Dormy Inn Okayama 호텔 예약 확인서와 주소 저장</label>
+<label><input type="checkbox" class="pack-item">여행자보험 가입 여부와 긴급 연락처 확인</label>
+<label><input type="checkbox" class="pack-item">Visit Japan Web 입국·세관 정보 사전 등록 또는 종이 신고 대비</label>
+<label><input type="checkbox" class="pack-item">항공사 수하물·기내 반입 규정 확인</label>
+<label><input type="checkbox" class="pack-item">여행 일정과 항공편·호텔 정보를 동행 3명과 공유</label>
+</div>
+<div class="pack-group"><h3>2. 현금·카드·결제</h3>
+<label><input type="checkbox" class="pack-item">일본 엔화 현금 준비</label>
+<label><input type="checkbox" class="pack-item">해외 결제 가능한 신용카드</label>
+<label><input type="checkbox" class="pack-item">예비 카드 또는 다른 결제 수단</label>
+<label><input type="checkbox" class="pack-item">카드 해외 사용 설정·비밀번호 확인</label>
+<label><input type="checkbox" class="pack-item">소액 현금과 동전을 넣을 동전 지갑</label>
+<label><input type="checkbox" class="pack-item">카드 분실·도난 신고 전화번호 저장</label>
+</div>
+<div class="pack-group"><h3>3. 휴대전화·전자기기</h3>
+<label><input type="checkbox" class="pack-item">스마트폰과 잠금 해제·충전 상태 확인</label>
+<label><input type="checkbox" class="pack-item">셀카봉 — 삼각대 겸용 여부와 휴대·기내 반입 규정 확인</label>
+<label><input type="checkbox" class="pack-item">일본에서 사용할 eSIM·유심·로밍 준비</label>
+<label><input type="checkbox" class="pack-item">eSIM 설치 방법과 개통 시점 확인</label>
+<label><input type="checkbox" class="pack-item">충전기·케이블·필요한 충전 어댑터</label>
+<label><input type="checkbox" class="pack-item">보조배터리 — 반드시 항공사 최신 기내 반입·용량 규정 확인</label>
+<label><input type="checkbox" class="pack-item">Google Maps·번역 앱 설치 및 사용법 확인</label>
+<label><input type="checkbox" class="pack-item">호텔·관광지·역 위치와 예약 정보를 오프라인에서도 볼 수 있게 저장</label>
+<label><input type="checkbox" class="pack-item">중요한 예약 화면·항공권·호텔 주소 캡처</label>
+</div>
+<div class="pack-group"><h3>4. 의류·겨울 방한용품</h3>
+<label><input type="checkbox" class="pack-item">따뜻한 겨울 외투</label>
+<label><input type="checkbox" class="pack-item">긴팔 상의와 여벌 옷</label>
+<label><input type="checkbox" class="pack-item">바지·속옷·양말 여벌</label>
+<label><input type="checkbox" class="pack-item">오래 걸어도 편하고 미끄럽지 않은 운동화</label>
+<label><input type="checkbox" class="pack-item">목도리·장갑·모자 또는 귀마개</label>
+<label><input type="checkbox" class="pack-item">잠옷과 숙소에서 입을 편한 옷</label>
+<label><input type="checkbox" class="pack-item">접이식 우산 또는 가벼운 우비</label>
+</div>
+<div class="pack-group"><h3>5. 세면·개인 위생용품</h3>
+<label><input type="checkbox" class="pack-item">칫솔·치약</label>
+<label><input type="checkbox" class="pack-item">기초 화장품·보습제·립밤</label>
+<label><input type="checkbox" class="pack-item">면도기·빗·머리끈</label>
+<label><input type="checkbox" class="pack-item">안경·렌즈·렌즈 세척용품</label>
+<label><input type="checkbox" class="pack-item">마스크·물티슈·휴지·손 소독제</label>
+<label><input type="checkbox" class="pack-item">개인 위생용품과 필요한 개인 수건</label>
+</div>
+<div class="pack-group"><h3>6. 상비약·건강용품</h3>
+<label><input type="checkbox" class="pack-item">평소 복용하는 약과 복용 일정</label>
+<label><input type="checkbox" class="pack-item">소화제·멀미약·진통제 등 개인에게 필요한 상비약</label>
+<label><input type="checkbox" class="pack-item">밴드·상처 관리용품</label>
+<label><input type="checkbox" class="pack-item">처방약은 원래 포장과 처방전·영문 성분 정보 준비</label>
+<p class="pack-note">주의: 일본은 의약품 성분·수량에 따라 반입 제한과 사전 허가가 다릅니다. 처방약·감기약·주사제 등은 출국 전에 일본 후생노동성 및 공식 안내에서 성분별 반입 조건을 확인하세요. 약을 임의로 소분하거나 타인의 약을 대신 가져가지 마세요.</p>
+</div>
+<div class="pack-group"><h3>7. 여행 편의용품</h3>
+<label><input type="checkbox" class="pack-item">가벼운 크로스백·소형 데이백</label>
+<label><input type="checkbox" class="pack-item">에코백·접이식 장바구니</label>
+<label><input type="checkbox" class="pack-item">지퍼백·비닐봉투·세탁물 분리 봉투</label>
+<label><input type="checkbox" class="pack-item">물병·안경 닦이</label>
+<label><input type="checkbox" class="pack-item">캐리어 이름표와 잠금장치</label>
+<label><input type="checkbox" class="pack-item">기념품·쇼핑 물품을 넣을 여유 공간</label>
+</div>
+<div class="pack-group"><h3>8. 출국 전날·당일 최종 확인</h3>
+<label><input type="checkbox" class="pack-item">항공편 출발 시각·공항 이동 경로 재확인</label>
+<label><input type="checkbox" class="pack-item">여권·지갑·휴대전화가 가방에 있는지 확인</label>
+<label><input type="checkbox" class="pack-item">휴대전화·보조배터리 충전</label>
+<label><input type="checkbox" class="pack-item">수하물 무게·크기와 기내 반입 금지 물품 확인</label>
+<label><input type="checkbox" class="pack-item">액체류 기내 반입 기준 확인</label>
+<label><input type="checkbox" class="pack-item">집의 전기·가스·창문·문 잠금 확인</label>
+<label><input type="checkbox" class="pack-item">공항 도착 목표 시간을 정하고 여유 있게 출발</label>
+</div>
+<div class="warning"><b>일본 여행에서 특히 주의하세요</b><ul>
+<li><b>보조배터리:</b> 위탁수하물에 넣지 말고 항공사의 최신 기내 반입·용량·휴대 방식 규정을 따르세요. 항공사별 규정이 다를 수 있습니다.</li>
+<li><b>약:</b> 일본 반입 제한 성분이 포함된 약이 있을 수 있습니다. 약 이름만으로 판단하지 말고 유효성분과 수량을 확인하세요.</li>
+<li><b>식품:</b> 육류·육가공품, 과일·채소, 식물 등은 검역 제한이 엄격할 수 있습니다. 가져가지 않는 것이 가장 간단하며, 반입하려면 일본 검역 당국의 최신 안내를 확인하세요.</li>
+<li><b>현금·귀중품:</b> 고액 현금·귀중품은 신고 기준을 확인하고, 여권과 현금을 한곳에 몰아 보관하지 마세요.</li>
+</ul></div>
+<div class="links"><a href="https://www.vjw.digital.go.jp/">Visit Japan Web 공식 사이트</a><a href="https://www.customs.go.jp/english/">일본 세관 공식 안내</a><a href="https://www.maff.go.jp/aqs/english/">일본 동식물 검역 안내</a></div>
+<p class="pack-note">체크리스트는 일반적인 준비 가이드입니다. 항공사 수하물 규정, 일본 입국·검역·의약품 반입 규정은 출국 직전에 공식 사이트에서 다시 확인하세요.</p>
+</div></details>
+
 <details class="major-fold" id="all-recommendations"><summary>추천 명소 전체 목록 · 일정에 전부 후보 등록</summary><div class="major-fold-content"><p class="small">각 장소명 아래의 “지도”는 해당 장소 위치 검색, “가는 방법”은 Google 지도 길찾기입니다. 출발지를 지정하지 않아 현재 위치 또는 기기에서 설정한 위치를 기준으로 경로를 확인할 수 있습니다.</p>
 <p class="small">여행 블로그·관광 가이드에서 자주 소개되는 장소를 권역별로 최대한 넓게 모았습니다. 실제 방문은 영업일, 겨울철 일몰, 교통편에 따라 골라서 진행하세요.</p>
 <section class="note">
@@ -834,5 +1191,17 @@
 })();
 </script>
 <footer>오카야마 3박 4일 여행 · 2027.01.16–19</footer>
+
+<script>
+(function(){
+ const root=document.getElementById('packing-checklist');
+ if(!root)return;
+ const boxes=[...root.querySelectorAll('.pack-item')];
+ const count=root.querySelector('#pack-count');
+ const fill=root.querySelector('#pack-fill');
+ function update(){const done=boxes.filter(x=>x.checked).length;count.textContent=done+' / '+boxes.length+'개';fill.style.width=(done/boxes.length*100)+'%';}
+ boxes.forEach(x=>x.addEventListener('change',update));update();
+})();
+</script>
 </body>
 </html>
