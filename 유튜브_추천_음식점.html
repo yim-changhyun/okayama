@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오카야마 가성비 추천 맛집 11곳 가이드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body { font-family: 'Pretendard', sans-serif; }
+        .card-hover:hover { transform: translateY(-4px); transition: all 0.2s ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-6 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                        <i class="fa-brands fa-youtube mr-1"></i> 유튜브 맛집 총정리
+                    </span>
+                    <h1 class="text-3xl md:text-4xl font-bold tracking-tight">일본 오카야마 가성비 추천 맛집 11곳</h1>
+                    <p class="mt-2 text-orange-100 text-sm md:text-base">
+                        복숭아와 마스카트의 고장 오카야마! 구글 평점이 낮은 순서부터 높은 순서대로 정리된 리얼 후기 가이드
+                    </p>
+                </div>
+                <a href="https://www.youtube.com/watch?v=OYNYxSdOBpU" target="_blank" 
+                   class="bg-white text-rose-600 hover:bg-orange-50 font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-play"></i> 원본 영상 보기
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notice Banner -->
+    <div class="max-w-6xl mx-auto px-6 mt-6">
+        <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-xl text-sm text-amber-800 flex items-start gap-3">
+            <i class="fa-solid fa-circle-info mt-0.5 text-amber-500"></i>
+            <div>
+                <p class="font-semibold">안내 사항</p>
+                <p class="mt-0.5 opacity-90">
+                    각 식당의 구글 평점과 주소는 구글 지도 기준 최신 데이터입니다. 유튜버가 영상 내에서 주문한 <strong>상세 메뉴명과 정확한 결제 영수증 가격</strong>은 유튜브 자막/음성 추출 제한으로 인해, 해당 매장의 <strong>대표 메뉴 및 일반적인 1인 평균 가격대</strong>로 정리되었습니다.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="max-w-6xl mx-auto px-6 mt-8 flex flex-wrap gap-2 items-center justify-between">
+        <div class="flex flex-wrap gap-2" id="filters">
+            <button onclick="filterPlaces('all')" class="filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-slate-800 text-white transition">전체 (11)</button>
+            <button onclick="filterPlaces('okayama')" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 hover:bg-slate-200 transition shadow-sm">오카야마역 주변</button>
+            <button onclick="filterPlaces('kurashiki')" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 hover:bg-slate-200 transition shadow-sm">구라시키</button>
+            <button onclick="filterPlaces('high-rating')" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 hover:bg-slate-200 transition shadow-sm">평점 4.2★ 이상</button>
+        </div>
+        <div class="text-sm text-slate-500">
+            <i class="fa-solid fa-sort mr-1"></i> 영상 소개 순 (구글 평점 오름차순)
+        </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <main class="max-w-6xl mx-auto px-6 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="places-grid">
+            <!-- JS로 카드가 렌더링됩니다 -->
+        </div>
+    </main>
+
+    <footer class="bg-slate-800 text-slate-400 py-8 mt-12 text-center text-sm">
+        <p>본 문서는 YouTube 영상(OYNYxSdOBpU) 설명란 및 Google Maps 데이터를 바탕으로 제작되었습니다.</p>
+    </footer>
+
+    <script>
+        const places = [
+            {
+                id: 1,
+                time: "00:21",
+                name: "사치후쿠야 카페 오카야마점",
+                jpName: "さち福やCAFE さんすて岡山店",
+                area: "okayama",
+                rating: 3.5,
+                reviews: 136,
+                category: "일식 가정식 정식",
+                address: "산스테 오카야마 남관 1F (오카야마역 직결)",
+                menu: "생선구이 정식, 치킨난반, 명란젓 무제한 밥, 수제 두부 등 균형 잡힌 가정식 세트",
+                price: "약 1,200 ~ 1,600엔",
+                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x3554076e670c7d71:0x7a5da844ee4c0eed",
+                embedQuery: "Sachifukuya Cafe Okayama"
+            },
+            {
+                id: 2,
+                time: "01:15",
+                name: "타코우 (Takou)",
+                jpName: "多幸 (Takou)",
+                area: "okayama",
+                rating: 3.9,
+                reviews: 150,
+                category: "타코야키 / 분식",
+                address: "오카야마시 기타구 시모이시이 1-2-1 (이온몰 오카야마 인근)",
+                menu: "겉바속촉 정통 오사카식 타코야키, 네기마요 타코야키, 하이볼",
+                price: "약 500 ~ 800엔",
+                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x355407b32232a28b:0xe4e1fac71f007201",
+                embedQuery: "Takou Okayama"
+            },
+            {
+                id: 3,
+                time: "02:04",
+                name: "사이제리야 오카야마역 히가시구치점",
+                jpName: "サイゼリヤ 岡山駅東口店",
+                area: "okayama",
+                rating: 3.9,
+                reviews: 895,
+                category: "이탈리안 패밀리 레스토랑",
+                address: "오카야마시 기타구 에키마에초 1-1-21 2F",
+                menu: "미라노풍 도리아(300엔), 에스카르고, 알리오올리오, 하우스 와인(100엔~)",
+                price: "약 500 ~ 1,000엔",
+                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x355406496a2b5cdf:0x840e7c0549b22531",
+                embedQuery: "Saizeriya Okayama Station East"
+            },
+            {
+                id: 4,
+                time: "03:04",
+                name: "이온 스타일 오카야마 (슈퍼마켓)",
+                jpName: "イオンスタイル岡山",
+                area: "okayama",
+                rating: 4.0,
+                reviews: 2000,
+                category: "대형 마트 / 델리·도시락",
+                address: "오카야마시 기타구 시모이시이 1-2-1 (이온몰 지하)",
+                menu: "저녁 마감 할인 스시, 사시미, 가라아게, 오카야마 복숭아/머스캣 디저트",
+                price: "약 400 ~ 1,000엔",
+                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x3554078dc58b8feb:0xafe268144b312581",
+                embedQuery: "Aeon Style Okayama"
+            },
+            {
+                id: 5,
+                time: "04:01",
+                name: "이콧토니콧토 (사토 정육점 입점)",
+                jpName: "ICOTNICOT (イコットニコット)",
+                area: "okayama",
+                rating: 3.7,
+                reviews: 1800,
+                category: "정육점 / 고기·튀김",
+                address: "오카야마시 기타구 에키마에초 1-8-18",
+                menu: "정육점에서 바로 튀겨주는 수제 멘치카츠, 고로케, 고기 도시락",
+                price: "약 300 ~ 800엔",
+                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x35540716548b86c9:0xf7ddd7029f7f79fb",
+                embedQuery: "ICOTNICOT Okayama"
+            },
+            {
+                id: 6,
+                time: "04:53",
+                name: "붓카케 우동 후루이치 나카점",
+                jpName: "ぶっかけうどん ふるいち 仲店",
+                area: "kurashiki",
+                rating: 4.2,
+                reviews: 1600,
+                category: "우동 전문점",
+                address: "오카야마현 구라시키시 아치 2-3-23 (구라시키역 인근)",
+                menu: "달콤짭짤한 붓카케 우동(온/냉), 온타마 붓카케, 어묵/새우 튀김",
+                price: "약 600 ~ 900엔",
+                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x3551564151ff309b:0xecd820437c522864",
+                embedQuery: "Furuichi Nakamise Kurashiki"
+            },
+            {
+                id: 7,
+                time: "05:48",
+                name: "커리 하우스 코베야",
+                jpName: "カレーハウス 神戸屋",
+                area: "kurashiki",
+                rating: 4.2,
+                reviews: 714,
+                category: "일본식 카레",
+                address: "오카야마현 구라시키시 아치 2-7-1",
+                menu: "진한 루의 비프 카레, 돈카츠 카레, 치킨 카레 등 노포 감성 카레",
+                price: "약 800 ~ 1,200엔",
+                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x35515646cb437851:0x6f7b235d8198ead2",
+                embedQuery: "Curry House Kobe-ya Kurashiki"
+            },
+            {
+                id: 8,
+                time: "06:44",
+                name: "토리키조쿠 오카야마 혼마치점",
+                jpName: "鳥貴族 岡山本町店",
+                area: "okayama",
+                rating: 4.4,
+                reviews: 307,
+                category: "야키토리 이자카야",
+                address: "오카야마시 기타구 혼마치 5-7 2F",
+                menu: "전 메뉴 균일가(약 370~390엔)! 귀족야키(닭다리 대파꼬치), 양배추, 메가하이볼",
+                price: "약 1,500 ~ 2,500엔",
+                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x3554077996030651:0x5e4ab350138a3608",
+                embedQuery: "Torikizoku Okayama Honmachi"
+            },
+            {
+                id: 9,
+                time: "07:51",
+                name: "하카타 라멘 니코이치 (Nicoichi)",
+                jpName: "博多ラーメン にこいち",
+                area: "okayama",
+                rating: 4.4,
+                reviews: 920,
+                category: "돈코츠 라멘",
+                address: "오카야마시 기타구 혼마치 6-36 지하 1층",
+                menu: "진한 돈코츠 라멘, 아지타마(반숙란) 추가, 교자, 카에다마(면 추가)",
+                price: "약 800 ~ 1,200엔",
+                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x3554064c80be6ac3:0x250980dfe094f73c",
+                embedQuery: "Hakata Ramen Nikoichi Okayama"
+            },
+            {
+                id: 10,
+                time: "08:47",
+                name: "티 아페로 (tea apėro)",
+                jpName: "tea apėro",
+                area: "okayama",
+                rating: 4.2,
+                reviews: 31,
+                category: "카페 / 티 & 디저트",
+                address: "오카야마시 기타구 오모테초 1-10-16 2F",
+                menu: "수제 홍차, 계절 과일 디저트 및 스콘, 브런치 플레이트",
+                price: "약 800 ~ 1,500엔",
+                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x355407a87701ef6b:0x3e394c3f472cefbd",
+                embedQuery: "tea apero Okayama"
+            },
+            {
+                id: 11,
+                time: "09:43",
+                name: "쿠시카츠 다나카 오카야마역 앞점",
+                jpName: "串カツ田中 岡山駅前店",
+                area: "okayama",
+                rating: 4.7,
+                reviews: 4000,
+                category: "쿠시카츠(꼬치튀김) 이자카야",
+                address: "오카야마시 기타구 혼마치 10-26",
+                menu: "소고기/돼지고기/연근/치즈 쿠시카츠, 친치로 하이볼(주사위 이벤트), 오토시 양배추",
+                price: "약 1,500 ~ 2,500엔",
+                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x35540743feeb9965:0xea1c19e74774e1ec",
+                embedQuery: "Kushikatsu Tanaka Okayama"
+            }
+        ];
+
+        function renderCards(data) {
+            const grid = document.getElementById('places-grid');
+            grid.innerHTML = data.map(p => `
+                <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col card-hover">
+                    <div class="p-5 flex-1">
+                        <div class="flex justify-between items-start gap-2 mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-orange-100 text-orange-700">
+                                #${p.id} · ${p.time}
+                            </span>
+                            <div class="flex items-center gap-1 text-sm font-bold text-amber-500">
+                                <i class="fa-solid fa-star"></i> ${p.rating.toFixed(1)}
+                                <span class="text-xs font-normal text-slate-400">(${p.reviews.toLocaleString()})</span>
+                            </div>
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-900 leading-snug">${p.name}</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">${p.jpName}</p>
+                        
+                        <div class="mt-4 space-y-2.5 text-sm">
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-utensils text-slate-400 mt-1 w-4 text-center"></i>
+                                <div>
+                                    <span class="font-semibold text-slate-700">${p.category}</span>
+                                    <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">${p.menu}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-yen-sign text-slate-400 w-4 text-center"></i>
+                                <span class="text-slate-700 font-medium">${p.price}</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-location-dot text-rose-500 mt-1 w-4 text-center"></i>
+                                <span class="text-slate-600 text-xs">${p.address}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Embed -->
+                    <div class="w-full h-36 bg-slate-100 border-t border-slate-100">
+                        <iframe 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0" 
+                            loading="lazy" 
+                            allowfullscreen 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://maps.google.com/maps?q=${encodeURIComponent(p.embedQuery)}&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                        </iframe>
+                    </div>
+
+                    <div class="p-3 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+                        <a href="https://www.youtube.com/watch?v=OYNYxSdOBpU&t=${parseTime(p.time)}s" target="_blank"
+                           class="text-xs font-semibold text-rose-600 hover:underline flex items-center gap-1">
+                            <i class="fa-brands fa-youtube"></i> 이 부분 영상 보기
+                        </a>
+                        <a href="${p.mapUrl}" target="_blank"
+                           class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg transition flex items-center gap-1">
+                            <i class="fa-solid fa-map-location-dot"></i> 구글 지도 열기
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function parseTime(t) {
+            const [m, s] = t.split(':').map(Number);
+            return m * 60 + s;
+        }
+
+        function filterPlaces(type) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-600');
+            });
+            event.target.classList.remove('bg-white', 'text-slate-600');
+            event.target.classList.add('bg-slate-800', 'text-white');
+
+            if (type === 'all') renderCards(places);
+            else if (type === 'high-rating') renderCards(places.filter(p => p.rating >= 4.2));
+            else renderCards(places.filter(p => p.area === type));
+        }
+
+        renderCards(places);
+    </script>
+</body>
+</html>
